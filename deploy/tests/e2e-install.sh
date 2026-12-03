@@ -11,7 +11,7 @@
 set -uo pipefail
 [[ -z "${REL:-}" ]] || REL="$(realpath "$REL")"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-cd "$HERE/../.."
+cd "$HERE/../.." || exit 1
 
 declare -A BASE=([debian]=docker.io/library/debian:trixie [ubuntu]=docker.io/library/ubuntu:24.04 [fedora]=docker.io/library/fedora:43)
 DISTROS=("$@")

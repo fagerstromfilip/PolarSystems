@@ -248,6 +248,7 @@ main() {
   else
     pi_tmp_file="$(mktemp "$pi_root/polarinstall.jar.tmp.XXXXXX")"
     pi_got=''
+    # shellcheck disable=SC2066 # one base URL today; the loop is kept for a fallback list
     for pi_base in "${POLARINSTALL_BASE_URL:-$pi_site/$RELEASE}"; do
       say "Downloading polarinstall.jar from ${pi_base%/}"
       if fetch "${pi_base%/}/polarinstall.jar" "$pi_tmp_file"; then

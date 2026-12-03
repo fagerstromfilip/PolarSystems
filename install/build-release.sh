@@ -64,7 +64,7 @@ export COPYFILE_DISABLE=1
 git archive --format=tar HEAD deploy kt/polarmanager/config.example.toml polarscript/script.lua polarscript/playlist.xml | tar -x -C "$PACK"
 mkdir "$PACK/polarbridge"
 for p in bukkit velocity fabric neoforge; do
-  jars=(polarbridge/$p/build/libs/PolarBridge-$p-*.jar)
+  mapfile -t jars < <(compgen -G "polarbridge/$p/build/libs/PolarBridge-$p-*.jar" || true)
   [[ ${#jars[@]} -eq 1 && -f ${jars[0]} ]] || die "expected one PolarBridge-$p jar in polarbridge/$p/build/libs"
   cp "${jars[0]}" "$PACK/polarbridge/"
 done

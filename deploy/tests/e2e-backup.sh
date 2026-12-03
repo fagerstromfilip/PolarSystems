@@ -6,7 +6,7 @@
 #   bash deploy/tests/e2e-backup.sh [debian|ubuntu|fedora]      (default: debian)       KEEP=1  leave the container running
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-cd "$HERE/../.."
+cd "$HERE/../.." || exit 1
 d="${1:-debian}"; c="polar-e2e-backup-$d"
 declare -A BASE=([debian]=docker.io/library/debian:trixie [ubuntu]=docker.io/library/ubuntu:24.04 [fedora]=docker.io/library/fedora:43)
 WORK="$(mktemp -d)"; trap 'rm -rf "${WORK:?}"; [[ -n ${KEEP:-} ]] || podman rm -f "$c" >/dev/null 2>&1' EXIT

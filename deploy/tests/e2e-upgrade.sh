@@ -10,7 +10,7 @@
 # Needs podman, network access and a JDK to build the old jars once (cached in ~/.cache/polarinstall-build/old-v0.4.0).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-cd "$HERE/../.."
+cd "$HERE/../.." || exit 1
 STABLE="${STABLE:-$(curl -fsS https://get.polarsystems.net/stable/VERSION)}"
 RC="${RC:-$(curl -fsS https://get.polarsystems.net/staging/VERSION)}"
 MODES=("$@"); [[ ${#MODES[@]} -gt 0 ]] || MODES=(A B)

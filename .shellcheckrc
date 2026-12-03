@@ -1,0 +1,8 @@
+# CI runs shellcheck -S warning: warnings and errors fail, info/style hints (SC2015, SC2016, ...) do not.
+# SC1010: "== done" is a comparison value, not the keyword.
+# SC2024: the test scripts redirect into files of their own scratch dirs on purpose.
+# SC2034: eval/sed-driven variables and "for i in $(seq N)" retry loops.
+disable=SC1010,SC2024,SC2034
+# SC2010: test scripts list scratch dirs with ls | grep. SC2043: one-item loop kept as a template.
+# SC2115: $T is the test's own mktemp dir. SC2154: channel-tag-test.sh evals install.sh code that assigns pi_channel.
+disable=SC2010,SC2043,SC2154,SC2115

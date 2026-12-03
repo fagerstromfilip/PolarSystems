@@ -4,7 +4,7 @@
 # the built artifacts, and with --tag the release tag; extra arguments are jars to check as well.
 #   bash install/tests/versions-test.sh [--tag TAG] [release-dir [jar ...]]
 set -uo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../.." || exit 1
 FAILS=0
 ok() { echo "ok   $1"; }
 fail() { echo "FAIL $1"; FAILS=$((FAILS + 1)); }

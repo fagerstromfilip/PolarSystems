@@ -193,7 +193,7 @@ fresh; mkdir "$G/mc2-staging"; sreq channel=staging; run
 [[ "$(status)" == "failed: mc2-staging already exists" && ! -e $T/calls ]] && ok "rename onto an existing server refused, nothing stopped" || bad "exists: $(status) $(calls)"
 fresh; printf '[[clients]]\nname = "mc2-staging"\n' >>"$ETC/config.toml"; sreq channel=staging; run
 [[ "$(status)" == "failed: mc2-staging already exists" ]] && ok "...also when the manager config has the name" || bad "exists in config: $(status)"
-fresh; : >"$T/instances"; sreq channel=staging; POLAR_DEFAULT_SITE= run
+fresh; : >"$T/instances"; sreq channel=staging; POLAR_DEFAULT_SITE="" run
 [[ "$(status)" == "failed: no release site"* && ! -e $T/calls ]] && ok "no release site recorded: refused before anything stops" || bad "no site: $(status) $(calls)"
 fresh; sreq channel=nightly; run
 [[ "$(status)" == "failed: the nightly channel has no release"* && ! -e $T/calls ]] && ok "a channel without a release: refused before anything stops" || bad "no release: $(status) $(calls)"
