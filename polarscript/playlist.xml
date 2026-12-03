@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<playlist folder_path="data/missions/MelonSystemEdited" file_store="4" name="PolarScript">
+	<locations location_id_counter="15" component_id_counter="88">
+		<locations>
+			<l id="1" tile="data/tiles/island_43_multiplayer_base.xml" name="MULTIPLAYER ISLAND BASE" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="3" name="id_3" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_3.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="-0.702249" 02="-0.711931" 20="0.711931" 22="-0.702249" 30="-77.485275" 31="11.445827" 32="93.186852"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="24" cargo_zone_import_cargo_type="teleport" display_name="1" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="-104.7584" 31="18.856232" 32="108.187675"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="26" cargo_zone_import_cargo_type="teleport" display_name="2" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="388.00238" 31="12.35" 32="-151.879562"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="2" tile="data/tiles/island_15.xml" name="CREATIVE BASE" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="4" name="id_4" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_4.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="-0.003263" 02="-0.999995" 20="0.999995" 22="-0.003263" 30="-235.043671" 31="2.235627" 32="75.484917"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="27" cargo_zone_import_cargo_type="teleport" display_name="3" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="-202.199493" 31="9.659649" 32="-24.578287"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="3" tile="data/tiles/mega_island_12_6.xml" name="O'NEILL AIRBASE" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="5" name="id_5" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_5.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="-0.705649" 02="0.708561" 20="-0.708561" 22="-0.705649" 30="103.478539" 31="5.979531" 32="63.38583"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="29" cargo_zone_import_cargo_type="teleport" display_name="4" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="112.923836" 31="13.671816" 32="78.377975"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="4" tile="data/tiles/mega_island_2_6.xml" name="HARRISON AIRBASE" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="6" name="id_6" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_6.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="0.707004" 02="0.707209" 20="-0.707209" 22="0.707004" 30="69.715233" 31="10.069862" 32="-97.098267"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="30" cargo_zone_import_cargo_type="teleport" display_name="5" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="84.43158" 31="17.477757" 32="-105.999657"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="5" tile="data/tiles/mega_island_9_8.xml" name="SAWYER ISLANDS' NORTH HARBOUR" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="7" name="id_7" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_7.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="0.99972" 02="-0.023678" 20="0.023678" 22="0.99972" 30="288.252411" 31="1.126263" 32="334.754364"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="31" cargo_zone_import_cargo_type="teleport" display_name="6" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="320.586334" 31="11.925132" 32="234.50177"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="32" cargo_zone_import_cargo_type="teleport" display_name="7" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="293.821747" 31="8.630022" 32="405.603882"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="6" tile="data/tiles/arctic_island_playerbase.xml" name="ARCTIC ISLAND BASE" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="9" name="id_9" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_9.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="-0.665673" 02="0.746243" 20="-0.746243" 22="-0.665673" 30="-156.551544" 31="20.87241" 32="239.759171"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="33" cargo_zone_import_cargo_type="teleport" display_name="8" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="-136.023529" 31="28.338436" 32="259.990417"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="34" cargo_zone_import_cargo_type="teleport" display_name="9" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="217.887512" 31="11.845056" 32="260.200897"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="7" tile="data/tiles/arid_island_8_15.xml" name="URAN WIND POWER PLANT DOCKS" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="11" name="id_11" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_11.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 30="35.307537" 31="3.477098" 32="-239.281464"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="13" name="id_13" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_13.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 30="360.176392" 31="3.456128" 32="-239.256485"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="35" cargo_zone_import_cargo_type="teleport" display_name="10" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="197.946014" 31="13.370796" 32="-250.681686"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="8" tile="data/tiles/arid_island_19_11.xml" name="CLARKE AIRFIELD" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="14" name="id_14" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_14.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="-0.702465" 02="0.711718" 20="-0.711718" 22="-0.702465" 30="75.771225" 31="16.657898" 32="112.890755"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="36" cargo_zone_import_cargo_type="teleport" display_name="11" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="86.990189" 31="24.114193" 32="129.469131"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="9" tile="data/tiles/arid_island_26_14.xml" name="FJ WARNER DOCKS" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="15" name="id_15" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_15.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="-0.256832" 02="0.966456" 20="-0.966456" 22="-0.256832" 30="241.749298" 31="6.187152" 32="32.79512"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="16" name="id_16" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_16.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="-0.965804" 02="-0.259273" 20="0.259273" 22="-0.965804" 30="-226.905472" 31="6.144478" 32="-427.964508"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="39" cargo_zone_import_cargo_type="teleport" display_name="13" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="-184.594589" 31="13.634715" 32="106.261795"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="40" cargo_zone_import_cargo_type="teleport" display_name="14" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="273.168091" 31="13.634715" 32="-43.949078"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="41" cargo_zone_import_cargo_type="teleport" display_name="15" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="-233.01976" 31="13.634715" 32="-418.664978"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="10" tile="data/tiles/arid_island_7_5.xml" name="ENDER AIRFIELD" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="17" name="id_17" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_17.xml" vehicle_file_store="4" vehicle_is_static="true" vehicle_is_invulnerable="true">
+						<spawn_transform 00="0.710892" 02="0.703301" 20="-0.703301" 22="0.710892" 30="35.79623" 31="173.443405" 32="-95.898567"/>
+						<spawn_bounds>
+							<min x="-5.625" y="-7.375" z="-9.875"/>
+							<max x="5.625" y="2.875" z="10.875"/>
+						</spawn_bounds>
+						<spawn_local_offset y="2.25" z="-0.5"/>
+						<graph_links/>
+					</c>
+					<c component_type="10" id="42" cargo_zone_import_cargo_type="teleport" display_name="16" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="51.169533" 31="180.920563" 32="-106.538673"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="11" tile="data/tiles/arid_island_19_12.xml" name="MEIER 19_12" is_env_mod="true" env_mod_spawn_num="1">
+				<components>
+					<c component_type="10" id="38" cargo_zone_import_cargo_type="teleport" display_name="12" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_store="1">
+						<spawn_transform 30="-228.955597" 31="24.119207" 32="-74.417503"/>
+						<spawn_bounds>
+							<min x="-5" y="-5" z="-5"/>
+							<max x="5" y="5" z="5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="12" name="POLAR CARGO" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="46" name="polar_cargo=short" display_name="Polar ISO Short Glacier" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_46.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-2.375"/>
+							<max x="1.375" y="1.375" z="2.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="47" name="polar_cargo=short" display_name="Polar ISO Short Teal" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_47.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-2.375"/>
+							<max x="1.375" y="1.375" z="2.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="48" name="polar_cargo=standard" display_name="Polar ISO Standard Navy" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_48.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-3.625"/>
+							<max x="1.375" y="1.375" z="3.625"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="49" name="polar_cargo=standard" display_name="Polar ISO Standard Signal Orange" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_49.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-3.625"/>
+							<max x="1.375" y="1.375" z="3.625"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="50" name="polar_cargo=extended" display_name="Polar ISO Extended Forest" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_50.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="1.375" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="51" name="polar_cargo=extended" display_name="Polar ISO Extended Storm Grey" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_51.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="1.375" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="52" name="polar_cargo=hc" display_name="Polar ISO Extended HC Aurora" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_52.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="2.875" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="53" name="polar_cargo=hc" display_name="Polar ISO Extended HC Crimson" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_53.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="2.875" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="81" name="polar_air=short" display_name="Polar Air Short Glacier" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_81.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-2.375"/>
+							<max x="1.375" y="1.375" z="2.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="82" name="polar_air=short" display_name="Polar Air Short Teal" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_82.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-2.375"/>
+							<max x="1.375" y="1.375" z="2.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="83" name="polar_air=standard" display_name="Polar Air Standard Navy" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_83.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-3.625"/>
+							<max x="1.375" y="1.375" z="3.625"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="84" name="polar_air=standard" display_name="Polar Air Standard Signal Orange" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_84.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-3.625"/>
+							<max x="1.375" y="1.375" z="3.625"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="85" name="polar_air=extended" display_name="Polar Air Extended Forest" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_85.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="1.375" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="86" name="polar_air=extended" display_name="Polar Air Extended Storm Grey" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_86.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="1.375" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="87" name="polar_air=hc" display_name="Polar Air Extended HC Aurora" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_87.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="2.875" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="88" name="polar_air=hc" display_name="Polar Air Extended HC Crimson" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_88.xml" vehicle_file_store="4">
+						<spawn_transform 31="1.5"/>
+						<spawn_bounds>
+							<min x="-1.375" y="-1.375" z="-5.375"/>
+							<max x="1.375" y="2.875" z="5.375"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="14" name="POLAR BARGES" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="74" name="polar_barge=1" display_name="Polar Cargo Barge 1 bay" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_74.xml" vehicle_file_store="4">
+						<spawn_transform/>
+						<spawn_bounds>
+							<min x="-2.625" y="-1.125" z="-2"/>
+							<max x="2.625" y="0.125" z="2"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="75" name="polar_barge=2" display_name="Polar Cargo Barge 2 bays" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_75.xml" vehicle_file_store="4">
+						<spawn_transform/>
+						<spawn_bounds>
+							<min x="-2.625" y="-1.125" z="-2"/>
+							<max x="2.625" y="0.125" z="2"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="76" name="polar_barge=4" display_name="Polar Cargo Barge 4 bays" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_76.xml" vehicle_file_store="4">
+						<spawn_transform/>
+						<spawn_bounds>
+							<min x="-2.625" y="-1.125" z="-2"/>
+							<max x="2.625" y="0.125" z="2"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="77" name="polar_barge=6" display_name="Polar Cargo Barge 6 bays" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_77.xml" vehicle_file_store="4">
+						<spawn_transform/>
+						<spawn_bounds>
+							<min x="-2.625" y="-1.125" z="-2"/>
+							<max x="2.625" y="0.125" z="2"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="15" name="POLAR WAGONS" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="78" name="polar_wagon=1" display_name="Polar Container Flatcar x1" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_78.xml" vehicle_file_store="4">
+						<spawn_transform/>
+						<spawn_bounds>
+							<min x="-1.5" y="-1" z="-8"/>
+							<max x="1.5" y="0.25" z="8"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="79" name="polar_wagon=2" display_name="Polar Container Flatcar x2" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_79.xml" vehicle_file_store="4">
+						<spawn_transform/>
+						<spawn_bounds>
+							<min x="-1.5" y="-1" z="-8"/>
+							<max x="1.5" y="0.25" z="8"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="80" name="polar_wagon=3" display_name="Polar Container Flatcar x3" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_80.xml" vehicle_file_store="4">
+						<spawn_transform/>
+						<spawn_bounds>
+							<min x="-1.5" y="-1" z="-8"/>
+							<max x="1.5" y="0.25" z="8"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+			<l id="13" name="POLAR TRAILERS" env_mod_spawn_num="1">
+				<components>
+					<c component_type="3" id="60" name="polar_trailer=std" display_name="Polar SIBTaT Trailer Standard" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_60.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="61" name="polar_trailer=ext" display_name="Polar SIBTaT Trailer Extended" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_61.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="62" name="polar_trailer=std-std" display_name="Polar SIBTaT Trailer Standard + Standard" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_62.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="63" name="polar_trailer=std-ext" display_name="Polar SIBTaT Trailer Standard + Extended" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_63.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="64" name="polar_trailer=ext-std" display_name="Polar SIBTaT Trailer Extended + Standard" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_64.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="65" name="polar_trailer=ext-ext" display_name="Polar SIBTaT Trailer Extended + Extended" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_65.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="66" name="polar_trailer=std-std-std" display_name="Polar SIBTaT Trailer Standard + Standard + Standard" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_66.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="67" name="polar_trailer=std-std-ext" display_name="Polar SIBTaT Trailer Standard + Standard + Extended" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_67.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="68" name="polar_trailer=std-ext-std" display_name="Polar SIBTaT Trailer Standard + Extended + Standard" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_68.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="69" name="polar_trailer=std-ext-ext" display_name="Polar SIBTaT Trailer Standard + Extended + Extended" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_69.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="70" name="polar_trailer=ext-std-std" display_name="Polar SIBTaT Trailer Extended + Standard + Standard" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_70.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="71" name="polar_trailer=ext-std-ext" display_name="Polar SIBTaT Trailer Extended + Standard + Extended" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_71.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="72" name="polar_trailer=ext-ext-std" display_name="Polar SIBTaT Trailer Extended + Extended + Standard" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_72.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+					<c component_type="3" id="73" name="polar_trailer=ext-ext-ext" display_name="Polar SIBTaT Trailer Extended + Extended + Extended" dynamic_object_type="2" character_outfit_category="11" character_type="1" vehicle_file_name="data/missions_working/vehicle_73.xml" vehicle_file_store="4">
+						<spawn_transform 31="2.5"/>
+						<spawn_bounds>
+							<min x="-1.5" y="-2.2" z="-10"/>
+							<max x="1.5" y="0.5" z="1.5"/>
+						</spawn_bounds>
+						<graph_links/>
+					</c>
+				</components>
+			</l>
+		</locations>
+	</locations>
+</playlist>
+

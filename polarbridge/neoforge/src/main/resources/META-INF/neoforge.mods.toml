@@ -1,0 +1,17 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "polarbridge"
+version = "${version}"
+displayName = "PolarBridge"
+description = "Connects this server to PolarManager (chat, accounts, moderation, ranks)."
+authors = "Filip Fagerström"
+
+[[dependencies.polarbridge]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "SERVER"

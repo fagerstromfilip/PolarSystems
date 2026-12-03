@@ -1,0 +1,34 @@
+# PolarManager configuration (/etc/polarmanager/config.toml), standalone: PolarBot only, no game servers.
+# To add a game later, add a [[clients]] entry and a [[games]] entry (see kt/polarmanager/config.example.toml
+# and docs/games.md), then rerun deploy/polarmanager/install.sh.
+# Unknown keys are errors. Secrets never go here: every client names the systemd
+# credential that holds its token (convention: `client_<name>`, 64 hex characters, e.g.
+# `openssl rand -hex 32`), or set POLARMANAGER_<CREDENTIAL> in the environment.
+
+[server]
+# Loopback only; anything remote goes over WireGuard (then set allow_non_loopback = true).
+# Port 8080 is PolarScript's HTTP_PORT (the Stormworks shim shares this listener).
+bind = "127.0.0.1:8080"
+heartbeat_secs = 30
+max_connections = 32
+
+[database]
+path = "/var/lib/polarmanager/polarmanager.db"
+
+[log]
+level = "info"
+json = false
+
+[scan]
+# Relayed chat scoring at least this (0-100) is blocked and reported to the bot.
+block_threshold = 70
+block_adult_links = true
+# PolarBot's threat-list cache (read-only); leave out to use only the built-in rules.
+# threatlist_dir = "/var/lib/polarbot/threatlists"
+refresh_hours = 6
+
+[[clients]]
+name = "polarbot"
+kind = "bot"
+capabilities = ["chat", "moderate", "link_confirm", "ranks", "server_control", "console", "server_read"]
+token_credential = "client_polarbot"

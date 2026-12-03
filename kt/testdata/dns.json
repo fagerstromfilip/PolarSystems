@@ -1,0 +1,793 @@
+{
+  "build_query": [
+    {
+      "id": 0,
+      "name": "example.com",
+      "query_hex": "000001200001000000000001076578616d706c6503636f6d000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 48879,
+      "name": "Example.com.",
+      "query_hex": "beef01200001000000000001074578616d706c6503636f6d000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 65535,
+      "name": "sigok.verteiltesysteme.net",
+      "query_hex": "ffff01200001000000000001057369676f6b107665727465696c746573797374656d65036e6574000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 1,
+      "name": "a",
+      "query_hex": "0001012000010000000000010161000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 2,
+      "name": "a.",
+      "query_hex": "0002012000010000000000010161000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 3,
+      "name": "under_score.example-1.com",
+      "query_hex": "0003012000010000000000010b756e6465725f73636f7265096578616d706c652d3103636f6d000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 4,
+      "name": "-.x",
+      "query_hex": "000401200001000000000001012d0178000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 5,
+      "name": "1.2.3.4",
+      "query_hex": "0005012000010000000000010131013201330134000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 258,
+      "name": "sigfail.verteiltesysteme.net",
+      "query_hex": "010201200001000000000001077369676661696c107665727465696c746573797374656d65036e6574000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 7,
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "query_hex": "0007012000010000000000013f616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 8,
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+      "query_hex": "0008012000010000000000013f61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616103636f6d000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 9,
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "query_hex": "0009012000010000000000013f6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613f6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613f6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613d62626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 10,
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.",
+      "query_hex": "000a012000010000000000013f6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613f6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613f6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613d62626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262626262000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 11,
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 12,
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 13,
+      "name": "",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 14,
+      "name": ".",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 15,
+      "name": "..",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 16,
+      "name": "a..b",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 17,
+      "name": ".example.com",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 18,
+      "name": "exa mple.com",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 19,
+      "name": "bad name",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 20,
+      "name": "ünï.com",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 21,
+      "name": "xn--nxasmq6b.example",
+      "query_hex": "0015012000010000000000010c786e2d2d6e7861736d713662076578616d706c65000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 22,
+      "name": "ex\u0000ample.com",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 23,
+      "name": "a/b.com",
+      "query_hex": null,
+      "valid": false
+    },
+    {
+      "id": 24,
+      "name": "a.b.c.d.e.f.g",
+      "query_hex": "0018012000010000000000010161016201630164016501660167000001000100002904d0000080000000",
+      "valid": true
+    },
+    {
+      "id": 25,
+      "name": "EXAMPLE.COM",
+      "query_hex": "001901200001000000000001074558414d504c4503434f4d000001000100002904d0000080000000",
+      "valid": true
+    }
+  ],
+  "constants": {
+    "udp_size": 1232
+  },
+  "parse_current_server": [
+    {
+      "input": "Global\n         Protocols: -LLMNR\nCurrent DNS Server: 127.0.0.1:5335\n       DNS Servers: 127.0.0.1:5335 9.9.9.9#dns.quad9.net\n\nLink 2 (eth0)\nCurrent DNS Server: 10.0.0.1\n",
+      "name": "global-first",
+      "result": "127.0.0.1:5335"
+    },
+    {
+      "input": "Global\n  Protocols: x\n\nLink 2 (eth0)\nCurrent DNS Server: 10.0.0.1\n",
+      "name": "global-only-link-current",
+      "result": null
+    },
+    {
+      "input": "",
+      "name": "empty",
+      "result": null
+    },
+    {
+      "input": "  \n\t\n",
+      "name": "whitespace-only",
+      "result": null
+    },
+    {
+      "input": "Global\n       Protocols: -LLMNR +mDNS\n  resolv.conf mode: stub\n",
+      "name": "no-current-line",
+      "result": null
+    },
+    {
+      "input": "Global\n           Protocols: -LLMNR -mDNS +DNSOverTLS DNSSEC=no/unsupported\n    resolv.conf mode: stub\nCurrent DNS Server: 9.9.9.9#dns.quad9.net\n       DNS Servers: 127.0.0.1:5335 9.9.9.9#dns.quad9.net\n",
+      "name": "fallback-active",
+      "result": "9.9.9.9#dns.quad9.net"
+    },
+    {
+      "input": "Global\nCurrent DNS Server: 127.0.0.1:5335#resolver.local\n",
+      "name": "with-sni-suffix",
+      "result": "127.0.0.1:5335#resolver.local"
+    },
+    {
+      "input": "Global\nCurrent DNS Server: [::1]:5335\n",
+      "name": "ipv6",
+      "result": "[::1]:5335"
+    },
+    {
+      "input": "Global\n         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n  resolv.conf mode: stub\nCurrent DNS Server: 127.0.0.1:5335\n       DNS Servers: 127.0.0.1:5335\n\nLink 2 (enp3s0)\n    Current Scopes: DNS\n         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\nCurrent DNS Server: 192.168.1.1\n       DNS Servers: 192.168.1.1\n",
+      "name": "realistic-fedora",
+      "result": "127.0.0.1:5335"
+    },
+    {
+      "input": "Global\n         Protocols: -LLMNR -mDNS\n  resolv.conf mode: foreign\n\nLink 2 (enp3s0)\nCurrent Scopes: DNS\nCurrent DNS Server: 1.1.1.1\n",
+      "name": "realistic-no-global-current-link-has",
+      "result": null
+    },
+    {
+      "input": "Global\n\tCurrent DNS Server: 127.0.0.1:5335\n",
+      "name": "tab-indented",
+      "result": "127.0.0.1:5335"
+    },
+    {
+      "input": "Global\r\nCurrent DNS Server: 127.0.0.1:5335\r\nDNS Servers: 127.0.0.1:5335\r\n",
+      "name": "crlf",
+      "result": "127.0.0.1:5335"
+    },
+    {
+      "input": "Global\nCurrent DNS Server:   9.9.9.9#dns.quad9.net   \n",
+      "name": "trailing-spaces",
+      "result": "9.9.9.9#dns.quad9.net"
+    },
+    {
+      "input": "Global\nCurrent DNS Server:\n",
+      "name": "empty-value",
+      "result": ""
+    },
+    {
+      "input": "Global\nCurrent DNS Server:    \n",
+      "name": "empty-value-spaces",
+      "result": ""
+    },
+    {
+      "input": "Global\nCurrent DNS Server: 127.0.0.1:5335",
+      "name": "no-trailing-newline",
+      "result": "127.0.0.1:5335"
+    },
+    {
+      "input": "Link 3 (wg0)\nCurrent DNS Server: 10.1.1.1\n",
+      "name": "link-first",
+      "result": null
+    },
+    {
+      "input": "Global\n   Link 3 (wg0)\nCurrent DNS Server: 10.1.1.1\n",
+      "name": "link-indented",
+      "result": null
+    },
+    {
+      "input": "Global\nLinked: yes\nCurrent DNS Server: 127.0.0.1:5335\n",
+      "name": "linked-is-not-link",
+      "result": "127.0.0.1:5335"
+    },
+    {
+      "input": "Link\nCurrent DNS Server: 127.0.0.1:5335\n",
+      "name": "link-without-space",
+      "result": "127.0.0.1:5335"
+    },
+    {
+      "input": "Global\nCurrent DNS Server: 1.1.1.1\nCurrent DNS Server: 2.2.2.2\n",
+      "name": "first-current-wins",
+      "result": "1.1.1.1"
+    },
+    {
+      "input": "Global\ncurrent dns server: 127.0.0.1:5335\n",
+      "name": "lowercase-key",
+      "result": null
+    },
+    {
+      "input": "Global\nCurrent DNS Servers: 127.0.0.1:5335\nCurrent DNS Server: 8.8.8.8\n",
+      "name": "similar-key",
+      "result": "8.8.8.8"
+    },
+    {
+      "input": "Global\nCurrent DNS Server: a: b\n",
+      "name": "colon-in-value",
+      "result": "a: b"
+    },
+    {
+      "input": "Global\nCurrent DNS Server: 127.0.0.1:5335 åäö\n",
+      "name": "non-ascii",
+      "result": "127.0.0.1:5335 åäö"
+    },
+    {
+      "input": "Failed to get global data: Unit dbus-org.freedesktop.resolve1.service not found.\n",
+      "name": "error-text",
+      "result": null
+    }
+  ],
+  "parse_response": [
+    {
+      "hex": "beef81a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d82200002904d0000080000000",
+      "id": 48879,
+      "name": "noerror-ad",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81a00001000200000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d82200002904d0000080000000",
+      "id": 48879,
+      "name": "noerror-ad-2-answers",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 2,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81800001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d82200002904d0000080000000",
+      "id": 48879,
+      "name": "noerror-no-ad",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef85800001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "noerror-aa-no-ad",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef80a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "noerror-ad-no-rd",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81800001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "noerror-nodata",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81a00001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "noerror-nodata-ad",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 0,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81820001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "servfail",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 2
+        }
+      }
+    },
+    {
+      "hex": "beef81a20001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "servfail-ad-bit-set",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 0,
+          "rcode": 2
+        }
+      }
+    },
+    {
+      "hex": "beef81830001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "nxdomain",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 3
+        }
+      }
+    },
+    {
+      "hex": "beef81a30001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "nxdomain-ad",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 0,
+          "rcode": 3
+        }
+      }
+    },
+    {
+      "hex": "beef81810001000000000001",
+      "id": 48879,
+      "name": "formerr",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 1
+        }
+      }
+    },
+    {
+      "hex": "beef81840001000000000001",
+      "id": 48879,
+      "name": "notimp",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 4
+        }
+      }
+    },
+    {
+      "hex": "beef81850001000000000001",
+      "id": 48879,
+      "name": "refused",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 5
+        }
+      }
+    },
+    {
+      "hex": "beef818f0001000000000001",
+      "id": 48879,
+      "name": "rcode-15",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 15
+        }
+      }
+    },
+    {
+      "hex": "beef83800001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "truncated-tc-flag",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef83a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "truncated-tc-with-answer",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "compression-pointer-answer",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81a00001000100000001c00c000100010000003c000401020304",
+      "id": 48879,
+      "name": "compression-pointer-loop-in-body",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81a00001000900000001",
+      "id": 48879,
+      "name": "answer-count-larger-than-body",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 9,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81a00001ffff00000000076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "answer-count-65535",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 65535,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81800000000000000000",
+      "id": 48879,
+      "name": "header-only-12-bytes",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d82200002904d0000080000000",
+      "id": 4369,
+      "name": "wrong-id",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beef81a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d82200002904d0000080000000",
+      "id": 48878,
+      "name": "wrong-id-off-by-one",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beef81a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d82200002904d0000080000000",
+      "id": 61374,
+      "name": "id-byte-swapped",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beef01200001000000000001076578616d706c6503636f6d0000010001",
+      "id": 48879,
+      "name": "not-a-response-qr-0",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beef01a00001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "not-a-response-qr-0-ad",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beef91800001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "opcode-status-response",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef81700001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "z-bits-set",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 1,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beefffff0001000100000001076578616d706c6503636f6d0000010001c00c000100010000003c00045db8d822",
+      "id": 48879,
+      "name": "all-flags-set",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 1,
+          "rcode": 15
+        }
+      }
+    },
+    {
+      "hex": "beef80000001000000000001",
+      "id": 48879,
+      "name": "only-qr",
+      "result": {
+        "ok": {
+          "ad": false,
+          "answers": 0,
+          "rcode": 0
+        }
+      }
+    },
+    {
+      "hex": "beef01200001000000000001076578616d706c6503636f6d000001000100002904d0000080000000",
+      "id": 48879,
+      "name": "our-own-query",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "",
+      "id": 48879,
+      "name": "empty",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "be",
+      "id": 48879,
+      "name": "one-byte",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beef",
+      "id": 48879,
+      "name": "two-bytes-id-only",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beef81a000010001000000",
+      "id": 48879,
+      "name": "eleven-bytes",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "485454502f312e31203430302042616420526571756573740d0a0d0a",
+      "id": 48879,
+      "name": "garbage-ascii",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "000000000000000000000000",
+      "id": 48879,
+      "name": "garbage-zeros-12",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "000000000000000000000000",
+      "id": 0,
+      "name": "garbage-zeros-12-id-0",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "id": 48879,
+      "name": "garbage-ff-64",
+      "result": {
+        "error": "Malformed"
+      }
+    },
+    {
+      "hex": "beefffffffffffffffffffffffffffffffffffffffff",
+      "id": 48879,
+      "name": "garbage-id-then-ff",
+      "result": {
+        "ok": {
+          "ad": true,
+          "answers": 65535,
+          "rcode": 15
+        }
+      }
+    }
+  ],
+  "problem_display": [
+    {
+      "problem": "NoAnswer",
+      "text": "the resolver does not answer (down or timing out)"
+    },
+    {
+      "problem": "ResolveFailed(\"SERVFAIL\")",
+      "text": "no canary name resolves (SERVFAIL)"
+    },
+    {
+      "problem": "SignedFailed(\"rcode 3\")",
+      "text": "the DNSSEC-signed test name fails (rcode 3)"
+    },
+    {
+      "problem": "NoAuthenticData",
+      "text": "answers lack the AD flag (DNSSEC validation is not active)"
+    },
+    {
+      "problem": "BogusAccepted",
+      "text": "the mis-signed test name resolves (DNSSEC is not enforced)"
+    },
+    {
+      "problem": "ResolvedFallback(\"9.9.9.9#dns.quad9.net\")",
+      "text": "systemd-resolved is using 9.9.9.9#dns.quad9.net instead of the local resolver (fallback active)"
+    },
+    {
+      "problem": "ResolvedUnknown(\"no current server\")",
+      "text": "cannot tell which server resolved uses (no current server)"
+    },
+    {
+      "problem": "BogusUnexpected(\"no answer within the timeout\")",
+      "text": "the mis-signed test name gave an unexpected result (no answer within the timeout)"
+    }
+  ],
+  "query_error_display": [
+    {
+      "error": "Timeout",
+      "text": "no answer within the timeout"
+    },
+    {
+      "error": "Io(\"connection refused\")",
+      "text": "socket error: connection refused"
+    },
+    {
+      "error": "Malformed",
+      "text": "malformed answer"
+    }
+  ]
+}

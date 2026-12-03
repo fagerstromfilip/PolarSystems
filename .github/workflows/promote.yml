@@ -1,0 +1,164 @@
+name: Promote
+
+# Manual promotion along the branch chain:
+#   nightly -> staging            (target: staging)
+#   staging -> stable + tag vX.Y.Z (target: stable)
+# Fast-forward only; never force-pushes. The source commit must have a fully
+# green push-triggered CI run on rawhide (same gate as nightly.yml), otherwise
+# the promotion fails.
+#
+# Repository settings this workflow relies on (configure in branch protection /
+# rulesets, they are not enforced here):
+# - `github-actions[bot]` must be allowed to push to `nightly`, `staging` and
+#   `stable`; keep force-push and deletion blocked on those branches.
+# - Restrict who can create `v*` tags (and who can dispatch this workflow) so
+#   releases are only cut through this workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Branch to promote into
+        required: true
+        type: choice
+        options:
+          - staging
+          - stable
+      version:
+        description: Release tag (required for stable, e.g. v1.2.3)
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: branch-promotion
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: promote ${{ inputs.target }}
+    # Only run the workflow definition from the default branch; a dispatch
+    # against another branch's (possibly modified) copy is skipped.
+    if: github.ref == 'refs/heads/rawhide'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      checks: read
+      actions: read
+    steps:
+      - name: Validate inputs
+        id: plan
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          case "$TARGET" in
+            staging)
+              source_branch=nightly
+              if [ -n "$VERSION" ]; then
+                echo "::warning::version is only used for stable; ignoring '$VERSION'."
+              fi
+              ;;
+            stable)
+              source_branch=staging
+              if ! [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                echo "::error title=Invalid version::stable requires version matching ^v\\d+\\.\\d+\\.\\d+\$ (got '$VERSION')."
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::Unknown target '$TARGET'."
+              exit 1
+              ;;
+          esac
+          echo "source=$source_branch" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.plan.outputs.source }}
+          fetch-depth: 0
+
+      - name: Check fast-forward and tag
+        id: check
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+          SOURCE: ${{ steps.plan.outputs.source }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$SOURCE" "$TARGET"
+          sha="$(git rev-parse "origin/$SOURCE")"
+          current="$(git rev-parse "origin/$TARGET")"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "$SOURCE: $sha"
+          echo "$TARGET: $current"
+
+          if ! git merge-base --is-ancestor "$current" "$sha"; then
+            echo "::error title=Not a fast-forward::$TARGET ($current) is not an ancestor of $SOURCE ($sha). Refusing to rewrite history; fix the branches manually."
+            exit 1
+          fi
+
+          if [ "$TARGET" = stable ]; then
+            if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null; then
+              echo "::error title=Tag exists::Tag $VERSION already exists. Pick a new version."
+              exit 1
+            fi
+          elif [ "$current" = "$sha" ]; then
+            echo "::notice title=Nothing to promote::$TARGET is already at $sha."
+          fi
+
+      - name: Require green CI on source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ steps.check.outputs.sha }}
+        run: |
+          set -euo pipefail
+          fail() {
+            echo "::error title=CI not green::$1"
+            exit 1
+          }
+
+          # nightly/staging only ever hold fast-forwarded rawhide commits, so the
+          # source SHA must have a push-triggered CI run on rawhide.
+          run_json="$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$SHA&event=push&branch=rawhide&per_page=1")"
+          suite_id="$(jq -r '.workflow_runs[0].check_suite_id // empty' <<<"$run_json")"
+          [ -n "$suite_id" ] || fail "No CI run on rawhide found for $SHA."
+
+          # Every check run of that CI run (latest attempt per job) must be success.
+          runs="$(gh api --paginate "repos/$REPO/check-suites/$suite_id/check-runs?filter=latest&per_page=100" \
+            --jq '.check_runs[] | [.name, (.status), (.conclusion // "none")] | @tsv')"
+          [ -n "$runs" ] || fail "CI run for $SHA has no check runs."
+          echo "$runs"
+
+          total="$(wc -l <<<"$runs")"
+          ok="$(awk -F'\t' '$2 == "completed" && $3 == "success"' <<<"$runs" | wc -l)"
+          [ "$total" -eq "$ok" ] || fail "CI on $SHA is not fully green ($ok/$total check runs succeeded)."
+
+          for job in "gradle build" "polarscript" "gitleaks"; do
+            cut -f1 <<<"$runs" | grep -Fxq "$job" || fail "Required CI job '$job' missing on $SHA."
+          done
+          echo "CI green on $SHA."
+
+      - name: Promote
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+          SOURCE: ${{ steps.plan.outputs.source }}
+          SHA: ${{ steps.check.outputs.sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = stable ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$VERSION" "$SHA" -m "PolarSystems $VERSION" -m "Promoted from $SOURCE by $ACTOR."
+            git push --atomic origin "$SHA:refs/heads/stable" "refs/tags/$VERSION"
+          else
+            git push origin "$SHA:refs/heads/$TARGET"
+          fi
+          echo "::notice title=Promoted::$TARGET -> $SHA${VERSION:+ ($VERSION)}"

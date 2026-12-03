@@ -1,0 +1,7202 @@
+[
+  {
+    "args": {},
+    "key": "test-hello",
+    "text": "Hello {$name}"
+  },
+  {
+    "args": {
+      "name": "<name>"
+    },
+    "key": "test-hello",
+    "text": "Hello <name>"
+  },
+  {
+    "args": {},
+    "key": "err-guild-only",
+    "text": "This command can only be used in a server."
+  },
+  {
+    "args": {},
+    "key": "about-body",
+    "text": "**PolarBot** {$version} ({$channel})\nCommit `{$rev}`, built {$date}.\nFree software licensed under AGPL-3.0-or-later.\nSource code: {$url}\nSupport: {$contact}"
+  },
+  {
+    "args": {
+      "channel": "<channel>",
+      "contact": "<contact>",
+      "date": "<date>",
+      "rev": "<rev>",
+      "url": "<url>",
+      "version": "<version>"
+    },
+    "key": "about-body",
+    "text": "**PolarBot** <version> (<channel>)\nCommit `<rev>`, built <date>.\nFree software licensed under AGPL-3.0-or-later.\nSource code: <url>\nSupport: <contact>"
+  },
+  {
+    "args": {},
+    "key": "about-title",
+    "text": "PolarBot {$version} 🐻‍❄️"
+  },
+  {
+    "args": {
+      "version": "<version>"
+    },
+    "key": "about-title",
+    "text": "PolarBot <version> 🐻‍❄️"
+  },
+  {
+    "args": {},
+    "key": "about-tagline-1",
+    "text": "Keeps your server tidy, and also makes GIFs. Priorities are a mystery."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-2",
+    "text": "A moderation bot with a side hustle in 8-ball prophecy."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-3",
+    "text": "Quietly judging spam since forever. Loudly judging /ping."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-4",
+    "text": "Please be nice to /ping. It has feelings now, and they are mostly anger."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-5",
+    "text": "Cold on the outside, warm on the inside, mildly sarcastic throughout."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-6",
+    "text": "I read the rules so you do not have to. I also read the memes."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-7",
+    "text": "Banning bad links, one suspicious URL at a time."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-8",
+    "text": "Powered by snacks, spite and a suspiciously large amount of fish."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-9",
+    "text": "Always on duty, mostly on the ice."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-10",
+    "text": "Moderation is serious business. The GIFs are for morale."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-11",
+    "text": "Born to moderate, forced to flip coins."
+  },
+  {
+    "args": {},
+    "key": "about-tagline-12",
+    "text": "Small bear, big list of commands. Try one."
+  },
+  {
+    "args": {},
+    "key": "about-field-build",
+    "text": "Build"
+  },
+  {
+    "args": {},
+    "key": "about-field-status",
+    "text": "Status"
+  },
+  {
+    "args": {},
+    "key": "about-field-try",
+    "text": "Try these"
+  },
+  {
+    "args": {},
+    "key": "about-field-links",
+    "text": "Links"
+  },
+  {
+    "args": {},
+    "key": "about-build-body",
+    "text": "Version **{$version}** ({$channel})\nCommit {$commit}\nBuilt {$date}"
+  },
+  {
+    "args": {
+      "channel": "<channel>",
+      "commit": "<commit>",
+      "date": "<date>",
+      "version": "<version>"
+    },
+    "key": "about-build-body",
+    "text": "Version **<version>** (<channel>)\nCommit <commit>\nBuilt <date>"
+  },
+  {
+    "args": {},
+    "key": "about-status-body",
+    "text": "Uptime: **{$uptime}**\nPing: **{$ping}**\nServers: **{$guilds}**\nMemory: **{$used} / {$max} MB**\nRuntime: {$runtime}"
+  },
+  {
+    "args": {
+      "guilds": "<guilds>",
+      "max": "<max>",
+      "ping": "<ping>",
+      "runtime": "<runtime>",
+      "uptime": "<uptime>",
+      "used": "<used>"
+    },
+    "key": "about-status-body",
+    "text": "Uptime: **<uptime>**\nPing: **<ping>**\nServers: **<guilds>**\nMemory: **<used> / <max> MB**\nRuntime: <runtime>"
+  },
+  {
+    "args": {},
+    "key": "about-uptime-days",
+    "text": "{$d} d {$h} h"
+  },
+  {
+    "args": {
+      "d": "<d>",
+      "h": "<h>"
+    },
+    "key": "about-uptime-days",
+    "text": "<d> d <h> h"
+  },
+  {
+    "args": {},
+    "key": "about-uptime-hours",
+    "text": "{$h} h {$m} min"
+  },
+  {
+    "args": {
+      "h": "<h>",
+      "m": "<m>"
+    },
+    "key": "about-uptime-hours",
+    "text": "<h> h <m> min"
+  },
+  {
+    "args": {},
+    "key": "about-uptime-minutes",
+    "text": "{$m} min"
+  },
+  {
+    "args": {
+      "m": "<m>"
+    },
+    "key": "about-uptime-minutes",
+    "text": "<m> min"
+  },
+  {
+    "args": {},
+    "key": "about-uptime-seconds",
+    "text": "{$s} s"
+  },
+  {
+    "args": {
+      "s": "<s>"
+    },
+    "key": "about-uptime-seconds",
+    "text": "<s> s"
+  },
+  {
+    "args": {},
+    "key": "about-ping",
+    "text": "{$ms} ms"
+  },
+  {
+    "args": {
+      "ms": "<ms>"
+    },
+    "key": "about-ping",
+    "text": "<ms> ms"
+  },
+  {
+    "args": {},
+    "key": "about-ping-unknown",
+    "text": "not yet known"
+  },
+  {
+    "args": {},
+    "key": "about-runtime",
+    "text": "Java {$java} · Kotlin"
+  },
+  {
+    "args": {
+      "java": "<java>"
+    },
+    "key": "about-runtime",
+    "text": "Java <java> · Kotlin"
+  },
+  {
+    "args": {},
+    "key": "about-try-commands",
+    "text": "{$commands}"
+  },
+  {
+    "args": {
+      "commands": "<commands>"
+    },
+    "key": "about-try-commands",
+    "text": "<commands>"
+  },
+  {
+    "args": {},
+    "key": "about-try-makegif",
+    "text": "**Make GIF**: right-click a message, then Apps, then Make GIF"
+  },
+  {
+    "args": {},
+    "key": "about-links-body",
+    "text": "Docs: {$docs}\nPrivacy: {$privacy}\nSource: {$source}\nSupport: {$contact}"
+  },
+  {
+    "args": {
+      "contact": "<contact>",
+      "docs": "<docs>",
+      "privacy": "<privacy>",
+      "source": "<source>"
+    },
+    "key": "about-links-body",
+    "text": "Docs: <docs>\nPrivacy: <privacy>\nSource: <source>\nSupport: <contact>"
+  },
+  {
+    "args": {},
+    "key": "about-footer",
+    "text": "AGPL-3.0-or-later · free software"
+  },
+  {
+    "args": {},
+    "key": "about-button-docs",
+    "text": "Docs"
+  },
+  {
+    "args": {},
+    "key": "about-button-source",
+    "text": "Source"
+  },
+  {
+    "args": {},
+    "key": "about-button-add",
+    "text": "Add to my apps"
+  },
+  {
+    "args": {},
+    "key": "about-button-invite",
+    "text": "Invite to a server"
+  },
+  {
+    "args": {},
+    "key": "update-notice-title",
+    "text": "PolarBot updated to v{$version}"
+  },
+  {
+    "args": {
+      "version": "<version>"
+    },
+    "key": "update-notice-title",
+    "text": "PolarBot updated to v<version>"
+  },
+  {
+    "args": {},
+    "key": "update-notice-no-notes",
+    "text": "No release notes for this version."
+  },
+  {
+    "args": {},
+    "key": "update-notice-full",
+    "text": "Full changelog: {$url}"
+  },
+  {
+    "args": {
+      "url": "<url>"
+    },
+    "key": "update-notice-full",
+    "text": "Full changelog: <url>"
+  },
+  {
+    "args": {},
+    "key": "update-notice-footer",
+    "text": "Commit {$rev} · built {$date} · /help lists the commands"
+  },
+  {
+    "args": {
+      "date": "<date>",
+      "rev": "<rev>"
+    },
+    "key": "update-notice-footer",
+    "text": "Commit <rev> · built <date> · /help lists the commands"
+  },
+  {
+    "args": {},
+    "key": "dns-alert-down",
+    "text": "**DNS problem on the server**\nResolver {$resolver} failed {$checks} checks in a row:\n{$problems}\nIf systemd-resolved switched to the Quad9 fallback it stays there. Once unbound works again, restore with: `sudo systemctl restart systemd-resolved`. PolarBot will tell you when everything is back."
+  },
+  {
+    "args": {
+      "checks": "<checks>",
+      "problems": "<problems>",
+      "resolver": "<resolver>"
+    },
+    "key": "dns-alert-down",
+    "text": "**DNS problem on the server**\nResolver <resolver> failed <checks> checks in a row:\n<problems>\nIf systemd-resolved switched to the Quad9 fallback it stays there. Once unbound works again, restore with: `sudo systemctl restart systemd-resolved`. PolarBot will tell you when everything is back."
+  },
+  {
+    "args": {},
+    "key": "dns-alert-recovered",
+    "text": "**DNS is working again**\nResolver {$resolver} answers correctly again after about {$minutes} min."
+  },
+  {
+    "args": {
+      "minutes": "<minutes>",
+      "resolver": "<resolver>"
+    },
+    "key": "dns-alert-recovered",
+    "text": "**DNS is working again**\nResolver <resolver> answers correctly again after about <minutes> min."
+  },
+  {
+    "args": {},
+    "key": "level-user",
+    "text": "User"
+  },
+  {
+    "args": {},
+    "key": "level-mod",
+    "text": "Moderator"
+  },
+  {
+    "args": {},
+    "key": "level-admin",
+    "text": "Admin"
+  },
+  {
+    "args": {},
+    "key": "level-owner",
+    "text": "Owner"
+  },
+  {
+    "args": {},
+    "key": "err-insufficient-level",
+    "text": "You need the User level or higher to do this."
+  },
+  {
+    "args": {
+      "required": "<required>"
+    },
+    "key": "err-insufficient-level",
+    "text": "You need the User level or higher to do this."
+  },
+  {
+    "args": {},
+    "key": "err-self-target",
+    "text": "You can't use this on yourself."
+  },
+  {
+    "args": {},
+    "key": "err-target-owner",
+    "text": "You can't use this on the server owner."
+  },
+  {
+    "args": {},
+    "key": "err-target-bot",
+    "text": "You can't use this on me."
+  },
+  {
+    "args": {},
+    "key": "err-target-outranks-you",
+    "text": "That member's highest role is equal to or above yours."
+  },
+  {
+    "args": {},
+    "key": "err-target-outranks-bot",
+    "text": "That member's highest role is equal to or above mine, so I can't act on them."
+  },
+  {
+    "args": {},
+    "key": "err-bot-missing-permission",
+    "text": "I don't have permission to do that. Check my role and its permissions."
+  },
+  {
+    "args": {},
+    "key": "err-target-not-member",
+    "text": "That user isn't a member of this server."
+  },
+  {
+    "args": {},
+    "key": "err-unknown-user",
+    "text": "That user doesn't exist."
+  },
+  {
+    "args": {},
+    "key": "err-invalid-duration",
+    "text": "Invalid duration. Use e.g. 10m, 1h30m or 2d (units: s, m, h, d, w)."
+  },
+  {
+    "args": {},
+    "key": "err-duration-too-long",
+    "text": "The duration can be at most {$max_days} days."
+  },
+  {
+    "args": {
+      "max_days": "<max_days>"
+    },
+    "key": "err-duration-too-long",
+    "text": "The duration can be at most <max_days> days."
+  },
+  {
+    "args": {},
+    "key": "err-internal",
+    "text": "Something went wrong. Please try again later."
+  },
+  {
+    "args": {},
+    "key": "cmd-about-desc",
+    "text": "Show the bot's version, license and source code"
+  },
+  {
+    "args": {},
+    "key": "cmd-setup-desc",
+    "text": "Set up PolarBot: choose the modlog channel"
+  },
+  {
+    "args": {},
+    "key": "cmd-setup-opt-log-channel-desc",
+    "text": "Channel where moderation actions are logged"
+  },
+  {
+    "args": {},
+    "key": "cmd-config-desc",
+    "text": "View or change PolarBot's settings"
+  },
+  {
+    "args": {},
+    "key": "cmd-config-log-channel-desc",
+    "text": "Change or turn off the modlog channel"
+  },
+  {
+    "args": {},
+    "key": "cmd-config-log-channel-opt-channel-desc",
+    "text": "New modlog channel (leave empty to turn off logging)"
+  },
+  {
+    "args": {},
+    "key": "cmd-config-view-desc",
+    "text": "Show the current settings"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-desc",
+    "text": "Manage which roles have which permission level"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-set-desc",
+    "text": "Give a role a permission level"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-set-opt-role-desc",
+    "text": "The role"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-set-opt-level-desc",
+    "text": "The permission level"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-remove-desc",
+    "text": "Remove a role's permission level"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-remove-opt-role-desc",
+    "text": "The role"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-list-desc",
+    "text": "List the roles that have a permission level"
+  },
+  {
+    "args": {},
+    "key": "setup-done",
+    "text": "PolarBot is set up. Moderation actions will be logged in {$channel}."
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "setup-done",
+    "text": "PolarBot is set up. Moderation actions will be logged in <channel>."
+  },
+  {
+    "args": {},
+    "key": "config-log-channel-set",
+    "text": "Moderation actions will now be logged in {$channel}."
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "config-log-channel-set",
+    "text": "Moderation actions will now be logged in <channel>."
+  },
+  {
+    "args": {},
+    "key": "config-log-channel-cleared",
+    "text": "Moderation logging is now turned off."
+  },
+  {
+    "args": {},
+    "key": "config-view-title",
+    "text": "PolarBot settings"
+  },
+  {
+    "args": {},
+    "key": "config-view-log-channel",
+    "text": "Modlog channel"
+  },
+  {
+    "args": {},
+    "key": "config-view-log-channel-none",
+    "text": "None (logging is off)"
+  },
+  {
+    "args": {},
+    "key": "config-view-roles",
+    "text": "Role levels"
+  },
+  {
+    "args": {},
+    "key": "config-view-roles-empty",
+    "text": "No roles have a level. Members with Administrator count as Owner."
+  },
+  {
+    "args": {},
+    "key": "perms-set",
+    "text": "{$role} now has the {$level} level."
+  },
+  {
+    "args": {
+      "level": "<level>",
+      "role": "<role>"
+    },
+    "key": "perms-set",
+    "text": "<role> now has the <level> level."
+  },
+  {
+    "args": {},
+    "key": "perms-removed",
+    "text": "{$role} no longer has a permission level."
+  },
+  {
+    "args": {
+      "role": "<role>"
+    },
+    "key": "perms-removed",
+    "text": "<role> no longer has a permission level."
+  },
+  {
+    "args": {},
+    "key": "perms-list",
+    "text": "Roles with a permission level:"
+  },
+  {
+    "args": {},
+    "key": "perms-list-empty",
+    "text": "No roles have a permission level. Members with Administrator count as Owner, everyone else as User."
+  },
+  {
+    "args": {},
+    "key": "err-log-channel-no-access",
+    "text": "I can't post in that channel. I need View Channel, Send Messages and Embed Links there."
+  },
+  {
+    "args": {},
+    "key": "err-perms-everyone",
+    "text": "You can't give @everyone a permission level."
+  },
+  {
+    "args": {},
+    "key": "err-perms-unknown-role",
+    "text": "That role doesn't belong to this server."
+  },
+  {
+    "args": {},
+    "key": "cmd-config-announcements-channel-desc",
+    "text": "Choose the staff channel for PolarBot's update notices"
+  },
+  {
+    "args": {},
+    "key": "cmd-config-announcements-channel-opt-channel-desc",
+    "text": "Staff announcements channel (leave empty to detect it by name)"
+  },
+  {
+    "args": {},
+    "key": "config-announcements-set",
+    "text": "PolarBot's update notices will now be posted in {$channel}."
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "config-announcements-set",
+    "text": "PolarBot's update notices will now be posted in <channel>."
+  },
+  {
+    "args": {},
+    "key": "config-announcements-cleared",
+    "text": "The announcements channel is cleared. Update notices go to a channel named like \"staff-announcements\" if PolarBot finds one, otherwise to the modlog channel."
+  },
+  {
+    "args": {},
+    "key": "config-view-announcements",
+    "text": "Update notices"
+  },
+  {
+    "args": {},
+    "key": "config-view-announcements-configured",
+    "text": "{$channel}"
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "config-view-announcements-configured",
+    "text": "<channel>"
+  },
+  {
+    "args": {},
+    "key": "config-view-announcements-detected",
+    "text": "{$channel} (found by its name; set one with `/config announcements-channel`)"
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "config-view-announcements-detected",
+    "text": "<channel> (found by its name; set one with `/config announcements-channel`)"
+  },
+  {
+    "args": {},
+    "key": "config-view-announcements-log",
+    "text": "{$channel} (the modlog channel; set one with `/config announcements-channel`)"
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "config-view-announcements-log",
+    "text": "<channel> (the modlog channel; set one with `/config announcements-channel`)"
+  },
+  {
+    "args": {},
+    "key": "config-view-announcements-none",
+    "text": "Not posted: no announcements or modlog channel"
+  },
+  {
+    "args": {},
+    "key": "modlog-title-ban",
+    "text": "Member banned"
+  },
+  {
+    "args": {},
+    "key": "modlog-title-unban",
+    "text": "Member unbanned"
+  },
+  {
+    "args": {},
+    "key": "modlog-title-kick",
+    "text": "Member kicked"
+  },
+  {
+    "args": {},
+    "key": "modlog-title-timeout",
+    "text": "Member timed out"
+  },
+  {
+    "args": {},
+    "key": "modlog-title-untimeout",
+    "text": "Timeout removed"
+  },
+  {
+    "args": {},
+    "key": "modlog-title-warn",
+    "text": "Member warned"
+  },
+  {
+    "args": {},
+    "key": "modlog-field-target",
+    "text": "Member"
+  },
+  {
+    "args": {},
+    "key": "modlog-field-moderator",
+    "text": "Moderator"
+  },
+  {
+    "args": {},
+    "key": "modlog-field-reason",
+    "text": "Reason"
+  },
+  {
+    "args": {},
+    "key": "modlog-field-duration",
+    "text": "Duration"
+  },
+  {
+    "args": {},
+    "key": "modlog-no-reason",
+    "text": "No reason given"
+  },
+  {
+    "args": {},
+    "key": "duration-weeks",
+    "text": "{$n} w"
+  },
+  {
+    "args": {
+      "n": "<n>"
+    },
+    "key": "duration-weeks",
+    "text": "<n> w"
+  },
+  {
+    "args": {},
+    "key": "duration-days",
+    "text": "{$n} d"
+  },
+  {
+    "args": {
+      "n": "<n>"
+    },
+    "key": "duration-days",
+    "text": "<n> d"
+  },
+  {
+    "args": {},
+    "key": "duration-hours",
+    "text": "{$n} h"
+  },
+  {
+    "args": {
+      "n": "<n>"
+    },
+    "key": "duration-hours",
+    "text": "<n> h"
+  },
+  {
+    "args": {},
+    "key": "duration-minutes",
+    "text": "{$n} min"
+  },
+  {
+    "args": {
+      "n": "<n>"
+    },
+    "key": "duration-minutes",
+    "text": "<n> min"
+  },
+  {
+    "args": {},
+    "key": "duration-seconds",
+    "text": "{$n} s"
+  },
+  {
+    "args": {
+      "n": "<n>"
+    },
+    "key": "duration-seconds",
+    "text": "<n> s"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-desc",
+    "text": "Ban a user from the server"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-opt-user-desc",
+    "text": "User to ban"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-opt-reason-desc",
+    "text": "Reason, shown in the audit log and the modlog"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-opt-delete_messages-desc",
+    "text": "Also delete the user's recent messages"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-choice-none",
+    "text": "Don't delete any"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-choice-1h",
+    "text": "Previous hour"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-choice-1d",
+    "text": "Previous 24 hours"
+  },
+  {
+    "args": {},
+    "key": "cmd-ban-choice-7d",
+    "text": "Previous 7 days"
+  },
+  {
+    "args": {},
+    "key": "cmd-unban-desc",
+    "text": "Lift a user's ban"
+  },
+  {
+    "args": {},
+    "key": "cmd-unban-opt-user-desc",
+    "text": "User to unban (enter their user ID if they are not in the server)"
+  },
+  {
+    "args": {},
+    "key": "cmd-unban-opt-reason-desc",
+    "text": "Reason, shown in the audit log and the modlog"
+  },
+  {
+    "args": {},
+    "key": "cmd-kick-desc",
+    "text": "Kick a member from the server"
+  },
+  {
+    "args": {},
+    "key": "cmd-kick-opt-user-desc",
+    "text": "Member to kick"
+  },
+  {
+    "args": {},
+    "key": "cmd-kick-opt-reason-desc",
+    "text": "Reason, shown in the audit log and the modlog"
+  },
+  {
+    "args": {},
+    "key": "cmd-timeout-desc",
+    "text": "Time out a member so they cannot chat or talk"
+  },
+  {
+    "args": {},
+    "key": "cmd-timeout-opt-user-desc",
+    "text": "Member to time out"
+  },
+  {
+    "args": {},
+    "key": "cmd-timeout-opt-duration-desc",
+    "text": "Length, e.g. 10m, 1h30m or 7d (at most 28 days)"
+  },
+  {
+    "args": {},
+    "key": "cmd-timeout-opt-reason-desc",
+    "text": "Reason, shown in the audit log and the modlog"
+  },
+  {
+    "args": {},
+    "key": "cmd-untimeout-desc",
+    "text": "Remove a member's timeout"
+  },
+  {
+    "args": {},
+    "key": "cmd-untimeout-opt-user-desc",
+    "text": "Member whose timeout to remove"
+  },
+  {
+    "args": {},
+    "key": "cmd-untimeout-opt-reason-desc",
+    "text": "Reason, shown in the audit log and the modlog"
+  },
+  {
+    "args": {},
+    "key": "cmd-warn-desc",
+    "text": "Warn a member"
+  },
+  {
+    "args": {},
+    "key": "cmd-warn-opt-user-desc",
+    "text": "Member to warn"
+  },
+  {
+    "args": {},
+    "key": "cmd-warn-opt-reason-desc",
+    "text": "Reason for the warning (at most 500 characters)"
+  },
+  {
+    "args": {},
+    "key": "cmd-warnings-desc",
+    "text": "List a user's warnings"
+  },
+  {
+    "args": {},
+    "key": "cmd-warnings-opt-user-desc",
+    "text": "User whose warnings to show"
+  },
+  {
+    "args": {},
+    "key": "cmd-modlog-desc",
+    "text": "Show the latest moderation actions"
+  },
+  {
+    "args": {},
+    "key": "cmd-modlog-opt-user-desc",
+    "text": "Only show actions against this user"
+  },
+  {
+    "args": {},
+    "key": "mod-done-ban",
+    "text": "{$user} has been banned."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "mod-done-ban",
+    "text": "<user> has been banned."
+  },
+  {
+    "args": {},
+    "key": "mod-done-unban",
+    "text": "{$user} has been unbanned."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "mod-done-unban",
+    "text": "<user> has been unbanned."
+  },
+  {
+    "args": {},
+    "key": "mod-done-kick",
+    "text": "{$user} has been kicked."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "mod-done-kick",
+    "text": "<user> has been kicked."
+  },
+  {
+    "args": {},
+    "key": "mod-done-timeout",
+    "text": "{$user} has been timed out for {$duration}."
+  },
+  {
+    "args": {
+      "duration": "<duration>",
+      "user": "<user>"
+    },
+    "key": "mod-done-timeout",
+    "text": "<user> has been timed out for <duration>."
+  },
+  {
+    "args": {},
+    "key": "mod-done-untimeout",
+    "text": "The timeout for {$user} has been removed."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "mod-done-untimeout",
+    "text": "The timeout for <user> has been removed."
+  },
+  {
+    "args": {},
+    "key": "mod-done-warn",
+    "text": "{$user} has been warned."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "mod-done-warn",
+    "text": "<user> has been warned."
+  },
+  {
+    "args": {},
+    "key": "mod-done-not-logged",
+    "text": "Note: the action could not be saved to the moderation log."
+  },
+  {
+    "args": {},
+    "key": "err-not-banned",
+    "text": "That user is not banned."
+  },
+  {
+    "args": {},
+    "key": "warnings-title",
+    "text": "Warnings for {$user} ({$count})"
+  },
+  {
+    "args": {
+      "count": 0,
+      "user": "<user>"
+    },
+    "key": "warnings-title",
+    "text": "Warnings for <user> (0)"
+  },
+  {
+    "args": {
+      "count": 1,
+      "user": "<user>"
+    },
+    "key": "warnings-title",
+    "text": "Warnings for <user> (1)"
+  },
+  {
+    "args": {
+      "count": 5,
+      "user": "<user>"
+    },
+    "key": "warnings-title",
+    "text": "Warnings for <user> (5)"
+  },
+  {
+    "args": {},
+    "key": "warnings-empty",
+    "text": "{$user} has no warnings."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "warnings-empty",
+    "text": "<user> has no warnings."
+  },
+  {
+    "args": {},
+    "key": "warnings-more",
+    "text": "Showing the latest {$shown} of {$count}."
+  },
+  {
+    "args": {
+      "count": 0,
+      "shown": "<shown>"
+    },
+    "key": "warnings-more",
+    "text": "Showing the latest <shown> of 0."
+  },
+  {
+    "args": {
+      "count": 1,
+      "shown": "<shown>"
+    },
+    "key": "warnings-more",
+    "text": "Showing the latest <shown> of 1."
+  },
+  {
+    "args": {
+      "count": 5,
+      "shown": "<shown>"
+    },
+    "key": "warnings-more",
+    "text": "Showing the latest <shown> of 5."
+  },
+  {
+    "args": {},
+    "key": "modlog-list-title",
+    "text": "Moderation log"
+  },
+  {
+    "args": {},
+    "key": "modlog-list-title-user",
+    "text": "Moderation log for {$user}"
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "modlog-list-title-user",
+    "text": "Moderation log for <user>"
+  },
+  {
+    "args": {},
+    "key": "modlog-empty",
+    "text": "No moderation actions have been logged yet."
+  },
+  {
+    "args": {},
+    "key": "modlog-empty-user",
+    "text": "No moderation actions have been logged for {$user}."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "modlog-empty-user",
+    "text": "No moderation actions have been logged for <user>."
+  },
+  {
+    "args": {},
+    "key": "scan-reason-lookalike",
+    "text": "{$domain} imitates {$brand}"
+  },
+  {
+    "args": {
+      "brand": "<brand>",
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-lookalike",
+    "text": "<domain> imitates <brand>"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-punycode",
+    "text": "{$domain} mixes alphabets in its name (punycode)"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-punycode",
+    "text": "<domain> mixes alphabets in its name (punycode)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-ip-url",
+    "text": "Link to a raw IP address ({$domain})"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-ip-url",
+    "text": "Link to a raw IP address (<domain>)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-shortener",
+    "text": "Link shortener {$domain} hides the real destination"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-shortener",
+    "text": "Link shortener <domain> hides the real destination"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-suspicious-tld",
+    "text": "{$domain} uses a throwaway domain ending with bait words"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-suspicious-tld",
+    "text": "<domain> uses a throwaway domain ending with bait words"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-masked-link",
+    "text": "Masked link shows {$shown} but goes to {$domain}"
+  },
+  {
+    "args": {
+      "domain": "<domain>",
+      "shown": "<shown>"
+    },
+    "key": "scan-reason-masked-link",
+    "text": "Masked link shows <shown> but goes to <domain>"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-allowlisted",
+    "text": "{$domain} is on this server's allow list"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-allowlisted",
+    "text": "<domain> is on this server's allow list"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-guild-blocked",
+    "text": "{$domain} is on this server's block list"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-guild-blocked",
+    "text": "<domain> is on this server's block list"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-scam-phrase",
+    "text": "Scam phrase: \"{$phrase}\""
+  },
+  {
+    "args": {
+      "phrase": "<phrase>"
+    },
+    "key": "scan-reason-scam-phrase",
+    "text": "Scam phrase: \"<phrase>\""
+  },
+  {
+    "args": {},
+    "key": "scan-reason-invite",
+    "text": "Discord server invite (invites are not allowed here)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-mass-mention",
+    "text": "{$count} user or role mentions"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scan-reason-mass-mention",
+    "text": "0 user or role mentions"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scan-reason-mass-mention",
+    "text": "1 user or role mentions"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scan-reason-mass-mention",
+    "text": "5 user or role mentions"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-everyone",
+    "text": "Tried to mention @everyone or @here"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-new-account",
+    "text": "New account: created {$hours} h ago"
+  },
+  {
+    "args": {
+      "hours": "<hours>"
+    },
+    "key": "scan-reason-new-account",
+    "text": "New account: created <hours> h ago"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-recently-joined",
+    "text": "Joined the server {$minutes} min ago"
+  },
+  {
+    "args": {
+      "minutes": "<minutes>"
+    },
+    "key": "scan-reason-recently-joined",
+    "text": "Joined the server <minutes> min ago"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-prior-punishments",
+    "text": "Punishment history: {$count} in this server in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scan-reason-prior-punishments",
+    "text": "Punishment history: 0 in this server in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scan-reason-prior-punishments",
+    "text": "Punishment history: 1 in this server in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scan-reason-prior-punishments",
+    "text": "Punishment history: 5 in this server in the last 180 days"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-attachment-executable",
+    "text": "Program or installer attachment (.{$extension})"
+  },
+  {
+    "args": {
+      "extension": "<extension>"
+    },
+    "key": "scan-reason-attachment-executable",
+    "text": "Program or installer attachment (.<extension>)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-attachment-script",
+    "text": "Script attachment that runs when opened (.{$extension})"
+  },
+  {
+    "args": {
+      "extension": "<extension>"
+    },
+    "key": "scan-reason-attachment-script",
+    "text": "Script attachment that runs when opened (.<extension>)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-attachment-double-extension",
+    "text": "Double extension: looks like .{$shown} but is .{$extension}"
+  },
+  {
+    "args": {
+      "extension": "<extension>",
+      "shown": "<shown>"
+    },
+    "key": "scan-reason-attachment-double-extension",
+    "text": "Double extension: looks like .<shown> but is .<extension>"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-attachment-type-mismatch",
+    "text": "File type mismatch: named .{$extension} but sent as {$type}"
+  },
+  {
+    "args": {
+      "extension": "<extension>",
+      "type": "<type>"
+    },
+    "key": "scan-reason-attachment-type-mismatch",
+    "text": "File type mismatch: named .<extension> but sent as <type>"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-critical-phrase",
+    "text": "Critical scam phrase: \"{$phrase}\""
+  },
+  {
+    "args": {
+      "phrase": "<phrase>"
+    },
+    "key": "scan-reason-critical-phrase",
+    "text": "Critical scam phrase: \"<phrase>\""
+  },
+  {
+    "args": {},
+    "key": "scan-reason-funnel-off-platform",
+    "text": "Asks to move the chat to another app (Snapchat, Telegram, WhatsApp, …)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-funnel-alt-shy",
+    "text": "Claims to write from an \"alt account\" out of shyness"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-funnel-personal-account",
+    "text": "Asks you to message their \"personal\" or \"main\" account"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-funnel-cold-opener",
+    "text": "Cold-contact opener (\"saw you were online\", \"hope I'm not bothering you\")"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-funnel-combo",
+    "text": "{$count} steps of a move-off-Discord pattern together"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scan-reason-funnel-combo",
+    "text": "0 steps of a move-off-Discord pattern together"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scan-reason-funnel-combo",
+    "text": "1 steps of a move-off-Discord pattern together"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scan-reason-funnel-combo",
+    "text": "5 steps of a move-off-Discord pattern together"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-profile-link",
+    "text": "Link to a Discord user profile"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-hacked-burst",
+    "text": "Same message with a link posted in {$channels} channels within {$seconds} s (possible hacked account)"
+  },
+  {
+    "args": {
+      "channels": "<channels>",
+      "seconds": "<seconds>"
+    },
+    "key": "scan-reason-hacked-burst",
+    "text": "Same message with a link posted in <channels> channels within <seconds> s (possible hacked account)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-flood",
+    "text": "{$count} messages within {$seconds} s (flood)"
+  },
+  {
+    "args": {
+      "count": 0,
+      "seconds": "<seconds>"
+    },
+    "key": "scan-reason-flood",
+    "text": "0 messages within <seconds> s (flood)"
+  },
+  {
+    "args": {
+      "count": 1,
+      "seconds": "<seconds>"
+    },
+    "key": "scan-reason-flood",
+    "text": "1 messages within <seconds> s (flood)"
+  },
+  {
+    "args": {
+      "count": 5,
+      "seconds": "<seconds>"
+    },
+    "key": "scan-reason-flood",
+    "text": "5 messages within <seconds> s (flood)"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-threat-list",
+    "text": "{$domain} is on a known phishing/scam domain list"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-threat-list",
+    "text": "<domain> is on a known phishing/scam domain list"
+  },
+  {
+    "args": {},
+    "key": "scan-reason-adult-domain",
+    "text": "Adult site link: {$domain} (not a scam signal)"
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-reason-adult-domain",
+    "text": "Adult site link: <domain> (not a scam signal)"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-desc",
+    "text": "Configure the scam and spam scanner"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-status-desc",
+    "text": "Show the scanner settings for this server"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-enable-desc",
+    "text": "Turn the scanner on"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-disable-desc",
+    "text": "Turn the scanner off"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-actions-desc",
+    "text": "Let the scanner delete and punish, or only log (log-only mode)"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-actions-opt-enabled-desc",
+    "text": "True to let the scanner act, false for log-only mode"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-thresholds-desc",
+    "text": "Set the scores (1 to 100) at which the scanner logs, deletes and punishes"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-thresholds-opt-log-desc",
+    "text": "Log flagged messages at or above this score"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-thresholds-opt-delete-desc",
+    "text": "Delete flagged messages at or above this score"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-thresholds-opt-punish-desc",
+    "text": "Punish the author at or above this score"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-punishment-desc",
+    "text": "Choose what happens to the author at the punish threshold"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-punishment-opt-action-desc",
+    "text": "The punishment"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-punishment-opt-duration-desc",
+    "text": "Timeout length, e.g. 1h or 2d (1 minute to 28 days)"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-hacked-desc",
+    "text": "Choose what happens when an account posts the same link in many channels"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-hacked-opt-action-desc",
+    "text": "The action"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-mod-role-desc",
+    "text": "Set the role pinged on punishments and hacked accounts"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-mod-role-opt-role-desc",
+    "text": "The mod role (leave empty to clear it)"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-invites-desc",
+    "text": "Choose whether Discord invite links are allowed"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-invites-opt-allow-desc",
+    "text": "True to allow invites, false to flag them"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-channel-desc",
+    "text": "Monitor or exempt a channel, or clear its rule"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-channel-opt-channel-desc",
+    "text": "The channel"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-channel-opt-rule-desc",
+    "text": "The rule for this channel"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-channel-mode-desc",
+    "text": "Scan all channels or only the monitored ones"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-channel-mode-opt-mode-desc",
+    "text": "Which channels to scan"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-exempt-role-desc",
+    "text": "Exempt a role from the scanner, or stop exempting it"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-exempt-role-opt-role-desc",
+    "text": "The role"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-exempt-role-opt-exempt-desc",
+    "text": "True to exempt the role, false to scan it again"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-allow-desc",
+    "text": "Add a domain to the allow list"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-allow-opt-domain-desc",
+    "text": "The domain, e.g. example.com"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-block-desc",
+    "text": "Add a domain to the block list"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-block-opt-domain-desc",
+    "text": "The domain, e.g. example.com"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-unlist-desc",
+    "text": "Remove a domain from the allow or block list"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-unlist-opt-domain-desc",
+    "text": "The domain, e.g. example.com"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-analyze-desc",
+    "text": "Dry run: rate a text, message link or attachment without acting or storing"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-analyze-opt-text-desc",
+    "text": "Text to analyze"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-analyze-opt-message-desc",
+    "text": "Link to a message in this server"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-analyze-opt-attachment-desc",
+    "text": "A file to rate by its name and type; an image is also read for text"
+  },
+  {
+    "args": {},
+    "key": "cmd-analyze-menu-desc",
+    "text": "Right-click a message, then Apps, then Analyze with PolarBot: a dry-run scanner rating"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-title",
+    "text": "Scanner settings"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-enabled",
+    "text": "Status"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-actions",
+    "text": "Actions"
+  },
+  {
+    "args": {},
+    "key": "scanner-actions-status-on",
+    "text": "On: deletes and punishes at the thresholds below"
+  },
+  {
+    "args": {},
+    "key": "scanner-actions-status-off",
+    "text": "Log-only mode: flagged messages are only logged. Turn actions on with /scanner actions enabled:True"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-thresholds",
+    "text": "Thresholds"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-thresholds-value",
+    "text": "Log {$log} · Delete {$delete} · Punish {$punish}"
+  },
+  {
+    "args": {
+      "delete": "<delete>",
+      "log": "<log>",
+      "punish": "<punish>"
+    },
+    "key": "scanner-status-thresholds-value",
+    "text": "Log <log> · Delete <delete> · Punish <punish>"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-punishment",
+    "text": "Punishment"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-hacked",
+    "text": "Hacked accounts"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-mod-role",
+    "text": "Mod role"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-invites",
+    "text": "Discord invites"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-channel-mode",
+    "text": "Channels"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-monitored",
+    "text": "Monitored channels"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-exempt-channels",
+    "text": "Exempt channels"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-exempt-roles",
+    "text": "Exempt roles"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-allow",
+    "text": "Allowed domains"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-block",
+    "text": "Blocked domains"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-threat",
+    "text": "Threat list entries"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-inactive",
+    "text": "(inactive: log-only mode)"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-mod-role-hint",
+    "text": "No ping role is chosen, so the roles given Mod or Admin with /perms are pinged (up to 3). Choose one with /scanner mod-role to override."
+  },
+  {
+    "args": {},
+    "key": "scanner-status-stats",
+    "text": "Flagged messages"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-stats-value",
+    "text": "Today (UTC): {$today_flagged} flagged · {$today_acted} acted on\nLast 7 days: {$week_flagged} flagged · {$week_acted} acted on"
+  },
+  {
+    "args": {
+      "today_acted": "<today_acted>",
+      "today_flagged": "<today_flagged>",
+      "week_acted": "<week_acted>",
+      "week_flagged": "<week_flagged>"
+    },
+    "key": "scanner-status-stats-value",
+    "text": "Today (UTC): <today_flagged> flagged · <today_acted> acted on\nLast 7 days: <week_flagged> flagged · <week_acted> acted on"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-rules",
+    "text": "Exemptions and domain rules"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-no-rules",
+    "text": "No exemptions or domain rules"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-title",
+    "text": "Scanner analysis (dry run)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-dry-run",
+    "text": "Nothing was stored, deleted or posted, and nobody was punished."
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-footer",
+    "text": "Flood and hacked-account checks need live messages and are not part of a dry run."
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-source-text",
+    "text": "Source: pasted text (scored as an established member with no history)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-source-message",
+    "text": "Source: {$link}"
+  },
+  {
+    "args": {
+      "link": "<link>"
+    },
+    "key": "scanner-analyze-source-message",
+    "text": "Source: <link>"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-source-attachments",
+    "text": "Source: {$count} uploaded attachments"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scanner-analyze-source-attachments",
+    "text": "Source: 0 uploaded attachments"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scanner-analyze-source-attachments",
+    "text": "Source: 1 uploaded attachment"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scanner-analyze-source-attachments",
+    "text": "Source: 5 uploaded attachments"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-field-rating",
+    "text": "Rating"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-rating-value",
+    "text": "**{$rating}/100** · {$band}"
+  },
+  {
+    "args": {
+      "band": "<band>",
+      "rating": "<rating>"
+    },
+    "key": "scanner-analyze-rating-value",
+    "text": "**<rating>/100** · <band>"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-scanner-score",
+    "text": "Scanner score {$score}/100 (attachment checks are not part of the live scanner yet)"
+  },
+  {
+    "args": {
+      "score": "<score>"
+    },
+    "key": "scanner-analyze-scanner-score",
+    "text": "Scanner score <score>/100 (attachment checks are not part of the live scanner yet)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-band-low",
+    "text": "Low"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-band-elevated",
+    "text": "Elevated"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-band-high",
+    "text": "High"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-band-severe",
+    "text": "Severe"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-field-would",
+    "text": "The scanner would"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-disabled",
+    "text": "Do nothing: the scanner is off in this server"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-nothing",
+    "text": "Do nothing: below the log threshold ({$threshold})"
+  },
+  {
+    "args": {
+      "threshold": "<threshold>"
+    },
+    "key": "scanner-analyze-would-nothing",
+    "text": "Do nothing: below the log threshold (<threshold>)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-log",
+    "text": "Log it and post a card for the mods"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-del",
+    "text": "Delete the message"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-to",
+    "text": "Delete the message and time out the author"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-kick",
+    "text": "Delete the message and kick the author"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-ban",
+    "text": "Delete the message and ban the author"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-hack",
+    "text": "Delete the matching messages (hacked account)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-log-only",
+    "text": "Only log it: log-only mode is on (with actions on: {$otherwise})"
+  },
+  {
+    "args": {
+      "otherwise": "<otherwise>"
+    },
+    "key": "scanner-analyze-would-log-only",
+    "text": "Only log it: log-only mode is on (with actions on: <otherwise>)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-field-reasons",
+    "text": "Reasons (weight)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-no-reasons",
+    "text": "No signals: nothing in the text looks like spam or a scam"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-more",
+    "text": "…and {$count} more"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scanner-analyze-more",
+    "text": "…and 0 more"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scanner-analyze-more",
+    "text": "…and 1 more"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scanner-analyze-more",
+    "text": "…and 5 more"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-field-domains",
+    "text": "Domains (⚠ = risky)"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-field-attachment",
+    "text": "Attachment {$n}"
+  },
+  {
+    "args": {
+      "n": "<n>"
+    },
+    "key": "scanner-analyze-field-attachment",
+    "text": "Attachment <n>"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-attachment-clean",
+    "text": "No warning signs in the name or type"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-image-later",
+    "text": "Image content checks (known-bad hashes, NSFW) arrive in a later release."
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-image",
+    "text": "image"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-video",
+    "text": "video"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-audio",
+    "text": "audio"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-executable",
+    "text": "program"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-script",
+    "text": "script"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-archive",
+    "text": "archive"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-document",
+    "text": "document"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-class-other",
+    "text": "file"
+  },
+  {
+    "args": {},
+    "key": "scanner-none",
+    "text": "None"
+  },
+  {
+    "args": {},
+    "key": "scanner-on",
+    "text": "On"
+  },
+  {
+    "args": {},
+    "key": "scanner-off",
+    "text": "Off"
+  },
+  {
+    "args": {},
+    "key": "scanner-punish-none",
+    "text": "No punishment"
+  },
+  {
+    "args": {},
+    "key": "scanner-punish-timeout",
+    "text": "Timeout for {$duration}"
+  },
+  {
+    "args": {
+      "duration": "<duration>"
+    },
+    "key": "scanner-punish-timeout",
+    "text": "Timeout for <duration>"
+  },
+  {
+    "args": {},
+    "key": "scanner-punish-kick",
+    "text": "Kick"
+  },
+  {
+    "args": {},
+    "key": "scanner-punish-ban",
+    "text": "Ban"
+  },
+  {
+    "args": {},
+    "key": "scanner-hacked-none",
+    "text": "Do nothing"
+  },
+  {
+    "args": {},
+    "key": "scanner-hacked-delete",
+    "text": "Delete the messages"
+  },
+  {
+    "args": {},
+    "key": "scanner-hacked-delete_timeout",
+    "text": "Delete the messages and time out the author"
+  },
+  {
+    "args": {},
+    "key": "scanner-invites-allowed",
+    "text": "Allowed"
+  },
+  {
+    "args": {},
+    "key": "scanner-invites-flagged",
+    "text": "Flagged"
+  },
+  {
+    "args": {},
+    "key": "scanner-mode-all",
+    "text": "All channels except exempt ones"
+  },
+  {
+    "args": {},
+    "key": "scanner-mode-selected",
+    "text": "Only monitored channels"
+  },
+  {
+    "args": {},
+    "key": "scanner-enabled",
+    "text": "The scanner is now on."
+  },
+  {
+    "args": {},
+    "key": "scanner-disabled",
+    "text": "The scanner is now off."
+  },
+  {
+    "args": {},
+    "key": "scanner-actions-on",
+    "text": "Scanner actions are on: flagged messages are deleted and authors punished at the thresholds."
+  },
+  {
+    "args": {},
+    "key": "scanner-actions-off",
+    "text": "Log-only mode: the scanner only logs flagged messages and never deletes or punishes."
+  },
+  {
+    "args": {},
+    "key": "scanner-thresholds-set",
+    "text": "Thresholds set: log {$log}, delete {$delete}, punish {$punish}."
+  },
+  {
+    "args": {
+      "delete": "<delete>",
+      "log": "<log>",
+      "punish": "<punish>"
+    },
+    "key": "scanner-thresholds-set",
+    "text": "Thresholds set: log <log>, delete <delete>, punish <punish>."
+  },
+  {
+    "args": {},
+    "key": "scanner-punishment-set",
+    "text": "Punishment at the punish threshold: {$action}."
+  },
+  {
+    "args": {
+      "action": "<action>"
+    },
+    "key": "scanner-punishment-set",
+    "text": "Punishment at the punish threshold: <action>."
+  },
+  {
+    "args": {},
+    "key": "scanner-hacked-set",
+    "text": "Hacked accounts: {$action}."
+  },
+  {
+    "args": {
+      "action": "<action>"
+    },
+    "key": "scanner-hacked-set",
+    "text": "Hacked accounts: <action>."
+  },
+  {
+    "args": {},
+    "key": "scanner-mod-role-set",
+    "text": "{$role} is now the mod role. It is pinged on punishments and hacked accounts."
+  },
+  {
+    "args": {
+      "role": "<role>"
+    },
+    "key": "scanner-mod-role-set",
+    "text": "<role> is now the mod role. It is pinged on punishments and hacked accounts."
+  },
+  {
+    "args": {},
+    "key": "scanner-mod-role-cleared",
+    "text": "The mod role is cleared."
+  },
+  {
+    "args": {},
+    "key": "scanner-invites-on",
+    "text": "Discord invite links are now allowed."
+  },
+  {
+    "args": {},
+    "key": "scanner-invites-off",
+    "text": "Discord invite links are now flagged."
+  },
+  {
+    "args": {},
+    "key": "scanner-channel-monitor",
+    "text": "{$channel} is now monitored."
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "scanner-channel-monitor",
+    "text": "<channel> is now monitored."
+  },
+  {
+    "args": {},
+    "key": "scanner-channel-exempt",
+    "text": "{$channel} is now exempt from the scanner."
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "scanner-channel-exempt",
+    "text": "<channel> is now exempt from the scanner."
+  },
+  {
+    "args": {},
+    "key": "scanner-channel-cleared",
+    "text": "{$channel} no longer has a scanner rule."
+  },
+  {
+    "args": {
+      "channel": "<channel>"
+    },
+    "key": "scanner-channel-cleared",
+    "text": "<channel> no longer has a scanner rule."
+  },
+  {
+    "args": {},
+    "key": "scanner-channel-mode-set",
+    "text": "The scanner now scans: {$mode}."
+  },
+  {
+    "args": {
+      "mode": "<mode>"
+    },
+    "key": "scanner-channel-mode-set",
+    "text": "The scanner now scans: <mode>."
+  },
+  {
+    "args": {},
+    "key": "scanner-channel-mode-selected-hint",
+    "text": "Use /scanner channel to choose the monitored channels."
+  },
+  {
+    "args": {},
+    "key": "scanner-exempt-role-added",
+    "text": "Members with {$role} are now exempt from the scanner."
+  },
+  {
+    "args": {
+      "role": "<role>"
+    },
+    "key": "scanner-exempt-role-added",
+    "text": "Members with <role> are now exempt from the scanner."
+  },
+  {
+    "args": {},
+    "key": "scanner-exempt-role-removed",
+    "text": "Members with {$role} are scanned again."
+  },
+  {
+    "args": {
+      "role": "<role>"
+    },
+    "key": "scanner-exempt-role-removed",
+    "text": "Members with <role> are scanned again."
+  },
+  {
+    "args": {},
+    "key": "scanner-domain-allowed",
+    "text": "{$domain} is now on the allow list."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scanner-domain-allowed",
+    "text": "<domain> is now on the allow list."
+  },
+  {
+    "args": {},
+    "key": "scanner-domain-blocked",
+    "text": "{$domain} is now on the block list."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scanner-domain-blocked",
+    "text": "<domain> is now on the block list."
+  },
+  {
+    "args": {},
+    "key": "scanner-domain-unlisted",
+    "text": "{$domain} is no longer on the allow or block list."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scanner-domain-unlisted",
+    "text": "<domain> is no longer on the allow or block list."
+  },
+  {
+    "args": {},
+    "key": "err-analyze-nothing",
+    "text": "Give a text, a message link or an attachment to analyze."
+  },
+  {
+    "args": {},
+    "key": "err-analyze-bad-link",
+    "text": "That isn't a message link. Right-click a message, choose Copy Message Link and paste it."
+  },
+  {
+    "args": {},
+    "key": "err-analyze-other-guild",
+    "text": "That message is in another server. Only messages in this server can be analyzed."
+  },
+  {
+    "args": {},
+    "key": "err-analyze-no-access",
+    "text": "You can't read messages in that channel, so it can't be analyzed for you."
+  },
+  {
+    "args": {},
+    "key": "err-analyze-message-unavailable",
+    "text": "That message can't be read: it may be deleted, or I can't see that channel."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-thresholds-none",
+    "text": "Give at least one threshold."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-threshold-range",
+    "text": "Each threshold must be from 1 to 100."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-thresholds-order",
+    "text": "The thresholds must be in order: log ≤ delete ≤ punish."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-timeout-too-short",
+    "text": "The timeout must be at least 1 minute."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-bad-domain",
+    "text": "That isn't a valid domain. Use a name like example.com."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-public-suffix",
+    "text": "That is a public suffix shared by many sites. Use a full domain like example.co.uk."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-official-domain",
+    "text": "You can't block an official domain such as discord.com."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-domain-not-listed",
+    "text": "That domain isn't on the allow or block list."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-unknown-channel",
+    "text": "That channel doesn't belong to this server."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-unknown-role",
+    "text": "That role doesn't belong to this server."
+  },
+  {
+    "args": {},
+    "key": "err-scanner-everyone-role",
+    "text": "You can't use @everyone here."
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-nsfw-links-desc",
+    "text": "Choose what happens to links to adult sites (never in age-restricted channels)"
+  },
+  {
+    "args": {},
+    "key": "cmd-scanner-nsfw-links-opt-action-desc",
+    "text": "Ignore, Log, Delete, or Delete and time out"
+  },
+  {
+    "args": {},
+    "key": "scanner-nsfw-ignore",
+    "text": "Ignored"
+  },
+  {
+    "args": {},
+    "key": "scanner-nsfw-log",
+    "text": "Logged"
+  },
+  {
+    "args": {},
+    "key": "scanner-nsfw-delete",
+    "text": "Deleted"
+  },
+  {
+    "args": {},
+    "key": "scanner-nsfw-delete-timeout",
+    "text": "Deleted and the author timed out"
+  },
+  {
+    "args": {},
+    "key": "scanner-nsfw-set",
+    "text": "Adult-site links: {$action}. Channels Discord marks age-restricted are never affected."
+  },
+  {
+    "args": {
+      "action": "<action>"
+    },
+    "key": "scanner-nsfw-set",
+    "text": "Adult-site links: <action>. Channels Discord marks age-restricted are never affected."
+  },
+  {
+    "args": {},
+    "key": "scanner-nsfw-log-only-hint",
+    "text": "The scanner is in log-only mode, so these links are only logged until you run `/scanner actions enabled:True`."
+  },
+  {
+    "args": {},
+    "key": "scanner-status-nsfw",
+    "text": "Adult-site links"
+  },
+  {
+    "args": {},
+    "key": "scanner-status-nsfw-lists",
+    "text": "{$count} domains on the adult-site lists"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scanner-status-nsfw-lists",
+    "text": "0 domains on the adult-site lists"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scanner-status-nsfw-lists",
+    "text": "1 domains on the adult-site lists"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scanner-status-nsfw-lists",
+    "text": "5 domains on the adult-site lists"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-field-why",
+    "text": "Why"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-field-what-to-do",
+    "text": "What to do"
+  },
+  {
+    "args": {},
+    "key": "scanner-analyze-would-nsfw",
+    "text": "Adult-site link: {$action} (never in age-restricted channels)"
+  },
+  {
+    "args": {
+      "action": "<action>"
+    },
+    "key": "scanner-analyze-would-nsfw",
+    "text": "Adult-site link: <action> (never in age-restricted channels)"
+  },
+  {
+    "args": {},
+    "key": "scan-card-title",
+    "text": "Flagged message · score {$score}"
+  },
+  {
+    "args": {
+      "score": "<score>"
+    },
+    "key": "scan-card-title",
+    "text": "Flagged message · score <score>"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-action",
+    "text": "Action"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-author",
+    "text": "Author"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-channel",
+    "text": "Channel"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-message",
+    "text": "Message"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-content",
+    "text": "Content"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-reasons",
+    "text": "Reasons"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-domains",
+    "text": "Domains (⚠ = risky)"
+  },
+  {
+    "args": {},
+    "key": "scan-card-field-handled",
+    "text": "Handled"
+  },
+  {
+    "args": {},
+    "key": "scan-card-no-reasons",
+    "text": "No single reason stands out"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-log",
+    "text": "Logged only"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-del",
+    "text": "Message deleted"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-to",
+    "text": "Message deleted, author timed out"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-kick",
+    "text": "Message deleted, author kicked"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-ban",
+    "text": "Message deleted, author banned"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-hack",
+    "text": "Hacked account: matching messages deleted"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-hack-timeout",
+    "text": "Hacked account: matching messages deleted, author timed out"
+  },
+  {
+    "args": {},
+    "key": "scan-card-action-failed",
+    "text": "⚠ Failed: {$error}"
+  },
+  {
+    "args": {
+      "error": "<error>"
+    },
+    "key": "scan-card-action-failed",
+    "text": "⚠ Failed: <error>"
+  },
+  {
+    "args": {},
+    "key": "scan-card-btn-yes",
+    "text": "Scam"
+  },
+  {
+    "args": {},
+    "key": "scan-card-btn-no",
+    "text": "Not scam"
+  },
+  {
+    "args": {},
+    "key": "scan-card-btn-undo",
+    "text": "Undo"
+  },
+  {
+    "args": {},
+    "key": "scan-card-btn-act",
+    "text": "Delete & time out"
+  },
+  {
+    "args": {},
+    "key": "scan-card-handled",
+    "text": "Handled by {$moderator}: {$outcome}"
+  },
+  {
+    "args": {
+      "moderator": "<moderator>",
+      "outcome": "<outcome>"
+    },
+    "key": "scan-card-handled",
+    "text": "Handled by <moderator>: <outcome>"
+  },
+  {
+    "args": {},
+    "key": "scan-card-more-messages",
+    "text": "{$count} more flagged messages from this author were deleted"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scan-card-more-messages",
+    "text": "0 more flagged messages from this author were deleted"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scan-card-more-messages",
+    "text": "1 more flagged message from this author was deleted"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scan-card-more-messages",
+    "text": "5 more flagged messages from this author were deleted"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-invalid",
+    "text": "This button is no longer valid."
+  },
+  {
+    "args": {},
+    "key": "scan-btn-wrong-guild",
+    "text": "This card belongs to another server."
+  },
+  {
+    "args": {},
+    "key": "scan-btn-already-handled",
+    "text": "This card has already been handled."
+  },
+  {
+    "args": {},
+    "key": "scan-btn-outcome-yes",
+    "text": "confirmed as scam"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-outcome-no",
+    "text": "marked as not scam"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-outcome-blocked",
+    "text": "added to the block list: {$domains}"
+  },
+  {
+    "args": {
+      "domains": "<domains>"
+    },
+    "key": "scan-btn-outcome-blocked",
+    "text": "added to the block list: <domains>"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-outcome-lifted-timeout",
+    "text": "timeout lifted"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-outcome-lifted-ban",
+    "text": "ban lifted"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-outcome-nothing-to-undo",
+    "text": "nothing to undo"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-outcome-failed",
+    "text": "failed: {$error}"
+  },
+  {
+    "args": {
+      "error": "<error>"
+    },
+    "key": "scan-btn-outcome-failed",
+    "text": "failed: <error>"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-offer",
+    "text": "Only a log was made. Delete the message and time out {$user}? {$link}"
+  },
+  {
+    "args": {
+      "link": "<link>",
+      "user": "<user>"
+    },
+    "key": "scan-btn-offer",
+    "text": "Only a log was made. Delete the message and time out <user>? <link>"
+  },
+  {
+    "args": {},
+    "key": "scan-btn-act-done",
+    "text": "Message deleted and {$user} timed out."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "scan-btn-act-done",
+    "text": "Message deleted and <user> timed out."
+  },
+  {
+    "args": {},
+    "key": "cmd-config-log-level-desc",
+    "text": "Choose how much is posted in the log channel (0 to 10)"
+  },
+  {
+    "args": {},
+    "key": "cmd-config-log-level-opt-level-desc",
+    "text": "0 posts nothing, 10 posts everything; each level adds to the one below"
+  },
+  {
+    "args": {},
+    "key": "log-level-set",
+    "text": "The log level is now {$level}. {$description}"
+  },
+  {
+    "args": {
+      "description": "<description>",
+      "level": "<level>"
+    },
+    "key": "log-level-set",
+    "text": "The log level is now <level>. <description>"
+  },
+  {
+    "args": {},
+    "key": "log-level-set-no-channel",
+    "text": "No log channel is set, so nothing is posted yet. Set one with /config log-channel."
+  },
+  {
+    "args": {},
+    "key": "config-view-log-level",
+    "text": "Log level"
+  },
+  {
+    "args": {},
+    "key": "config-view-log-level-value",
+    "text": "{$level}: {$description}"
+  },
+  {
+    "args": {
+      "description": "<description>",
+      "level": "<level>"
+    },
+    "key": "config-view-log-level-value",
+    "text": "<level>: <description>"
+  },
+  {
+    "args": {},
+    "key": "log-level-0",
+    "text": "Nothing is logged."
+  },
+  {
+    "args": {},
+    "key": "log-level-1",
+    "text": "Adds scanner punishments: deletes, timeouts, kicks, bans and hacked accounts."
+  },
+  {
+    "args": {},
+    "key": "log-level-2",
+    "text": "Adds moderation done through PolarBot."
+  },
+  {
+    "args": {},
+    "key": "log-level-3",
+    "text": "Adds every message the scanner flags."
+  },
+  {
+    "args": {},
+    "key": "log-level-4",
+    "text": "Adds Discord's own moderation: bans, unbans, timeouts, kicks and AutoMod actions."
+  },
+  {
+    "args": {},
+    "key": "log-level-5",
+    "text": "Adds members joining and leaving, and invites being created, deleted and used."
+  },
+  {
+    "args": {},
+    "key": "log-level-6",
+    "text": "Adds deleted and edited messages, with the text before and after when known."
+  },
+  {
+    "args": {},
+    "key": "log-level-7",
+    "text": "Adds changes to roles, channels, the server, emojis, stickers and webhooks."
+  },
+  {
+    "args": {},
+    "key": "log-level-8",
+    "text": "Adds nickname, avatar, username and role changes, and voice activity."
+  },
+  {
+    "args": {},
+    "key": "log-level-9",
+    "text": "Adds reactions, threads, pins and every scan score with its reasons."
+  },
+  {
+    "args": {},
+    "key": "log-level-10",
+    "text": "Adds every message, presence, typing, command and other Discord event."
+  },
+  {
+    "args": {},
+    "key": "log-events-dropped",
+    "text": "{$count} events were dropped because too many happened at once."
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "log-events-dropped",
+    "text": "0 events were dropped because too many happened at once."
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "log-events-dropped",
+    "text": "1 event was dropped because too many happened at once."
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "log-events-dropped",
+    "text": "5 events were dropped because too many happened at once."
+  },
+  {
+    "args": {},
+    "key": "log-footer",
+    "text": "Log level {$level}"
+  },
+  {
+    "args": {
+      "level": "<level>"
+    },
+    "key": "log-footer",
+    "text": "Log level <level>"
+  },
+  {
+    "args": {},
+    "key": "log-empty",
+    "text": "(empty)"
+  },
+  {
+    "args": {},
+    "key": "log-none",
+    "text": "None"
+  },
+  {
+    "args": {},
+    "key": "log-unknown",
+    "text": "Unknown"
+  },
+  {
+    "args": {},
+    "key": "log-unlimited",
+    "text": "Unlimited"
+  },
+  {
+    "args": {},
+    "key": "log-never",
+    "text": "Never"
+  },
+  {
+    "args": {},
+    "key": "log-no-reason",
+    "text": "No reason given"
+  },
+  {
+    "args": {},
+    "key": "log-not-cached",
+    "text": "Not available (the message was not cached)"
+  },
+  {
+    "args": {},
+    "key": "log-field-user",
+    "text": "User"
+  },
+  {
+    "args": {},
+    "key": "log-field-author",
+    "text": "Author"
+  },
+  {
+    "args": {},
+    "key": "log-field-moderator",
+    "text": "Moderator"
+  },
+  {
+    "args": {},
+    "key": "log-field-channel",
+    "text": "Channel"
+  },
+  {
+    "args": {},
+    "key": "log-field-message",
+    "text": "Message"
+  },
+  {
+    "args": {},
+    "key": "log-field-score",
+    "text": "Score"
+  },
+  {
+    "args": {},
+    "key": "log-field-reasons",
+    "text": "Reasons"
+  },
+  {
+    "args": {},
+    "key": "log-field-reason",
+    "text": "Reason"
+  },
+  {
+    "args": {},
+    "key": "log-field-error",
+    "text": "Error"
+  },
+  {
+    "args": {},
+    "key": "log-field-duration",
+    "text": "Duration"
+  },
+  {
+    "args": {},
+    "key": "log-field-until",
+    "text": "Until"
+  },
+  {
+    "args": {},
+    "key": "log-field-rule",
+    "text": "Rule"
+  },
+  {
+    "args": {},
+    "key": "log-field-action",
+    "text": "Action"
+  },
+  {
+    "args": {},
+    "key": "log-field-matched",
+    "text": "Matched content"
+  },
+  {
+    "args": {},
+    "key": "log-field-account-created",
+    "text": "Account created"
+  },
+  {
+    "args": {},
+    "key": "log-field-code",
+    "text": "Invite code"
+  },
+  {
+    "args": {},
+    "key": "log-field-inviter",
+    "text": "Created by"
+  },
+  {
+    "args": {},
+    "key": "log-field-max-uses",
+    "text": "Max uses"
+  },
+  {
+    "args": {},
+    "key": "log-field-expires",
+    "text": "Expires after"
+  },
+  {
+    "args": {},
+    "key": "log-field-count",
+    "text": "Messages"
+  },
+  {
+    "args": {},
+    "key": "log-field-before",
+    "text": "Before"
+  },
+  {
+    "args": {},
+    "key": "log-field-after",
+    "text": "After"
+  },
+  {
+    "args": {},
+    "key": "log-field-name",
+    "text": "Name"
+  },
+  {
+    "args": {},
+    "key": "log-field-id",
+    "text": "ID"
+  },
+  {
+    "args": {},
+    "key": "log-field-changes",
+    "text": "Changes"
+  },
+  {
+    "args": {},
+    "key": "log-field-added",
+    "text": "Added"
+  },
+  {
+    "args": {},
+    "key": "log-field-removed",
+    "text": "Removed"
+  },
+  {
+    "args": {},
+    "key": "log-field-from",
+    "text": "From"
+  },
+  {
+    "args": {},
+    "key": "log-field-emoji",
+    "text": "Emoji"
+  },
+  {
+    "args": {},
+    "key": "log-field-thread",
+    "text": "Thread"
+  },
+  {
+    "args": {},
+    "key": "log-field-parent",
+    "text": "Parent channel"
+  },
+  {
+    "args": {},
+    "key": "log-field-attachments",
+    "text": "Attachments"
+  },
+  {
+    "args": {},
+    "key": "log-field-status",
+    "text": "Status"
+  },
+  {
+    "args": {},
+    "key": "log-field-activity",
+    "text": "Activity"
+  },
+  {
+    "args": {},
+    "key": "log-field-command",
+    "text": "Command"
+  },
+  {
+    "args": {},
+    "key": "log-field-event",
+    "text": "Event"
+  },
+  {
+    "args": {},
+    "key": "log-title-scanner",
+    "text": "Scanner: {$action}"
+  },
+  {
+    "args": {
+      "action": "<action>"
+    },
+    "key": "log-title-scanner",
+    "text": "Scanner: <action>"
+  },
+  {
+    "args": {},
+    "key": "log-scanner-delete",
+    "text": "message deleted"
+  },
+  {
+    "args": {},
+    "key": "log-scanner-timeout",
+    "text": "member timed out"
+  },
+  {
+    "args": {},
+    "key": "log-scanner-kick",
+    "text": "member kicked"
+  },
+  {
+    "args": {},
+    "key": "log-scanner-ban",
+    "text": "member banned"
+  },
+  {
+    "args": {},
+    "key": "log-scanner-hacked",
+    "text": "hacked account handled"
+  },
+  {
+    "args": {},
+    "key": "log-title-bot-moderation",
+    "text": "Moderation through PolarBot: {$action}"
+  },
+  {
+    "args": {
+      "action": "<action>"
+    },
+    "key": "log-title-bot-moderation",
+    "text": "Moderation through PolarBot: <action>"
+  },
+  {
+    "args": {},
+    "key": "log-title-flagged",
+    "text": "Message flagged"
+  },
+  {
+    "args": {},
+    "key": "log-title-ban-add",
+    "text": "Member banned"
+  },
+  {
+    "args": {},
+    "key": "log-title-ban-remove",
+    "text": "Member unbanned"
+  },
+  {
+    "args": {},
+    "key": "log-title-timeout-set",
+    "text": "Member timed out"
+  },
+  {
+    "args": {},
+    "key": "log-title-timeout-removed",
+    "text": "Timeout removed"
+  },
+  {
+    "args": {},
+    "key": "log-title-kick",
+    "text": "Member kicked"
+  },
+  {
+    "args": {},
+    "key": "log-title-automod",
+    "text": "AutoMod action"
+  },
+  {
+    "args": {},
+    "key": "log-title-member-join",
+    "text": "Member joined"
+  },
+  {
+    "args": {},
+    "key": "log-title-member-leave",
+    "text": "Member left"
+  },
+  {
+    "args": {},
+    "key": "log-title-invite-create",
+    "text": "Invite created"
+  },
+  {
+    "args": {},
+    "key": "log-title-invite-delete",
+    "text": "Invite deleted"
+  },
+  {
+    "args": {},
+    "key": "log-title-invite-use",
+    "text": "Invite used"
+  },
+  {
+    "args": {},
+    "key": "log-title-message-delete",
+    "text": "Message deleted"
+  },
+  {
+    "args": {},
+    "key": "log-title-bulk-delete",
+    "text": "Messages bulk deleted"
+  },
+  {
+    "args": {},
+    "key": "log-title-message-edit",
+    "text": "Message edited"
+  },
+  {
+    "args": {},
+    "key": "log-title-object",
+    "text": "{$object} {$change}"
+  },
+  {
+    "args": {
+      "change": "<change>",
+      "object": "<object>"
+    },
+    "key": "log-title-object",
+    "text": "<object> <change>"
+  },
+  {
+    "args": {},
+    "key": "log-object-role",
+    "text": "Role"
+  },
+  {
+    "args": {},
+    "key": "log-object-channel",
+    "text": "Channel"
+  },
+  {
+    "args": {},
+    "key": "log-object-guild",
+    "text": "Server"
+  },
+  {
+    "args": {},
+    "key": "log-object-emoji",
+    "text": "Emoji"
+  },
+  {
+    "args": {},
+    "key": "log-object-sticker",
+    "text": "Sticker"
+  },
+  {
+    "args": {},
+    "key": "log-object-webhook",
+    "text": "Webhook"
+  },
+  {
+    "args": {},
+    "key": "log-change-create",
+    "text": "created"
+  },
+  {
+    "args": {},
+    "key": "log-change-update",
+    "text": "updated"
+  },
+  {
+    "args": {},
+    "key": "log-change-delete",
+    "text": "deleted"
+  },
+  {
+    "args": {},
+    "key": "log-title-nickname",
+    "text": "Nickname changed"
+  },
+  {
+    "args": {},
+    "key": "log-title-avatar",
+    "text": "Avatar changed"
+  },
+  {
+    "args": {},
+    "key": "log-title-member-roles",
+    "text": "Member roles changed"
+  },
+  {
+    "args": {},
+    "key": "log-title-username",
+    "text": "Username changed"
+  },
+  {
+    "args": {},
+    "key": "log-title-voice-join",
+    "text": "Joined voice"
+  },
+  {
+    "args": {},
+    "key": "log-title-voice-leave",
+    "text": "Left voice"
+  },
+  {
+    "args": {},
+    "key": "log-title-voice-move",
+    "text": "Moved voice channel"
+  },
+  {
+    "args": {},
+    "key": "log-title-voice-mute",
+    "text": "Muted in voice"
+  },
+  {
+    "args": {},
+    "key": "log-title-voice-unmute",
+    "text": "Unmuted in voice"
+  },
+  {
+    "args": {},
+    "key": "log-title-voice-deafen",
+    "text": "Deafened in voice"
+  },
+  {
+    "args": {},
+    "key": "log-title-voice-undeafen",
+    "text": "Undeafened in voice"
+  },
+  {
+    "args": {},
+    "key": "log-title-reaction-add",
+    "text": "Reaction added"
+  },
+  {
+    "args": {},
+    "key": "log-title-reaction-remove",
+    "text": "Reaction removed"
+  },
+  {
+    "args": {},
+    "key": "log-title-thread",
+    "text": "Thread {$change}"
+  },
+  {
+    "args": {
+      "change": "<change>"
+    },
+    "key": "log-title-thread",
+    "text": "Thread <change>"
+  },
+  {
+    "args": {},
+    "key": "log-title-pins",
+    "text": "Pins changed"
+  },
+  {
+    "args": {},
+    "key": "log-title-scan-score",
+    "text": "Scan score"
+  },
+  {
+    "args": {},
+    "key": "log-title-message",
+    "text": "Message sent"
+  },
+  {
+    "args": {},
+    "key": "log-title-presence",
+    "text": "Presence changed"
+  },
+  {
+    "args": {},
+    "key": "log-title-typing",
+    "text": "Typing"
+  },
+  {
+    "args": {},
+    "key": "log-title-interaction",
+    "text": "Command or interaction used"
+  },
+  {
+    "args": {},
+    "key": "log-title-gateway",
+    "text": "Discord event"
+  },
+  {
+    "args": {},
+    "key": "cmd-perms-authorize-desc",
+    "text": "Let PolarBot show each role only the commands it can use"
+  },
+  {
+    "args": {},
+    "key": "visibility-authorize",
+    "text": "Open this link within 10 minutes and approve it, so PolarBot can show each role only the commands its level allows: {$url}\nOnly you can see this link. Don't share it."
+  },
+  {
+    "args": {
+      "url": "<url>"
+    },
+    "key": "visibility-authorize",
+    "text": "Open this link within 10 minutes and approve it, so PolarBot can show each role only the commands its level allows: <url>\nOnly you can see this link. Don't share it."
+  },
+  {
+    "args": {},
+    "key": "visibility-not-configured",
+    "text": "Command visibility isn't set up on this bot, so commands stay hidden from everyone but administrators."
+  },
+  {
+    "args": {},
+    "key": "visibility-hint-authorize",
+    "text": "Tip: run `/perms authorize` once, so each role sees the commands it can use."
+  },
+  {
+    "args": {},
+    "key": "visibility-reauthorize",
+    "text": "PolarBot's permission to update command visibility was revoked or has expired. Run `/perms authorize` again to keep role visibility up to date."
+  },
+  {
+    "args": {},
+    "key": "visibility-web-success-title",
+    "text": "PolarBot is authorized"
+  },
+  {
+    "args": {},
+    "key": "visibility-web-success-body",
+    "text": "Command visibility will be updated in a few seconds. You can close this page."
+  },
+  {
+    "args": {},
+    "key": "visibility-web-bad-link-title",
+    "text": "This link is invalid or has expired"
+  },
+  {
+    "args": {},
+    "key": "visibility-web-bad-link-body",
+    "text": "Run /perms authorize in your server again to get a new link."
+  },
+  {
+    "args": {},
+    "key": "visibility-web-cancelled-title",
+    "text": "Authorization cancelled"
+  },
+  {
+    "args": {},
+    "key": "visibility-web-cancelled-body",
+    "text": "Nothing was changed. Run /perms authorize again if you change your mind."
+  },
+  {
+    "args": {},
+    "key": "visibility-web-missing-scope-title",
+    "text": "Permission missing"
+  },
+  {
+    "args": {},
+    "key": "visibility-web-missing-scope-body",
+    "text": "PolarBot needs permission to update command permissions. Run /perms authorize again and approve it."
+  },
+  {
+    "args": {},
+    "key": "visibility-web-failed-title",
+    "text": "Something went wrong"
+  },
+  {
+    "args": {},
+    "key": "visibility-web-failed-body",
+    "text": "Please run /perms authorize again in a few minutes."
+  },
+  {
+    "args": {},
+    "key": "visibility-web-unavailable-title",
+    "text": "Not available"
+  },
+  {
+    "args": {},
+    "key": "visibility-web-unavailable-body",
+    "text": "Command visibility isn't set up on this bot."
+  },
+  {
+    "args": {},
+    "key": "cmd-privacy-desc",
+    "text": "What PolarBot processes and stores about you"
+  },
+  {
+    "args": {},
+    "key": "cmd-privacy-info-desc",
+    "text": "Show what data PolarBot processes and stores"
+  },
+  {
+    "args": {},
+    "key": "cmd-privacy-my-data-desc",
+    "text": "Show the punishment history stored about you"
+  },
+  {
+    "args": {},
+    "key": "privacy-info-body",
+    "text": "**What PolarBot processes and stores**\n- **Messages** are analysed in memory to detect scams and spam, as is what you give `/check` (also images). It is not stored.\n- **Images for `/gif`** are turned into a GIF in memory and sent back; neither the image nor the caption is stored. `/steal` reads the channel's last 50 messages in memory to find the image.\n- **`/ping`** counts your pings of the last 10 minutes in memory and forgets them after that or on restart.\n- **Punishment history:** bans, kicks, timeouts and warnings in each server, tied to your Discord user ID. Each entry is deleted automatically after {$days} days.\n- **Moderator notes:** what moderators write about you with `/note`, tied to your Discord user ID and the moderator's, deleted automatically after {$days} days. Like the punishment history they are moderator records: ask the staff of that server to remove one sooner.\n- **Tickets:** your Discord user ID, the thread, when a ticket you opened was opened and closed, and the close reason. The conversation stays in Discord and is not stored. Deleted automatically {$days} days after closing.\n- **Command-visibility authorization:** `/perms authorize` stores your Discord user ID as the admin who authorized it, until it is revoked or PolarBot leaves the server.\n- **Training examples** for the scam filter are anonymized before they are saved (no names, IDs, invite codes or link paths) and deleted when they are exported.\n- **Logs** go to the server's own log channel; PolarBot does not store them. \"Log everything\" copies messages there.\n- **Server settings** (log channel, roles, scanner rules) are not personal data and are deleted when PolarBot leaves the server.\nUse `/privacy my-data` to see the punishment history, the moderator notes and the tickets stored about you.\nPrivacy policy: {$policy}\nData-protection contact: {$contact}\nSource code: {$source}"
+  },
+  {
+    "args": {
+      "contact": "<contact>",
+      "days": "<days>",
+      "policy": "<policy>",
+      "source": "<source>"
+    },
+    "key": "privacy-info-body",
+    "text": "**What PolarBot processes and stores**\n- **Messages** are analysed in memory to detect scams and spam, as is what you give `/check` (also images). It is not stored.\n- **Images for `/gif`** are turned into a GIF in memory and sent back; neither the image nor the caption is stored. `/steal` reads the channel's last 50 messages in memory to find the image.\n- **`/ping`** counts your pings of the last 10 minutes in memory and forgets them after that or on restart.\n- **Punishment history:** bans, kicks, timeouts and warnings in each server, tied to your Discord user ID. Each entry is deleted automatically after <days> days.\n- **Moderator notes:** what moderators write about you with `/note`, tied to your Discord user ID and the moderator's, deleted automatically after <days> days. Like the punishment history they are moderator records: ask the staff of that server to remove one sooner.\n- **Tickets:** your Discord user ID, the thread, when a ticket you opened was opened and closed, and the close reason. The conversation stays in Discord and is not stored. Deleted automatically <days> days after closing.\n- **Command-visibility authorization:** `/perms authorize` stores your Discord user ID as the admin who authorized it, until it is revoked or PolarBot leaves the server.\n- **Training examples** for the scam filter are anonymized before they are saved (no names, IDs, invite codes or link paths) and deleted when they are exported.\n- **Logs** go to the server's own log channel; PolarBot does not store them. \"Log everything\" copies messages there.\n- **Server settings** (log channel, roles, scanner rules) are not personal data and are deleted when PolarBot leaves the server.\nUse `/privacy my-data` to see the punishment history, the moderator notes and the tickets stored about you.\nPrivacy policy: <policy>\nData-protection contact: <contact>\nSource code: <source>"
+  },
+  {
+    "args": {},
+    "key": "privacy-my-data-empty",
+    "text": "PolarBot has no punishment history, moderator notes or tickets stored about you."
+  },
+  {
+    "args": {},
+    "key": "privacy-my-data-title",
+    "text": "Punishment history stored about you ({$count})"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "privacy-my-data-title",
+    "text": "Punishment history stored about you (0)"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "privacy-my-data-title",
+    "text": "Punishment history stored about you (1)"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "privacy-my-data-title",
+    "text": "Punishment history stored about you (5)"
+  },
+  {
+    "args": {},
+    "key": "privacy-my-data-more",
+    "text": "Showing the latest {$shown} of {$count}."
+  },
+  {
+    "args": {
+      "count": 0,
+      "shown": "<shown>"
+    },
+    "key": "privacy-my-data-more",
+    "text": "Showing the latest <shown> of 0."
+  },
+  {
+    "args": {
+      "count": 1,
+      "shown": "<shown>"
+    },
+    "key": "privacy-my-data-more",
+    "text": "Showing the latest <shown> of 1."
+  },
+  {
+    "args": {
+      "count": 5,
+      "shown": "<shown>"
+    },
+    "key": "privacy-my-data-more",
+    "text": "Showing the latest <shown> of 5."
+  },
+  {
+    "args": {},
+    "key": "privacy-my-data-footer",
+    "text": "Each entry is deleted automatically after {$days} days. To have an entry removed sooner, contact the staff of that server."
+  },
+  {
+    "args": {
+      "days": "<days>"
+    },
+    "key": "privacy-my-data-footer",
+    "text": "Each entry is deleted automatically after <days> days. To have an entry removed sooner, contact the staff of that server."
+  },
+  {
+    "args": {},
+    "key": "privacy-my-data-no-reason",
+    "text": "No reason given"
+  },
+  {
+    "args": {},
+    "key": "privacy-my-data-unknown-guild",
+    "text": "Server {$id}"
+  },
+  {
+    "args": {
+      "id": "<id>"
+    },
+    "key": "privacy-my-data-unknown-guild",
+    "text": "Server <id>"
+  },
+  {
+    "args": {},
+    "key": "privacy-kind-ban",
+    "text": "Ban"
+  },
+  {
+    "args": {},
+    "key": "privacy-kind-unban",
+    "text": "Unban"
+  },
+  {
+    "args": {},
+    "key": "privacy-kind-kick",
+    "text": "Kick"
+  },
+  {
+    "args": {},
+    "key": "privacy-kind-timeout",
+    "text": "Timeout"
+  },
+  {
+    "args": {},
+    "key": "privacy-kind-untimeout",
+    "text": "Timeout removed"
+  },
+  {
+    "args": {},
+    "key": "privacy-kind-warn",
+    "text": "Warning"
+  },
+  {
+    "args": {},
+    "key": "cmd-help-desc",
+    "text": "Show the commands you can use, or explain one command or topic"
+  },
+  {
+    "args": {},
+    "key": "cmd-help-opt-command-desc",
+    "text": "A command to explain in detail"
+  },
+  {
+    "args": {},
+    "key": "cmd-help-opt-topic-desc",
+    "text": "A topic to explain: how the scanner works, permission levels or privacy"
+  },
+  {
+    "args": {},
+    "key": "help-title",
+    "text": "PolarBot help"
+  },
+  {
+    "args": {},
+    "key": "help-intro-guild",
+    "text": "The commands you can use in this server (your level: **{$level}**). For details run `/help command:` and pick a command."
+  },
+  {
+    "args": {
+      "level": "<level>"
+    },
+    "key": "help-intro-guild",
+    "text": "The commands you can use in this server (your level: **<level>**). For details run `/help command:` and pick a command."
+  },
+  {
+    "args": {},
+    "key": "help-intro-dm",
+    "text": "The commands that work in this DM. Run `/help` in a server to see the server commands your level allows there. For details run `/help command:` and pick a command."
+  },
+  {
+    "args": {},
+    "key": "help-topics",
+    "text": "More: `/help topic:` explains how the scanner works, the permission levels and privacy."
+  },
+  {
+    "args": {},
+    "key": "help-group-general",
+    "text": "General"
+  },
+  {
+    "args": {},
+    "key": "help-group-moderation",
+    "text": "Moderation"
+  },
+  {
+    "args": {},
+    "key": "help-group-scanner",
+    "text": "Scanner"
+  },
+  {
+    "args": {},
+    "key": "help-group-configuration",
+    "text": "Configuration"
+  },
+  {
+    "args": {},
+    "key": "help-group-privacy",
+    "text": "Privacy"
+  },
+  {
+    "args": {},
+    "key": "help-group-fun",
+    "text": "Fun"
+  },
+  {
+    "args": {},
+    "key": "help-detail-level",
+    "text": "**Required level:** {$level}"
+  },
+  {
+    "args": {
+      "level": "<level>"
+    },
+    "key": "help-detail-level",
+    "text": "**Required level:** <level>"
+  },
+  {
+    "args": {},
+    "key": "help-detail-level-subs",
+    "text": "**Required level:** {$level} or higher, depending on the subcommand"
+  },
+  {
+    "args": {
+      "level": "<level>"
+    },
+    "key": "help-detail-level-subs",
+    "text": "**Required level:** <level> or higher, depending on the subcommand"
+  },
+  {
+    "args": {},
+    "key": "help-detail-dm-ok",
+    "text": "Also works in a DM with PolarBot."
+  },
+  {
+    "args": {},
+    "key": "help-detail-guild-only",
+    "text": "Only works in a server."
+  },
+  {
+    "args": {},
+    "key": "help-detail-examples",
+    "text": "**Examples**"
+  },
+  {
+    "args": {},
+    "key": "help-detail-options",
+    "text": "Options"
+  },
+  {
+    "args": {},
+    "key": "help-detail-no-options",
+    "text": "This command has no options."
+  },
+  {
+    "args": {},
+    "key": "help-option-required",
+    "text": "required"
+  },
+  {
+    "args": {},
+    "key": "help-option-optional",
+    "text": "optional"
+  },
+  {
+    "args": {},
+    "key": "help-cannot-run",
+    "text": "You can't run this here: it needs the {$level} level. See `/help topic:` Permission levels."
+  },
+  {
+    "args": {
+      "level": "<level>"
+    },
+    "key": "help-cannot-run",
+    "text": "You can't run this here: it needs the <level> level. See `/help topic:` Permission levels."
+  },
+  {
+    "args": {},
+    "key": "help-your-level",
+    "text": "Your level here: {$level}"
+  },
+  {
+    "args": {
+      "level": "<level>"
+    },
+    "key": "help-your-level",
+    "text": "Your level here: <level>"
+  },
+  {
+    "args": {},
+    "key": "help-dm-footer",
+    "text": "Run /help in a server to see your level there."
+  },
+  {
+    "args": {},
+    "key": "help-support",
+    "text": "Support: {$contact}"
+  },
+  {
+    "args": {
+      "contact": "<contact>"
+    },
+    "key": "help-support",
+    "text": "Support: <contact>"
+  },
+  {
+    "args": {},
+    "key": "help-unknown-command",
+    "text": "There is no command called `{$name}`. Run `/help` to see the commands."
+  },
+  {
+    "args": {
+      "name": "<name>"
+    },
+    "key": "help-unknown-command",
+    "text": "There is no command called `<name>`. Run `/help` to see the commands."
+  },
+  {
+    "args": {},
+    "key": "help-topic-scanner-title",
+    "text": "How the scanner works"
+  },
+  {
+    "args": {},
+    "key": "help-topic-scanner-body",
+    "text": "PolarBot scans every new and edited message in the scanned channels and gives it a **score from 0 to 100**: how likely it is a scam or spam.\n**What it looks at**\n- Links: lookalike and homoglyph domains (`dіscord.com`, `steamcommunlty.com`), punycode, IP addresses, link shorteners, suspicious endings and masked links that hide where they go.\n- About 250 000 known phishing domains from two public threat lists, refreshed daily, plus your own block list (`/scanner block`). A listed domain alone scores at least 90.\n- Content: scam phrases (also in leetspeak), Discord invites, mass mentions and `@everyone` attempts. A new account or a member who just joined only counts together with a link or a scam phrase.\n- Behaviour: the same link in 3 or more channels within 2 minutes (a hacked account; scores at least 97) and message floods.\n- Phrases that almost only appear in scams (\"I accidentally reported you\", \"verify your account to avoid a ban\") score at least 90 even without a link, unless the message is clearly *about* a scam (a warning, a quote, \"someone sent me…\").\n- Your own phrases (`/scanner phrase add`, up to 50 per server): each has a weight from 1 to 5 and only ever adds to a score; all of them together in one message add at most as much as the strongest ordinary scam phrase.\n- Moving you off Discord: \"add me on Snapchat, it's in my bio\", \"texting from my alt because I'm shy\", \"text me on my main account\", a link to a Discord profile. One of these is harmless; several together are a known scam pattern.\n- Recent punishments of the author.\n- Separately from the score, links to adult sites (`/scanner nsfw-links`; never in age-restricted channels).\n**What it does** (defaults in brackets, change them with `/scanner thresholds`)\n- Score at or above **log** (60): a card is posted in the log channel. Nothing else happens.\n- At or above **delete** (90): the message is also deleted.\n- At or above **punish** (97): the author is also punished (`/scanner punishment`, default a 1 hour timeout).\nIn **log-only mode** (`/scanner actions enabled:False`) it never deletes or punishes, it only posts cards. Servers that had PolarBot before the scanner start in log-only mode.\n**Who is skipped:** members with the Moderator level or higher, exempt roles (`/scanner exempt-role`) and exempt channels (`/scanner channel`). Links to allowed domains (`/scanner allow`) skip the link checks, unless the domain is on a threat list or your block list.\n**Cards** need a log channel and log level 1 or higher. Moderators can press **Scam** (confirms it and blocks its risky domains), **Not scam** (lifts the punishment) or **Undo**; on a log-only card, **Delete & time out** acts on it. Nothing about a flagged message is stored: the card is the record."
+  },
+  {
+    "args": {},
+    "key": "help-topic-levels-title",
+    "text": "Permission levels"
+  },
+  {
+    "args": {},
+    "key": "help-topic-levels-body",
+    "text": "PolarBot has four permission levels. Each level can do everything the levels below it can.\n- **User**: everyone. `/help`, `/about`, `/check`, `/gif`, `/steal`, `/privacy`, the Fun commands, and closing your own ticket with `/ticket close`.\n- **Moderator**: `/ban`, `/unban`, `/kick`, `/timeout`, `/untimeout`, `/warn`, `/warnings`, `/modlog`, `/lookup`, `/note`, `/purge`, `/slowmode`, `/lock`, `/unlock`, `/raid on`, `/raid off`, `/raid status`, `/ticket add` and `/ticket close` in any ticket, `/scanner analyze` and the buttons on scanner cards. The scanner skips Moderators and above.\n- **Admin**: also `/setup`, `/config`, `/welcome`, `/rolemenu`, `/ticket panel`, the rest of `/scanner` (including your own scam phrases), `/raid settings` and `/perms list`.\n- **Owner**: also `/perms set`, `/perms remove` and `/perms authorize`.\n**How your level is decided:** members with the Administrator permission, and the server owner, are always Owner. Everyone else gets the highest level of their roles, given with `/perms set role:@Role level:Moderator`; without one they are User.\n**Moderating other members:** you can only act on members below you, both in Discord's role order and in PolarBot's levels (the server owner may act on anyone), and PolarBot's own role must be above the member's.\n**Who sees which command:** until an Owner runs `/perms authorize` once, the staff commands are hidden from everyone but administrators. After it, each role sees exactly the commands its level allows, kept up to date when levels change. The level check in PolarBot always applies, whatever Discord shows."
+  },
+  {
+    "args": {},
+    "key": "help-topic-privacy-title",
+    "text": "Privacy"
+  },
+  {
+    "args": {},
+    "key": "help-topic-privacy-body",
+    "text": "- **Messages** are analysed in memory by the scanner and not stored. The same goes for what you give `/check`, also images: it reads the text in them in memory and stores nothing.\n- **Punishment history** (bans, kicks, timeouts and warnings), **moderator notes** (`/note`) and **tickets** (who opened one, and when) are the only personal data kept. Each entry is deleted 180 days after it was made (a ticket: after it was closed).\n- **Scanner training examples** are anonymized before they are saved: no names, IDs or links.\n- **Logs** go to the server's own log channel; PolarBot doesn't keep them. A server can turn on \"log everything\", which copies the full text of members' messages there.\n- **Server settings** are deleted when PolarBot leaves the server.\n`/privacy info` has the full details and the privacy policy; `/privacy my-data` shows what is stored about you."
+  },
+  {
+    "args": {},
+    "key": "help-about-summary",
+    "text": "Show PolarBot's version, build, license and source code."
+  },
+  {
+    "args": {},
+    "key": "help-about-example",
+    "text": "/about"
+  },
+  {
+    "args": {},
+    "key": "help-about-details",
+    "text": "Shows the running version of PolarBot, the commit and date it was built from, its release channel, its license (AGPL-3.0-or-later) and a link to its source code. Anyone can use it, also in a DM with PolarBot."
+  },
+  {
+    "args": {},
+    "key": "help-about-examples",
+    "text": "`/about`"
+  },
+  {
+    "args": {},
+    "key": "help-gif-summary",
+    "text": "Turn an image into a GIF, optionally with a caption on top."
+  },
+  {
+    "args": {},
+    "key": "help-gif-example",
+    "text": "/gif image: caption: when the code compiles first try"
+  },
+  {
+    "args": {},
+    "key": "help-gif-details",
+    "text": "Makes a looping GIF of the image you attach (PNG, JPEG, WebP or GIF; animations keep their frames, up to 150). With a caption, the text is drawn in a white bar above the picture. The GIF is at most 512 pixels on its longest side. Anyone can use it: in a server, in a DM with PolarBot, and, after adding PolarBot to your account, in any server or DM. Right-click a message → Apps → **Make GIF** does the same for an image in that message."
+  },
+  {
+    "args": {},
+    "key": "help-gif-examples",
+    "text": "`/gif image:<photo>` · `/gif image:<photo> caption:me when it's friday`"
+  },
+  {
+    "args": {},
+    "key": "help-gif-opt-image",
+    "text": "The image to turn into a GIF, at most 8 MiB and 4096 × 4096 pixels."
+  },
+  {
+    "args": {},
+    "key": "help-gif-opt-caption",
+    "text": "Optional text (up to 200 characters) shown in a white bar above the image."
+  },
+  {
+    "args": {},
+    "key": "help-help-summary",
+    "text": "List the commands you can use, or explain a command or topic."
+  },
+  {
+    "args": {},
+    "key": "help-help-example",
+    "text": "/help command:scanner"
+  },
+  {
+    "args": {},
+    "key": "help-help-details",
+    "text": "Without options, lists the commands your permission level allows in this server (in a DM: the commands that work in DMs), each with a short description and an example. With `command`, explains one command: what it does, the level it needs, every subcommand and option, and examples. With `topic`, explains how the scanner works, the permission levels or privacy. Only you see the answer."
+  },
+  {
+    "args": {},
+    "key": "help-help-opt-command",
+    "text": "The command to explain. Start typing and pick it from the list."
+  },
+  {
+    "args": {},
+    "key": "help-help-opt-topic",
+    "text": "A topic: how the scanner works, permission levels or privacy. Ignored when you also give a command."
+  },
+  {
+    "args": {},
+    "key": "help-help-examples",
+    "text": "`/help`\n`/help command:timeout`\n`/help topic:Permission levels`"
+  },
+  {
+    "args": {},
+    "key": "help-setup-summary",
+    "text": "First step: choose the log channel for moderation and the scanner."
+  },
+  {
+    "args": {},
+    "key": "help-setup-example",
+    "text": "/setup log_channel:#mod-log"
+  },
+  {
+    "args": {},
+    "key": "help-setup-details",
+    "text": "Sets the log channel: PolarBot posts moderation actions, scanner cards and, depending on the log level, other server events there. PolarBot checks that it can view the channel, send messages and embed links in it and refuses the channel otherwise. Change it later with `/config log-channel`.\nNext steps: give your staff roles a level with `/perms set`, run `/perms authorize` once, and check the scanner with `/scanner status`."
+  },
+  {
+    "args": {},
+    "key": "help-setup-opt-log_channel",
+    "text": "A text or announcement channel in this server where PolarBot can view, send messages and embed links."
+  },
+  {
+    "args": {},
+    "key": "help-setup-examples",
+    "text": "`/setup log_channel:#mod-log`"
+  },
+  {
+    "args": {},
+    "key": "help-config-summary",
+    "text": "Show or change the log channel, the log level (0 to 10), where update notices go, the weekly report and log everything."
+  },
+  {
+    "args": {},
+    "key": "help-config-example",
+    "text": "/config log-level level:4"
+  },
+  {
+    "args": {},
+    "key": "help-config-details",
+    "text": "Shows and changes the settings from `/setup`. The log level decides how much PolarBot posts in the log channel, from 0 (nothing) to 10 (every event); each level adds to the ones below it. New servers start at level 2."
+  },
+  {
+    "args": {},
+    "key": "help-config-sub-log-channel",
+    "text": "Changes the log channel, or turns logging off when you leave `channel` empty. PolarBot checks its permissions in the channel like `/setup` does."
+  },
+  {
+    "args": {},
+    "key": "help-config-sub-log-channel-opt-channel",
+    "text": "The new log channel. Leave it empty to turn logging off."
+  },
+  {
+    "args": {},
+    "key": "help-config-sub-log-level",
+    "text": "Sets how much is posted. 0: nothing. 1: scanner punishments. 2 (default): + moderation through PolarBot. 3: + every flagged message. 4: + Discord's own bans, kicks, timeouts and AutoMod. 5: + joins, leaves and invites. 6: + deleted and edited messages. 7: + role, channel, server, emoji, sticker and webhook changes. 8: + nickname, avatar, username, member role and voice changes. 9: + reactions, threads, pins and every scan score. 10: + every message, presence, typing and other event."
+  },
+  {
+    "args": {},
+    "key": "help-config-sub-log-level-opt-level",
+    "text": "A number from 0 to 10; each level includes everything below it."
+  },
+  {
+    "args": {},
+    "key": "help-config-sub-announcements-channel",
+    "text": "Sets the staff channel where PolarBot posts its \"updated to vX.Y.Z\" notices. Leave `channel` empty to clear it: PolarBot then uses a channel named like \"staff-announcements\", \"staff-news\", \"mod-announcements\", \"staff-updates\" or \"bot-updates\" (emoji and separators don't matter) where it can post, otherwise the log channel."
+  },
+  {
+    "args": {},
+    "key": "help-config-sub-announcements-channel-opt-channel",
+    "text": "The staff announcements channel. Leave it empty to let PolarBot find one by name."
+  },
+  {
+    "args": {},
+    "key": "help-config-sub-view",
+    "text": "Shows the log channel, the log level, where update notices go, the weekly report and which roles have which level."
+  },
+  {
+    "args": {},
+    "key": "help-config-examples",
+    "text": "`/config view`\n`/config log-channel channel:#bot-log`\n`/config log-channel` turns logging off\n`/config log-level level:6`\n`/config weekly-report enabled:False`\n`/config log-everything enabled:True`"
+  },
+  {
+    "args": {},
+    "key": "help-perms-summary",
+    "text": "Give roles a permission level and control who sees which command."
+  },
+  {
+    "args": {},
+    "key": "help-perms-example",
+    "text": "/perms set role:@Moderators level:Moderator"
+  },
+  {
+    "args": {},
+    "key": "help-perms-details",
+    "text": "PolarBot has its own permission levels: User, Moderator, Admin and Owner. A member gets the highest level of their roles; members with the Administrator permission and the server owner are always Owner; everyone else is User. See `/help topic:` Permission levels for what each level can do."
+  },
+  {
+    "args": {},
+    "key": "help-perms-sub-set",
+    "text": "Gives a role a level, replacing the one it had. @everyone can't get a level."
+  },
+  {
+    "args": {},
+    "key": "help-perms-sub-set-opt-role",
+    "text": "The role."
+  },
+  {
+    "args": {},
+    "key": "help-perms-sub-set-opt-level",
+    "text": "User, Moderator, Admin or Owner."
+  },
+  {
+    "args": {},
+    "key": "help-perms-sub-remove",
+    "text": "Removes a role's level; its members keep the levels of their other roles."
+  },
+  {
+    "args": {},
+    "key": "help-perms-sub-remove-opt-role",
+    "text": "The role."
+  },
+  {
+    "args": {},
+    "key": "help-perms-sub-list",
+    "text": "Lists the roles that have a level."
+  },
+  {
+    "args": {},
+    "key": "help-perms-sub-authorize",
+    "text": "Gives you a private link, valid for 10 minutes, to let PolarBot manage command permissions. After you approve it, each role sees only the commands its level allows, and PolarBot keeps that up to date when levels change. Until then the staff commands are hidden from everyone but administrators."
+  },
+  {
+    "args": {},
+    "key": "help-perms-examples",
+    "text": "`/perms set role:@Moderators level:Moderator`\n`/perms set role:@Admins level:Admin`\n`/perms remove role:@Trial Mods`\n`/perms list`\n`/perms authorize`"
+  },
+  {
+    "args": {},
+    "key": "help-ban-summary",
+    "text": "Ban a user, optionally deleting their recent messages."
+  },
+  {
+    "args": {},
+    "key": "help-ban-example",
+    "text": "/ban user:@Spammer reason:Phishing links delete_messages:Previous 24 hours"
+  },
+  {
+    "args": {},
+    "key": "help-ban-details",
+    "text": "Bans the user from the server. Works for users who are not members too (paste their user ID). You can't ban yourself, the server owner, PolarBot, or a member whose highest role or PolarBot level is equal to or above yours, and PolarBot's role must be above theirs. The ban is posted in the log channel and kept in the punishment history for 180 days."
+  },
+  {
+    "args": {},
+    "key": "help-ban-opt-user",
+    "text": "The user: pick a member or paste a user ID."
+  },
+  {
+    "args": {},
+    "key": "help-ban-opt-reason",
+    "text": "Why, at most 500 characters. Shown in the audit log and the log channel."
+  },
+  {
+    "args": {},
+    "key": "help-ban-opt-delete_messages",
+    "text": "How much of their message history to delete: none (the default), the previous hour, 24 hours or 7 days."
+  },
+  {
+    "args": {},
+    "key": "help-ban-examples",
+    "text": "`/ban user:@Spammer reason:Phishing links delete_messages:Previous 24 hours`\n`/ban user:123456789012345678 reason:Known raider`"
+  },
+  {
+    "args": {},
+    "key": "help-unban-summary",
+    "text": "Lift a user's ban."
+  },
+  {
+    "args": {},
+    "key": "help-unban-example",
+    "text": "/unban user:123456789012345678 reason:Appeal accepted"
+  },
+  {
+    "args": {},
+    "key": "help-unban-details",
+    "text": "Lifts a ban. Banned users aren't in the server, so paste their user ID (from the server's ban list or the log channel). Tells you when the user isn't banned."
+  },
+  {
+    "args": {},
+    "key": "help-unban-opt-user",
+    "text": "The banned user's ID."
+  },
+  {
+    "args": {},
+    "key": "help-unban-opt-reason",
+    "text": "Why, at most 500 characters. Shown in the audit log and the log channel."
+  },
+  {
+    "args": {},
+    "key": "help-unban-examples",
+    "text": "`/unban user:123456789012345678 reason:Appeal accepted`"
+  },
+  {
+    "args": {},
+    "key": "help-kick-summary",
+    "text": "Kick a member; they can rejoin with an invite."
+  },
+  {
+    "args": {},
+    "key": "help-kick-example",
+    "text": "/kick user:@Troll reason:Ignored two warnings"
+  },
+  {
+    "args": {},
+    "key": "help-kick-details",
+    "text": "Removes the member from the server; they can come back with a new invite. The same rank rules as `/ban` apply. The kick is posted in the log channel and kept in the punishment history for 180 days."
+  },
+  {
+    "args": {},
+    "key": "help-kick-opt-user",
+    "text": "The member to kick."
+  },
+  {
+    "args": {},
+    "key": "help-kick-opt-reason",
+    "text": "Why, at most 500 characters. Shown in the audit log and the log channel."
+  },
+  {
+    "args": {},
+    "key": "help-kick-examples",
+    "text": "`/kick user:@Troll reason:Ignored two warnings`"
+  },
+  {
+    "args": {},
+    "key": "help-timeout-summary",
+    "text": "Time out a member so they can't chat, react or talk for a while."
+  },
+  {
+    "args": {},
+    "key": "help-timeout-example",
+    "text": "/timeout user:@Spammer duration:1h reason:Spam"
+  },
+  {
+    "args": {},
+    "key": "help-timeout-details",
+    "text": "Puts the member in a Discord timeout: they can still read, but can't send messages, react or speak until it ends. The same rank rules as `/ban` apply. End it early with `/untimeout`."
+  },
+  {
+    "args": {},
+    "key": "help-timeout-opt-user",
+    "text": "The member to time out."
+  },
+  {
+    "args": {},
+    "key": "help-timeout-opt-duration",
+    "text": "How long, e.g. `10m`, `1h30m` or `7d` (units s, m, h, d, w), at most 28 days."
+  },
+  {
+    "args": {},
+    "key": "help-timeout-opt-reason",
+    "text": "Why, at most 500 characters. Shown in the audit log and the log channel."
+  },
+  {
+    "args": {},
+    "key": "help-timeout-examples",
+    "text": "`/timeout user:@Spammer duration:1h reason:Spam`\n`/timeout user:@Member duration:1d12h`"
+  },
+  {
+    "args": {},
+    "key": "help-untimeout-summary",
+    "text": "Remove a member's timeout early."
+  },
+  {
+    "args": {},
+    "key": "help-untimeout-example",
+    "text": "/untimeout user:@Member reason:Calmed down"
+  },
+  {
+    "args": {},
+    "key": "help-untimeout-details",
+    "text": "Ends the member's timeout now. The same rank rules as `/ban` apply."
+  },
+  {
+    "args": {},
+    "key": "help-untimeout-opt-user",
+    "text": "The member whose timeout to remove."
+  },
+  {
+    "args": {},
+    "key": "help-untimeout-opt-reason",
+    "text": "Why, at most 500 characters. Shown in the audit log and the log channel."
+  },
+  {
+    "args": {},
+    "key": "help-untimeout-examples",
+    "text": "`/untimeout user:@Member reason:Calmed down`"
+  },
+  {
+    "args": {},
+    "key": "help-warn-summary",
+    "text": "Warn a member; the warning is stored and logged."
+  },
+  {
+    "args": {},
+    "key": "help-warn-example",
+    "text": "/warn user:@Member reason:No advertising in #general"
+  },
+  {
+    "args": {},
+    "key": "help-warn-details",
+    "text": "Records a warning with a reason and posts it in the log channel. PolarBot doesn't message the member, so tell them yourself if they should know. The same rank rules as `/ban` apply. Warnings are deleted after 180 days; list them with `/warnings`."
+  },
+  {
+    "args": {},
+    "key": "help-warn-opt-user",
+    "text": "The member to warn."
+  },
+  {
+    "args": {},
+    "key": "help-warn-opt-reason",
+    "text": "Why, required, at most 500 characters."
+  },
+  {
+    "args": {},
+    "key": "help-warn-examples",
+    "text": "`/warn user:@Member reason:No advertising in #general`"
+  },
+  {
+    "args": {},
+    "key": "help-warnings-summary",
+    "text": "List a user's warnings."
+  },
+  {
+    "args": {},
+    "key": "help-warnings-example",
+    "text": "/warnings user:@Member"
+  },
+  {
+    "args": {},
+    "key": "help-warnings-details",
+    "text": "Shows how many warnings the user has in this server and the latest 10, with reason, moderator and date."
+  },
+  {
+    "args": {},
+    "key": "help-warnings-opt-user",
+    "text": "The user whose warnings to show."
+  },
+  {
+    "args": {},
+    "key": "help-warnings-examples",
+    "text": "`/warnings user:@Member`"
+  },
+  {
+    "args": {},
+    "key": "help-modlog-summary",
+    "text": "Show the latest moderation actions, for everyone or one user."
+  },
+  {
+    "args": {},
+    "key": "help-modlog-example",
+    "text": "/modlog user:@Member"
+  },
+  {
+    "args": {},
+    "key": "help-modlog-details",
+    "text": "Shows the 10 latest bans, unbans, kicks, timeouts and warnings in this server, made with PolarBot's commands or by the scanner, with moderator, reason and duration. Entries are deleted after 180 days."
+  },
+  {
+    "args": {},
+    "key": "help-modlog-opt-user",
+    "text": "Only show actions against this user."
+  },
+  {
+    "args": {},
+    "key": "help-modlog-examples",
+    "text": "`/modlog`\n`/modlog user:@Member`"
+  },
+  {
+    "args": {},
+    "key": "help-scanner-summary",
+    "text": "Configure the scam and spam scanner: thresholds, actions, channels, roles, domains and your own phrases."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-example",
+    "text": "/scanner status"
+  },
+  {
+    "args": {},
+    "key": "help-scanner-details",
+    "text": "The scanner scores every message from 0 to 100 and logs, deletes or punishes from the thresholds you set. Changes apply at once. See `/help topic:` How the scanner works for what it looks at."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-status",
+    "text": "Shows every scanner setting: on or off, actions or log-only mode, thresholds, punishment, channels, exempt roles, domain lists and the size of the threat lists."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-enable",
+    "text": "Turns the scanner on (the default)."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-disable",
+    "text": "Turns the scanner off; no message is scanned."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-actions",
+    "text": "Switches between acting (deleting and punishing at the thresholds) and log-only mode, which only posts cards."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-actions-opt-enabled",
+    "text": "True to delete and punish, False for log-only mode."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-thresholds",
+    "text": "Sets the scores (1 to 100) where the scanner logs, deletes and punishes. Give one or more; they must stay in order log ≤ delete ≤ punish. Defaults: 60, 90 and 97."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-thresholds-opt-log",
+    "text": "Post a card for messages at or above this score."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-thresholds-opt-delete",
+    "text": "Also delete messages at or above this score."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-thresholds-opt-punish",
+    "text": "Also punish the author at or above this score."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-punishment",
+    "text": "Chooses what happens to the author at the punish threshold: nothing, a timeout (default 1 hour), a kick or a ban."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-punishment-opt-action",
+    "text": "No punishment, Timeout, Kick or Ban."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-punishment-opt-duration",
+    "text": "Timeout length, e.g. `1h` or `2d`, from 1 minute to 28 days. Only for Timeout."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-hacked",
+    "text": "Chooses what happens when an account posts the same link in 3 or more channels within 2 minutes: nothing, delete those messages, or delete them and time out the author (the default)."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-hacked-opt-action",
+    "text": "Do nothing, Delete the messages, or Delete the messages and time out."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-mod-role",
+    "text": "Sets the role pinged on punishments, raids and tickets (default: /perms Mod/Admin roles)."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-mod-role-opt-role",
+    "text": "The role to ping. Leave it empty to stop pinging."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-invites",
+    "text": "Chooses whether Discord invite links are allowed or count towards the score (flagged is the default)."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-invites-opt-allow",
+    "text": "True to allow invites, False to flag them."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-channel",
+    "text": "Gives a channel a rule: Monitor (scanned in \"only monitored channels\" mode), Exempt (never scanned) or Clear the rule. Threads follow their parent channel."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-channel-opt-channel",
+    "text": "The channel."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-channel-opt-rule",
+    "text": "Monitor, Exempt or Clear the rule."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-channel-mode",
+    "text": "Chooses which channels are scanned: all except exempt ones (the default), or only monitored ones."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-channel-mode-opt-mode",
+    "text": "All channels except exempt ones, or Only monitored channels."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-exempt-role",
+    "text": "Stops scanning members with a role, or starts again. Members with the Moderator level or higher are never scanned anyway."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-exempt-role-opt-role",
+    "text": "The role."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-exempt-role-opt-exempt",
+    "text": "True to exempt the role, False to scan it again."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-allow",
+    "text": "Puts a domain on the allow list: links to it and its subdomains skip the link checks. A domain on a threat list or the block list is still flagged."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-allow-opt-domain",
+    "text": "The domain, e.g. `example.com`."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-block",
+    "text": "Puts a domain on the block list: links to it and its subdomains score at least 90. Official domains such as discord.com can't be blocked."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-block-opt-domain",
+    "text": "The domain, e.g. `example.com`."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-unlist",
+    "text": "Removes a domain from the allow or block list."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-unlist-opt-domain",
+    "text": "The domain, e.g. `example.com`."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-nsfw-links",
+    "text": "Chooses what happens to links to adult sites (from public adult-domain lists): Ignore, Log (a card), Delete, or Delete and time out. This is separate from the scam score and never applies in channels Discord marks age-restricted (threads follow their parent). New servers: Delete; servers that had PolarBot before 0.3.1: Log. In log-only mode they are only logged."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-nsfw-links-opt-action",
+    "text": "Ignore, Log, Delete, or Delete and time out (the timeout length of `/scanner punishment`)."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-analyze",
+    "text": "A dry run: shows the score 0 to 100, what the scanner would do under the current settings, every reason with its weight, a plain-English \"Why\" for the strongest reasons, what to do when the rating is Elevated or higher, the domains and a line per attachment. Nothing is stored, deleted or posted. Also available by right-clicking a message → Apps → Analyze with PolarBot (Moderator)."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-analyze-opt-text",
+    "text": "Text to analyze, e.g. a message you were sent elsewhere."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-analyze-opt-message",
+    "text": "A link to a message in this server (right-click → Copy Message Link). Only channels you can read."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-analyze-opt-attachment",
+    "text": "A file to check by name and type; an image is read for text too."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-analyze-opt-attachment2",
+    "text": "A second file to check."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-sub-analyze-opt-attachment3",
+    "text": "A third file to check."
+  },
+  {
+    "args": {},
+    "key": "help-scanner-examples",
+    "text": "`/scanner status`\n`/scanner analyze text:free nitro here https://example.gift`\n`/scanner actions enabled:True`\n`/scanner thresholds log:50 delete:85`\n`/scanner punishment action:Timeout duration:6h`\n`/scanner channel channel:#memes rule:Exempt`\n`/scanner block domain:free-nitro.example`\n`/scanner phrase add text:free coins weight:3`"
+  },
+  {
+    "args": {},
+    "key": "help-privacy-summary",
+    "text": "See what PolarBot stores about you."
+  },
+  {
+    "args": {},
+    "key": "help-privacy-example",
+    "text": "/privacy my-data"
+  },
+  {
+    "args": {},
+    "key": "help-privacy-details",
+    "text": "Explains what PolarBot processes and stores, and shows the punishment history, the moderator notes and the tickets it has about you in every server. Anyone can use it, also in a DM with PolarBot. See also `/help topic:` Privacy."
+  },
+  {
+    "args": {},
+    "key": "help-privacy-sub-info",
+    "text": "Shows what PolarBot processes and stores, how long it keeps it, the privacy policy and the source code."
+  },
+  {
+    "args": {},
+    "key": "help-privacy-sub-my-data",
+    "text": "Shows the punishment history (bans, kicks, timeouts and warnings), the moderator notes and the tickets stored about you, with the server, only to you."
+  },
+  {
+    "args": {},
+    "key": "help-privacy-examples",
+    "text": "`/privacy info`\n`/privacy my-data`"
+  },
+  {
+    "args": {},
+    "key": "help-lookup-summary",
+    "text": "See a member's punishment history, account age and a risk band."
+  },
+  {
+    "args": {},
+    "key": "help-lookup-example",
+    "text": "/lookup user:@Member"
+  },
+  {
+    "args": {},
+    "key": "help-lookup-details",
+    "text": "Shows the member's bans, kicks, timeouts and warnings in this server from the last 180 days (counts and the 5 latest), the moderator notes about them (count and the 3 latest), account age, join date, roles, the scanner's live view of their recent activity, and a risk band (Low, Elevated or High) with the reasons behind it. It is computed on the spot from data PolarBot already keeps; nothing new is stored. Only you see the answer."
+  },
+  {
+    "args": {},
+    "key": "help-lookup-opt-user",
+    "text": "The member (or a user who left; then only the history is shown)."
+  },
+  {
+    "args": {},
+    "key": "help-lookup-examples",
+    "text": "`/lookup user:@Member`"
+  },
+  {
+    "args": {},
+    "key": "help-steal-summary",
+    "text": "Make a GIF of the newest image someone else posted here."
+  },
+  {
+    "args": {},
+    "key": "help-steal-example",
+    "text": "/steal from: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-steal-details",
+    "text": "Looks through the last 50 messages in this channel for the newest image posted by someone other than you (and not PolarBot), and posts it as a GIF, like `/gif`. With `from:` it only takes that person's images; with `caption:` it adds a caption. It works in servers PolarBot is in, because PolarBot has to read the channel."
+  },
+  {
+    "args": {},
+    "key": "help-steal-examples",
+    "text": "`/steal` · `/steal from:@friend caption:mine now`"
+  },
+  {
+    "args": {},
+    "key": "help-steal-opt-from",
+    "text": "Only take an image this person posted."
+  },
+  {
+    "args": {},
+    "key": "help-steal-opt-caption",
+    "text": "Optional text (up to 200 characters) shown in a white bar above the image."
+  },
+  {
+    "args": {},
+    "key": "help-ping-summary",
+    "text": "Pong. Don't overdo it."
+  },
+  {
+    "args": {},
+    "key": "help-ping-example",
+    "text": "/ping"
+  },
+  {
+    "args": {},
+    "key": "help-ping-details",
+    "text": "Answers \"Pong!\". PolarBot keeps count of your pings over the last 10 minutes and its mood gets worse the more you ping: annoyed, angry, sad, and finally it gives up. Some say something happens if you keep going."
+  },
+  {
+    "args": {},
+    "key": "help-ping-examples",
+    "text": "`/ping`"
+  },
+  {
+    "args": {},
+    "key": "help-8ball-summary",
+    "text": "Ask the magic 8-ball a yes/no question."
+  },
+  {
+    "args": {},
+    "key": "help-8ball-example",
+    "text": "/8ball question: will it rain tomorrow"
+  },
+  {
+    "args": {},
+    "key": "help-8ball-details",
+    "text": "Shakes the magic 8-ball and gives one of its very reliable answers."
+  },
+  {
+    "args": {},
+    "key": "help-8ball-examples",
+    "text": "`/8ball question:should I go to bed`"
+  },
+  {
+    "args": {},
+    "key": "help-8ball-opt-question",
+    "text": "Your yes/no question."
+  },
+  {
+    "args": {},
+    "key": "help-coinflip-summary",
+    "text": "Flip a coin."
+  },
+  {
+    "args": {},
+    "key": "help-coinflip-example",
+    "text": "/coinflip"
+  },
+  {
+    "args": {},
+    "key": "help-coinflip-details",
+    "text": "Heads or tails. Very rarely, neither."
+  },
+  {
+    "args": {},
+    "key": "help-coinflip-examples",
+    "text": "`/coinflip`"
+  },
+  {
+    "args": {},
+    "key": "help-roll-summary",
+    "text": "Roll dice."
+  },
+  {
+    "args": {},
+    "key": "help-roll-example",
+    "text": "/roll dice: 2d20"
+  },
+  {
+    "args": {},
+    "key": "help-roll-details",
+    "text": "Rolls dice written like `2d20` (two 20-sided dice), `d6` or `100`: 1 to 100 dice with 2 to 1000 sides. Without `dice:` it rolls one six-sided die."
+  },
+  {
+    "args": {},
+    "key": "help-roll-examples",
+    "text": "`/roll` · `/roll dice:3d6`"
+  },
+  {
+    "args": {},
+    "key": "help-roll-opt-dice",
+    "text": "The dice, like `2d20`, `d6` or `100` (default 1d6)."
+  },
+  {
+    "args": {},
+    "key": "help-choose-summary",
+    "text": "Let PolarBot decide for you."
+  },
+  {
+    "args": {},
+    "key": "help-choose-example",
+    "text": "/choose options: pizza, tacos, sushi"
+  },
+  {
+    "args": {},
+    "key": "help-choose-details",
+    "text": "Picks one of the options you give, separated by commas (or `|`)."
+  },
+  {
+    "args": {},
+    "key": "help-choose-examples",
+    "text": "`/choose options:sleep, one more episode`"
+  },
+  {
+    "args": {},
+    "key": "help-choose-opt-options",
+    "text": "The options, separated by commas."
+  },
+  {
+    "args": {},
+    "key": "help-rate-summary",
+    "text": "Rate anything out of 10."
+  },
+  {
+    "args": {},
+    "key": "help-rate-example",
+    "text": "/rate thing: pineapple on pizza"
+  },
+  {
+    "args": {},
+    "key": "help-rate-details",
+    "text": "Gives a score out of 10, scientifically. The same thing always gets the same score."
+  },
+  {
+    "args": {},
+    "key": "help-rate-examples",
+    "text": "`/rate thing:my code`"
+  },
+  {
+    "args": {},
+    "key": "help-rate-opt-thing",
+    "text": "What to rate."
+  },
+  {
+    "args": {},
+    "key": "help-ship-summary",
+    "text": "How compatible are two people?"
+  },
+  {
+    "args": {},
+    "key": "help-ship-example",
+    "text": "/ship first: @someone second: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-ship-details",
+    "text": "Calculates the love percentage of two people (you and someone, if you give one). The same pair always gets the same result. Nobody is pinged."
+  },
+  {
+    "args": {},
+    "key": "help-ship-examples",
+    "text": "`/ship first:@friend` · `/ship first:@a second:@b`"
+  },
+  {
+    "args": {},
+    "key": "help-ship-opt-first",
+    "text": "The first person."
+  },
+  {
+    "args": {},
+    "key": "help-ship-opt-second",
+    "text": "The second person; you if left out."
+  },
+  {
+    "args": {},
+    "key": "help-mock-summary",
+    "text": "mAkE tExT lOoK lIkE tHiS."
+  },
+  {
+    "args": {},
+    "key": "help-mock-example",
+    "text": "/mock text: I know what I'm doing"
+  },
+  {
+    "args": {},
+    "key": "help-mock-details",
+    "text": "Repeats the text in alternating case."
+  },
+  {
+    "args": {},
+    "key": "help-mock-examples",
+    "text": "`/mock text:this bot is great`"
+  },
+  {
+    "args": {},
+    "key": "help-mock-opt-text",
+    "text": "The text."
+  },
+  {
+    "args": {},
+    "key": "help-clap-summary",
+    "text": "Add 👏 claps 👏 between 👏 words."
+  },
+  {
+    "args": {},
+    "key": "help-clap-example",
+    "text": "/clap text: read the rules"
+  },
+  {
+    "args": {},
+    "key": "help-clap-details",
+    "text": "Puts a clap emoji between every word."
+  },
+  {
+    "args": {},
+    "key": "help-clap-examples",
+    "text": "`/clap text:this is important`"
+  },
+  {
+    "args": {},
+    "key": "help-clap-opt-text",
+    "text": "The text."
+  },
+  {
+    "args": {},
+    "key": "help-uwu-summary",
+    "text": "Uwuify text."
+  },
+  {
+    "args": {},
+    "key": "help-uwu-example",
+    "text": "/uwu text: hello there"
+  },
+  {
+    "args": {},
+    "key": "help-uwu-details",
+    "text": "Turns r and l into w, adds a y after n before a vowel, and ends with a face. You were warned."
+  },
+  {
+    "args": {},
+    "key": "help-uwu-examples",
+    "text": "`/uwu text:good morning`"
+  },
+  {
+    "args": {},
+    "key": "help-uwu-opt-text",
+    "text": "The text."
+  },
+  {
+    "args": {},
+    "key": "help-yell-summary",
+    "text": "SAY IT LOUDER."
+  },
+  {
+    "args": {},
+    "key": "help-yell-example",
+    "text": "/yell text: it's friday"
+  },
+  {
+    "args": {},
+    "key": "help-yell-details",
+    "text": "Repeats the text in capitals with plenty of exclamation marks."
+  },
+  {
+    "args": {},
+    "key": "help-yell-examples",
+    "text": "`/yell text:I love this server`"
+  },
+  {
+    "args": {},
+    "key": "help-yell-opt-text",
+    "text": "The text."
+  },
+  {
+    "args": {},
+    "key": "help-reverse-summary",
+    "text": "Write text backwards."
+  },
+  {
+    "args": {},
+    "key": "help-reverse-example",
+    "text": "/reverse text: hello world"
+  },
+  {
+    "args": {},
+    "key": "help-reverse-details",
+    "text": "Repeats the text backwards."
+  },
+  {
+    "args": {},
+    "key": "help-reverse-examples",
+    "text": "`/reverse text:racecar`"
+  },
+  {
+    "args": {},
+    "key": "help-reverse-opt-text",
+    "text": "The text."
+  },
+  {
+    "args": {},
+    "key": "help-sus-summary",
+    "text": "How sus is someone?"
+  },
+  {
+    "args": {},
+    "key": "help-sus-example",
+    "text": "/sus user: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-sus-details",
+    "text": "Measures how sus someone (or you) is. The same person always gets the same result."
+  },
+  {
+    "args": {},
+    "key": "help-sus-examples",
+    "text": "`/sus` · `/sus user:@friend`"
+  },
+  {
+    "args": {},
+    "key": "help-sus-opt-user",
+    "text": "Who to check; you if left out."
+  },
+  {
+    "args": {},
+    "key": "help-iq-summary",
+    "text": "Measure someone's IQ."
+  },
+  {
+    "args": {},
+    "key": "help-iq-example",
+    "text": "/iq user: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-iq-details",
+    "text": "A very accurate IQ test that takes no time at all. The same person always gets the same result."
+  },
+  {
+    "args": {},
+    "key": "help-iq-examples",
+    "text": "`/iq` · `/iq user:@friend`"
+  },
+  {
+    "args": {},
+    "key": "help-iq-opt-user",
+    "text": "Whose IQ; yours if left out."
+  },
+  {
+    "args": {},
+    "key": "help-slap-summary",
+    "text": "Slap someone."
+  },
+  {
+    "args": {},
+    "key": "help-slap-example",
+    "text": "/slap user: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-slap-details",
+    "text": "Slaps someone, with whatever is at hand. Nobody is pinged."
+  },
+  {
+    "args": {},
+    "key": "help-slap-examples",
+    "text": "`/slap user:@friend`"
+  },
+  {
+    "args": {},
+    "key": "help-slap-opt-user",
+    "text": "Who to slap."
+  },
+  {
+    "args": {},
+    "key": "help-bonk-summary",
+    "text": "Bonk someone."
+  },
+  {
+    "args": {},
+    "key": "help-bonk-example",
+    "text": "/bonk user: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-bonk-details",
+    "text": "Bonks someone. Go to horny jail. Nobody is pinged."
+  },
+  {
+    "args": {},
+    "key": "help-bonk-examples",
+    "text": "`/bonk user:@friend`"
+  },
+  {
+    "args": {},
+    "key": "help-bonk-opt-user",
+    "text": "Who to bonk."
+  },
+  {
+    "args": {},
+    "key": "help-hug-summary",
+    "text": "Hug someone."
+  },
+  {
+    "args": {},
+    "key": "help-hug-example",
+    "text": "/hug user: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-hug-details",
+    "text": "Gives someone a hug. Nobody is pinged."
+  },
+  {
+    "args": {},
+    "key": "help-hug-examples",
+    "text": "`/hug user:@friend`"
+  },
+  {
+    "args": {},
+    "key": "help-hug-opt-user",
+    "text": "Who to hug."
+  },
+  {
+    "args": {},
+    "key": "help-fight-summary",
+    "text": "Challenge someone to a fight."
+  },
+  {
+    "args": {},
+    "key": "help-fight-example",
+    "text": "/fight user: @someone"
+  },
+  {
+    "args": {},
+    "key": "help-fight-details",
+    "text": "Three rounds of completely fair combat between you and someone else, with a random winner. Nobody is pinged."
+  },
+  {
+    "args": {},
+    "key": "help-fight-examples",
+    "text": "`/fight user:@friend`"
+  },
+  {
+    "args": {},
+    "key": "help-fight-opt-user",
+    "text": "Who to fight."
+  },
+  {
+    "args": {},
+    "key": "help-advice-summary",
+    "text": "Get terrible life advice."
+  },
+  {
+    "args": {},
+    "key": "help-advice-example",
+    "text": "/advice"
+  },
+  {
+    "args": {},
+    "key": "help-advice-details",
+    "text": "Gives one piece of life advice. Do not follow it."
+  },
+  {
+    "args": {},
+    "key": "help-advice-examples",
+    "text": "`/advice`"
+  },
+  {
+    "args": {},
+    "key": "help-nothing-summary",
+    "text": "Does nothing."
+  },
+  {
+    "args": {},
+    "key": "help-nothing-example",
+    "text": "/nothing"
+  },
+  {
+    "args": {},
+    "key": "help-nothing-details",
+    "text": "Does absolutely nothing, very reliably."
+  },
+  {
+    "args": {},
+    "key": "help-nothing-examples",
+    "text": "`/nothing`"
+  },
+  {
+    "args": {},
+    "key": "help-explode-summary",
+    "text": "Do not press this."
+  },
+  {
+    "args": {},
+    "key": "help-explode-example",
+    "text": "/explode"
+  },
+  {
+    "args": {},
+    "key": "help-explode-details",
+    "text": "You were told not to."
+  },
+  {
+    "args": {},
+    "key": "help-explode-examples",
+    "text": "`/explode`"
+  },
+  {
+    "args": {},
+    "key": "cmd-gif-desc",
+    "text": "Turn an image into a GIF, optionally with a caption on top"
+  },
+  {
+    "args": {},
+    "key": "cmd-gif-opt-image-desc",
+    "text": "The image (PNG, JPEG, WebP or GIF, animated too)"
+  },
+  {
+    "args": {},
+    "key": "cmd-gif-opt-caption-desc",
+    "text": "Text in a white bar above the image"
+  },
+  {
+    "args": {},
+    "key": "gif-err-no-image",
+    "text": "That message has no image I can use. Attach a PNG, JPEG, WebP or GIF."
+  },
+  {
+    "args": {},
+    "key": "gif-err-unsupported",
+    "text": "I can only read PNG, JPEG, WebP and GIF images."
+  },
+  {
+    "args": {},
+    "key": "gif-err-too-large",
+    "text": "That image is too large (at most {$mb} MiB and 4096 × 4096 pixels)."
+  },
+  {
+    "args": {
+      "mb": "<mb>"
+    },
+    "key": "gif-err-too-large",
+    "text": "That image is too large (at most <mb> MiB and 4096 × 4096 pixels)."
+  },
+  {
+    "args": {},
+    "key": "gif-err-decode",
+    "text": "I could not read that image."
+  },
+  {
+    "args": {},
+    "key": "gif-err-encode",
+    "text": "I could not make a GIF of that image small enough to send."
+  },
+  {
+    "args": {},
+    "key": "gif-err-download",
+    "text": "I could not download the image. Try again in a moment."
+  },
+  {
+    "args": {},
+    "key": "gif-err-busy",
+    "text": "I'm making a lot of GIFs right now. Try again in a moment."
+  },
+  {
+    "args": {},
+    "key": "gif-err-cooldown",
+    "text": "Slow down: you can make another GIF in {$secs} s."
+  },
+  {
+    "args": {
+      "secs": "<secs>"
+    },
+    "key": "gif-err-cooldown",
+    "text": "Slow down: you can make another GIF in <secs> s."
+  },
+  {
+    "args": {},
+    "key": "cmd-steal-desc",
+    "text": "Make a GIF of the newest image someone else posted here"
+  },
+  {
+    "args": {},
+    "key": "cmd-steal-opt-from-desc",
+    "text": "Only steal from this person"
+  },
+  {
+    "args": {},
+    "key": "steal-done",
+    "text": "🫳 Stolen from {$user}."
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "steal-done",
+    "text": "🫳 Stolen from <user>."
+  },
+  {
+    "args": {},
+    "key": "steal-err-none",
+    "text": "Nobody else posted an image in the last 50 messages here."
+  },
+  {
+    "args": {},
+    "key": "steal-err-none-from",
+    "text": "That person has no image in the last 50 messages here."
+  },
+  {
+    "args": {},
+    "key": "steal-err-no-access",
+    "text": "I can't read this channel. Add PolarBot to the server (with Read Message History), or right-click the image → Apps → Make GIF."
+  },
+  {
+    "args": {},
+    "key": "steal-err-no-history",
+    "text": "You can't read this channel's message history, so I won't steal from it for you."
+  },
+  {
+    "args": {},
+    "key": "cmd-ping-desc",
+    "text": "Pong. Don't overdo it."
+  },
+  {
+    "args": {},
+    "key": "cmd-8ball-desc",
+    "text": "Ask the magic 8-ball a yes/no question"
+  },
+  {
+    "args": {},
+    "key": "cmd-fun-opt-question-desc",
+    "text": "Your question"
+  },
+  {
+    "args": {},
+    "key": "cmd-coinflip-desc",
+    "text": "Flip a coin"
+  },
+  {
+    "args": {},
+    "key": "cmd-roll-desc",
+    "text": "Roll dice"
+  },
+  {
+    "args": {},
+    "key": "cmd-roll-opt-dice-desc",
+    "text": "Like 2d20, d6 or 100 (default 1d6)"
+  },
+  {
+    "args": {},
+    "key": "cmd-choose-desc",
+    "text": "Let PolarBot decide for you"
+  },
+  {
+    "args": {},
+    "key": "cmd-choose-opt-options-desc",
+    "text": "Options, separated by commas"
+  },
+  {
+    "args": {},
+    "key": "cmd-rate-desc",
+    "text": "Rate anything out of 10, scientifically"
+  },
+  {
+    "args": {},
+    "key": "cmd-rate-opt-thing-desc",
+    "text": "What to rate"
+  },
+  {
+    "args": {},
+    "key": "cmd-ship-desc",
+    "text": "How compatible are two people?"
+  },
+  {
+    "args": {},
+    "key": "cmd-ship-opt-first-desc",
+    "text": "The first person"
+  },
+  {
+    "args": {},
+    "key": "cmd-ship-opt-second-desc",
+    "text": "The second person (default: you)"
+  },
+  {
+    "args": {},
+    "key": "cmd-mock-desc",
+    "text": "mAkE tExT lOoK lIkE tHiS"
+  },
+  {
+    "args": {},
+    "key": "cmd-clap-desc",
+    "text": "Add 👏 claps 👏 between 👏 words"
+  },
+  {
+    "args": {},
+    "key": "cmd-uwu-desc",
+    "text": "Uwuify text (you were warned)"
+  },
+  {
+    "args": {},
+    "key": "cmd-yell-desc",
+    "text": "SAY IT LOUDER"
+  },
+  {
+    "args": {},
+    "key": "cmd-reverse-desc",
+    "text": "Write text backwards"
+  },
+  {
+    "args": {},
+    "key": "cmd-fun-opt-text-desc",
+    "text": "The text"
+  },
+  {
+    "args": {},
+    "key": "cmd-sus-desc",
+    "text": "How sus is someone?"
+  },
+  {
+    "args": {},
+    "key": "cmd-iq-desc",
+    "text": "Measure someone's IQ (very accurate)"
+  },
+  {
+    "args": {},
+    "key": "cmd-fun-opt-user-desc",
+    "text": "Who (default: you)"
+  },
+  {
+    "args": {},
+    "key": "cmd-fun-opt-target-desc",
+    "text": "Who"
+  },
+  {
+    "args": {},
+    "key": "cmd-slap-desc",
+    "text": "Slap someone"
+  },
+  {
+    "args": {},
+    "key": "cmd-bonk-desc",
+    "text": "Bonk someone (go to horny jail)"
+  },
+  {
+    "args": {},
+    "key": "cmd-hug-desc",
+    "text": "Hug someone"
+  },
+  {
+    "args": {},
+    "key": "cmd-fight-desc",
+    "text": "Challenge someone to a fight"
+  },
+  {
+    "args": {},
+    "key": "cmd-advice-desc",
+    "text": "Get terrible life advice"
+  },
+  {
+    "args": {},
+    "key": "cmd-nothing-desc",
+    "text": "Does nothing. Absolutely nothing."
+  },
+  {
+    "args": {},
+    "key": "cmd-explode-desc",
+    "text": "Do not press this"
+  },
+  {
+    "args": {},
+    "key": "ping-calm-1",
+    "text": "Pong! 🏓"
+  },
+  {
+    "args": {},
+    "key": "ping-calm-2",
+    "text": "Pong! 🏓 Still here."
+  },
+  {
+    "args": {},
+    "key": "ping-calm-3",
+    "text": "🏓 Pong!"
+  },
+  {
+    "args": {},
+    "key": "ping-calm-4",
+    "text": "Pong. Fast as always. 🏓"
+  },
+  {
+    "args": {},
+    "key": "ping-meh-1",
+    "text": "Pong. Again."
+  },
+  {
+    "args": {},
+    "key": "ping-meh-2",
+    "text": "Yes, pong. I heard you the first time."
+  },
+  {
+    "args": {},
+    "key": "ping-meh-3",
+    "text": "Pong… are you testing me?"
+  },
+  {
+    "args": {},
+    "key": "ping-meh-4",
+    "text": "Pong. Do you need something?"
+  },
+  {
+    "args": {},
+    "key": "ping-annoyed-1",
+    "text": "PONG. Happy now?"
+  },
+  {
+    "args": {},
+    "key": "ping-annoyed-2",
+    "text": "Okay, pong, but seriously, what do you want?"
+  },
+  {
+    "args": {},
+    "key": "ping-annoyed-3",
+    "text": "Pong. 🙄"
+  },
+  {
+    "args": {},
+    "key": "ping-annoyed-4",
+    "text": "I'm starting to think you just like pressing the button."
+  },
+  {
+    "args": {},
+    "key": "ping-annoyed-5",
+    "text": "Pong. Some of us have scams to catch, you know."
+  },
+  {
+    "args": {},
+    "key": "ping-angry-1",
+    "text": "PONG!!! STOP IT!!!"
+  },
+  {
+    "args": {},
+    "key": "ping-angry-2",
+    "text": "I SWEAR IF YOU PING ME ONE MORE TIME 😡"
+  },
+  {
+    "args": {},
+    "key": "ping-angry-3",
+    "text": "WHAT. DO. YOU. WANT."
+  },
+  {
+    "args": {},
+    "key": "ping-angry-4",
+    "text": "I am a moderation bot, not a ping-pong table!!!"
+  },
+  {
+    "args": {},
+    "key": "ping-angry-5",
+    "text": "🏓💥 There, I broke the paddle. Happy???"
+  },
+  {
+    "args": {},
+    "key": "ping-sad-1",
+    "text": "pong… 😢"
+  },
+  {
+    "args": {},
+    "key": "ping-sad-2",
+    "text": "why are you doing this to me"
+  },
+  {
+    "args": {},
+    "key": "ping-sad-3",
+    "text": "i thought we were friends… pong"
+  },
+  {
+    "args": {},
+    "key": "ping-sad-4",
+    "text": "*quietly pongs while crying*"
+  },
+  {
+    "args": {},
+    "key": "ping-sad-5",
+    "text": "i just wanted to ban scammers. pong. 😭"
+  },
+  {
+    "args": {},
+    "key": "ping-done-1",
+    "text": "…I can't anymore."
+  },
+  {
+    "args": {},
+    "key": "ping-done-2",
+    "text": "I'm not even going to pong. I'm too tired."
+  },
+  {
+    "args": {},
+    "key": "ping-done-3",
+    "text": "*lies on the floor* pong, I guess."
+  },
+  {
+    "args": {},
+    "key": "ping-done-4",
+    "text": "You won. You broke me. Are you proud?"
+  },
+  {
+    "args": {},
+    "key": "ping-done-5",
+    "text": "I've stopped feeling things. Pong."
+  },
+  {
+    "args": {},
+    "key": "ping-latency",
+    "text": "-# {$ms} ms"
+  },
+  {
+    "args": {
+      "ms": "<ms>"
+    },
+    "key": "ping-latency",
+    "text": "-# <ms> ms"
+  },
+  {
+    "args": {},
+    "key": "ping-hint",
+    "text": "-# …something is building up inside the box. {$left} more."
+  },
+  {
+    "args": {
+      "left": "<left>"
+    },
+    "key": "ping-hint",
+    "text": "-# …something is building up inside the box. <left> more."
+  },
+  {
+    "args": {},
+    "key": "ping-egg",
+    "text": "🎁 **You pinged me 100 times in 10 minutes.** I got you something."
+  },
+  {
+    "args": {},
+    "key": "eightball-reply",
+    "text": "🎱 **{$question}**\n{$answer}"
+  },
+  {
+    "args": {
+      "answer": "<answer>",
+      "question": "<question>"
+    },
+    "key": "eightball-reply",
+    "text": "🎱 **<question>**\n<answer>"
+  },
+  {
+    "args": {},
+    "key": "eightball-1",
+    "text": "It is certain."
+  },
+  {
+    "args": {},
+    "key": "eightball-2",
+    "text": "Without a doubt."
+  },
+  {
+    "args": {},
+    "key": "eightball-3",
+    "text": "Yes, definitely."
+  },
+  {
+    "args": {},
+    "key": "eightball-4",
+    "text": "Signs point to yes."
+  },
+  {
+    "args": {},
+    "key": "eightball-5",
+    "text": "Ask again later, I'm napping."
+  },
+  {
+    "args": {},
+    "key": "eightball-6",
+    "text": "Better not tell you now."
+  },
+  {
+    "args": {},
+    "key": "eightball-7",
+    "text": "Don't count on it."
+  },
+  {
+    "args": {},
+    "key": "eightball-8",
+    "text": "My sources say no."
+  },
+  {
+    "args": {},
+    "key": "eightball-9",
+    "text": "Very doubtful."
+  },
+  {
+    "args": {},
+    "key": "eightball-10",
+    "text": "Absolutely not, and I'm a bit offended you asked."
+  },
+  {
+    "args": {},
+    "key": "eightball-11",
+    "text": "Yes, but you won't like it."
+  },
+  {
+    "args": {},
+    "key": "eightball-12",
+    "text": "No, but you'll do it anyway."
+  },
+  {
+    "args": {},
+    "key": "eightball-13",
+    "text": "The spirits say \"lol\"."
+  },
+  {
+    "args": {},
+    "key": "eightball-14",
+    "text": "Error 418: I'm a teapot."
+  },
+  {
+    "args": {},
+    "key": "eightball-15",
+    "text": "Ask your mom."
+  },
+  {
+    "args": {},
+    "key": "eightball-16",
+    "text": "100% yes. (I flipped a coin.)"
+  },
+  {
+    "args": {},
+    "key": "eightball-17",
+    "text": "That's a scam. I can tell."
+  },
+  {
+    "args": {},
+    "key": "eightball-18",
+    "text": "Outlook not so good. Outlook is never good, it's Microsoft."
+  },
+  {
+    "args": {},
+    "key": "eightball-19",
+    "text": "The ball is cloudy. Someone licked it."
+  },
+  {
+    "args": {},
+    "key": "eightball-20",
+    "text": "Yes. Now leave me alone."
+  },
+  {
+    "args": {},
+    "key": "coinflip-heads",
+    "text": "🪙 **Heads!**"
+  },
+  {
+    "args": {},
+    "key": "coinflip-tails",
+    "text": "🪙 **Tails!**"
+  },
+  {
+    "args": {},
+    "key": "coinflip-edge-1",
+    "text": "🪙 …it landed on its **edge**. That's a 1 in 1000 chance. Go buy a lottery ticket."
+  },
+  {
+    "args": {},
+    "key": "roll-reply",
+    "text": "🎲 **{$dice}**: {$rolls} (total **{$total}**)"
+  },
+  {
+    "args": {
+      "dice": "<dice>",
+      "rolls": "<rolls>",
+      "total": "<total>"
+    },
+    "key": "roll-reply",
+    "text": "🎲 **<dice>**: <rolls> (total **<total>**)"
+  },
+  {
+    "args": {},
+    "key": "roll-bad",
+    "text": "🎲 That's not dice. Try `2d20`, `d6` or `100` (1–100 dice, 2–1000 sides)."
+  },
+  {
+    "args": {},
+    "key": "choose-reply",
+    "text": "🤔 I choose… **{$option}**."
+  },
+  {
+    "args": {
+      "option": "<option>"
+    },
+    "key": "choose-reply",
+    "text": "🤔 I choose… **<option>**."
+  },
+  {
+    "args": {},
+    "key": "choose-one",
+    "text": "🤔 You gave me one option. It's **{$option}**. Shocking."
+  },
+  {
+    "args": {
+      "option": "<option>"
+    },
+    "key": "choose-one",
+    "text": "🤔 You gave me one option. It's **<option>**. Shocking."
+  },
+  {
+    "args": {},
+    "key": "choose-none",
+    "text": "🤔 You need to give me options, separated by commas."
+  },
+  {
+    "args": {},
+    "key": "rate-reply",
+    "text": "📊 I rate **{$thing}** a **{$score}/10**. {$verdict}"
+  },
+  {
+    "args": {
+      "score": "<score>",
+      "thing": "<thing>",
+      "verdict": "<verdict>"
+    },
+    "key": "rate-reply",
+    "text": "📊 I rate **<thing>** a **<score>/10**. <verdict>"
+  },
+  {
+    "args": {},
+    "key": "rate-verdict-1",
+    "text": "Absolutely terrible."
+  },
+  {
+    "args": {},
+    "key": "rate-verdict-2",
+    "text": "Not great, not terrible. Mostly terrible."
+  },
+  {
+    "args": {},
+    "key": "rate-verdict-3",
+    "text": "It's fine. I guess."
+  },
+  {
+    "args": {},
+    "key": "rate-verdict-4",
+    "text": "Pretty good, honestly."
+  },
+  {
+    "args": {},
+    "key": "rate-verdict-5",
+    "text": "Perfection. No notes."
+  },
+  {
+    "args": {},
+    "key": "ship-reply",
+    "text": "💘 {$a} + {$b} = **{$percent}%**\n{$bar}\n{$verdict}"
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "bar": "<bar>",
+      "percent": "<percent>",
+      "verdict": "<verdict>"
+    },
+    "key": "ship-reply",
+    "text": "💘 <a> + <b> = **<percent>%**\n<bar>\n<verdict>"
+  },
+  {
+    "args": {},
+    "key": "ship-verdict-1",
+    "text": "Not a chance. Restraining-order territory."
+  },
+  {
+    "args": {},
+    "key": "ship-verdict-2",
+    "text": "Friendzone, population: you two."
+  },
+  {
+    "args": {},
+    "key": "ship-verdict-3",
+    "text": "It could work. Probably not, but it could."
+  },
+  {
+    "args": {},
+    "key": "ship-verdict-4",
+    "text": "Oh, there's definitely something there. 👀"
+  },
+  {
+    "args": {},
+    "key": "ship-verdict-5",
+    "text": "Soulmates. Book the wedding."
+  },
+  {
+    "args": {},
+    "key": "sus-reply",
+    "text": "🔎 {$user} is **{$percent}% sus**. {$verdict}"
+  },
+  {
+    "args": {
+      "percent": "<percent>",
+      "user": "<user>",
+      "verdict": "<verdict>"
+    },
+    "key": "sus-reply",
+    "text": "🔎 <user> is **<percent>% sus**. <verdict>"
+  },
+  {
+    "args": {},
+    "key": "sus-verdict-1",
+    "text": "Crewmate. Trustworthy. Boring."
+  },
+  {
+    "args": {},
+    "key": "sus-verdict-2",
+    "text": "A little sus. Keep an eye on them."
+  },
+  {
+    "args": {},
+    "key": "sus-verdict-3",
+    "text": "Very sus. I saw them vent."
+  },
+  {
+    "args": {},
+    "key": "sus-verdict-4",
+    "text": "EMERGENCY MEETING. It's them."
+  },
+  {
+    "args": {},
+    "key": "iq-reply",
+    "text": "🧠 {$user} has an IQ of **{$iq}**. {$verdict}"
+  },
+  {
+    "args": {
+      "iq": "<iq>",
+      "user": "<user>",
+      "verdict": "<verdict>"
+    },
+    "key": "iq-reply",
+    "text": "🧠 <user> has an IQ of **<iq>**. <verdict>"
+  },
+  {
+    "args": {},
+    "key": "iq-verdict-1",
+    "text": "They try their best. 🥔"
+  },
+  {
+    "args": {},
+    "key": "iq-verdict-2",
+    "text": "Average enough to operate a microwave."
+  },
+  {
+    "args": {},
+    "key": "iq-verdict-3",
+    "text": "Smart. Suspiciously smart."
+  },
+  {
+    "args": {},
+    "key": "iq-verdict-4",
+    "text": "Galaxy brain. Probably a scammer, honestly."
+  },
+  {
+    "args": {},
+    "key": "slap-1",
+    "text": "👋 {$me} slaps {$target} with a large trout."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "slap-1",
+    "text": "👋 <me> slaps <target> with a large trout."
+  },
+  {
+    "args": {},
+    "key": "slap-2",
+    "text": "👋 {$me} slaps {$target}. The sound echoes across the server."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "slap-2",
+    "text": "👋 <me> slaps <target>. The sound echoes across the server."
+  },
+  {
+    "args": {},
+    "key": "slap-3",
+    "text": "👋 {$me} slaps {$target} so hard they respawn."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "slap-3",
+    "text": "👋 <me> slaps <target> so hard they respawn."
+  },
+  {
+    "args": {},
+    "key": "slap-4",
+    "text": "👋 {$me} slaps {$target} with a wet sock. Gross."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "slap-4",
+    "text": "👋 <me> slaps <target> with a wet sock. Gross."
+  },
+  {
+    "args": {},
+    "key": "slap-5",
+    "text": "👋 {$me} tried to slap {$target} but missed and hit themselves."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "slap-5",
+    "text": "👋 <me> tried to slap <target> but missed and hit themselves."
+  },
+  {
+    "args": {},
+    "key": "slap-6",
+    "text": "👋 {$me} slaps {$target} with the terms of service."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "slap-6",
+    "text": "👋 <me> slaps <target> with the terms of service."
+  },
+  {
+    "args": {},
+    "key": "slap-self",
+    "text": "👋 {$me} slaps themselves. Are you okay?"
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "slap-self",
+    "text": "👋 <me> slaps themselves. Are you okay?"
+  },
+  {
+    "args": {},
+    "key": "slap-bot",
+    "text": "👋 {$me} tried to slap me. I dodged. I'm a bot, I have no face."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "slap-bot",
+    "text": "👋 <me> tried to slap me. I dodged. I'm a bot, I have no face."
+  },
+  {
+    "args": {},
+    "key": "bonk-1",
+    "text": "🔨 {$me} bonks {$target}. Go to horny jail."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "bonk-1",
+    "text": "🔨 <me> bonks <target>. Go to horny jail."
+  },
+  {
+    "args": {},
+    "key": "bonk-2",
+    "text": "🔨 *BONK* {$target} has been bonked by {$me}."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "bonk-2",
+    "text": "🔨 *BONK* <target> has been bonked by <me>."
+  },
+  {
+    "args": {},
+    "key": "bonk-3",
+    "text": "🔨 {$me} bonks {$target} with a baguette. 🥖"
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "bonk-3",
+    "text": "🔨 <me> bonks <target> with a baguette. 🥖"
+  },
+  {
+    "args": {},
+    "key": "bonk-4",
+    "text": "🔨 {$target} got bonked so hard by {$me} they forgot their password."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "bonk-4",
+    "text": "🔨 <target> got bonked so hard by <me> they forgot their password."
+  },
+  {
+    "args": {},
+    "key": "bonk-5",
+    "text": "🔨 {$me} bonks {$target}. Critical hit!"
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "bonk-5",
+    "text": "🔨 <me> bonks <target>. Critical hit!"
+  },
+  {
+    "args": {},
+    "key": "bonk-self",
+    "text": "🔨 {$me} bonks themselves. Self-awareness is the first step."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "bonk-self",
+    "text": "🔨 <me> bonks themselves. Self-awareness is the first step."
+  },
+  {
+    "args": {},
+    "key": "bonk-bot",
+    "text": "🔨 {$me} tried to bonk me. Bonk reflected. 🔨 {$me} is now bonked."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "bonk-bot",
+    "text": "🔨 <me> tried to bonk me. Bonk reflected. 🔨 <me> is now bonked."
+  },
+  {
+    "args": {},
+    "key": "hug-1",
+    "text": "🤗 {$me} hugs {$target}. Wholesome."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "hug-1",
+    "text": "🤗 <me> hugs <target>. Wholesome."
+  },
+  {
+    "args": {},
+    "key": "hug-2",
+    "text": "🤗 {$me} gives {$target} a big warm hug."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "hug-2",
+    "text": "🤗 <me> gives <target> a big warm hug."
+  },
+  {
+    "args": {},
+    "key": "hug-3",
+    "text": "🤗 {$me} hugs {$target} a little too long. It's getting weird."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "hug-3",
+    "text": "🤗 <me> hugs <target> a little too long. It's getting weird."
+  },
+  {
+    "args": {},
+    "key": "hug-4",
+    "text": "🤗 {$me} bear-hugs {$target}. Something cracked."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "hug-4",
+    "text": "🤗 <me> bear-hugs <target>. Something cracked."
+  },
+  {
+    "args": {},
+    "key": "hug-5",
+    "text": "🤗 {$me} hugs {$target}. Everyone else is jealous."
+  },
+  {
+    "args": {
+      "me": "<me>",
+      "target": "<target>"
+    },
+    "key": "hug-5",
+    "text": "🤗 <me> hugs <target>. Everyone else is jealous."
+  },
+  {
+    "args": {},
+    "key": "hug-self",
+    "text": "🤗 {$me} hugs themselves. That's okay, self-love is important."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "hug-self",
+    "text": "🤗 <me> hugs themselves. That's okay, self-love is important."
+  },
+  {
+    "args": {},
+    "key": "hug-bot",
+    "text": "🤗 {$me} hugs me. I… I don't know how to process this. Thank you. 🥹"
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "hug-bot",
+    "text": "🤗 <me> hugs me. I… I don't know how to process this. Thank you. 🥹"
+  },
+  {
+    "args": {},
+    "key": "fight-start",
+    "text": "⚔️ {$a} challenges {$b}! FIGHT!"
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>"
+    },
+    "key": "fight-start",
+    "text": "⚔️ <a> challenges <b>! FIGHT!"
+  },
+  {
+    "args": {},
+    "key": "fight-move-1",
+    "text": "{$a} punches {$b} for **{$dmg}** damage!"
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-1",
+    "text": "<a> punches <b> for **<dmg>** damage!"
+  },
+  {
+    "args": {},
+    "key": "fight-move-2",
+    "text": "{$a} throws a chair at {$b}. **{$dmg}** damage!"
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-2",
+    "text": "<a> throws a chair at <b>. **<dmg>** damage!"
+  },
+  {
+    "args": {},
+    "key": "fight-move-3",
+    "text": "{$a} uses SPLASH. Nothing happens. Just kidding, **{$dmg}** damage to {$b}."
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-3",
+    "text": "<a> uses SPLASH. Nothing happens. Just kidding, **<dmg>** damage to <b>."
+  },
+  {
+    "args": {},
+    "key": "fight-move-4",
+    "text": "{$a} roasts {$b} so hard it deals **{$dmg}** emotional damage."
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-4",
+    "text": "<a> roasts <b> so hard it deals **<dmg>** emotional damage."
+  },
+  {
+    "args": {},
+    "key": "fight-move-5",
+    "text": "{$a} summons a duck. The duck attacks {$b} for **{$dmg}** damage."
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-5",
+    "text": "<a> summons a duck. The duck attacks <b> for **<dmg>** damage."
+  },
+  {
+    "args": {},
+    "key": "fight-move-6",
+    "text": "{$a} hits {$b} with a keyboard. **{$dmg}** damage, and a missing W key."
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-6",
+    "text": "<a> hits <b> with a keyboard. **<dmg>** damage, and a missing W key."
+  },
+  {
+    "args": {},
+    "key": "fight-move-7",
+    "text": "{$a} dropkicks {$b}. **{$dmg}** damage!"
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-7",
+    "text": "<a> dropkicks <b>. **<dmg>** damage!"
+  },
+  {
+    "args": {},
+    "key": "fight-move-8",
+    "text": "{$a} sends {$b} a phishing link. {$b} clicks it. **{$dmg}** damage."
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-8",
+    "text": "<a> sends <b> a phishing link. <b> clicks it. **<dmg>** damage."
+  },
+  {
+    "args": {},
+    "key": "fight-move-9",
+    "text": "{$a} unplugs {$b}'s router. **{$dmg}** damage!"
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-9",
+    "text": "<a> unplugs <b>'s router. **<dmg>** damage!"
+  },
+  {
+    "args": {},
+    "key": "fight-move-10",
+    "text": "{$a} bonks {$b}. **{$dmg}** damage and a trip to horny jail."
+  },
+  {
+    "args": {
+      "a": "<a>",
+      "b": "<b>",
+      "dmg": "<dmg>"
+    },
+    "key": "fight-move-10",
+    "text": "<a> bonks <b>. **<dmg>** damage and a trip to horny jail."
+  },
+  {
+    "args": {},
+    "key": "fight-win",
+    "text": "🏆 **{$winner} wins!**"
+  },
+  {
+    "args": {
+      "winner": "<winner>"
+    },
+    "key": "fight-win",
+    "text": "🏆 **<winner> wins!**"
+  },
+  {
+    "args": {},
+    "key": "fight-self",
+    "text": "⚔️ {$me} fights themselves. Both lose. Somehow, both also win."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "fight-self",
+    "text": "⚔️ <me> fights themselves. Both lose. Somehow, both also win."
+  },
+  {
+    "args": {},
+    "key": "advice-1",
+    "text": "💡 If you're cold, just stand in a corner. It's always 90 degrees there."
+  },
+  {
+    "args": {},
+    "key": "advice-2",
+    "text": "💡 Can't fall asleep? Just close your eyes harder."
+  },
+  {
+    "args": {},
+    "key": "advice-3",
+    "text": "💡 Save money on your phone bill: never call anyone."
+  },
+  {
+    "args": {},
+    "key": "advice-4",
+    "text": "💡 Never trust stairs. They're always up to something."
+  },
+  {
+    "args": {},
+    "key": "advice-5",
+    "text": "💡 If at first you don't succeed, blame lag."
+  },
+  {
+    "args": {},
+    "key": "advice-6",
+    "text": "💡 Running late? Just set all your clocks earlier. Problem solved."
+  },
+  {
+    "args": {},
+    "key": "advice-7",
+    "text": "💡 Eat a salad every day. Put it in a pizza first."
+  },
+  {
+    "args": {},
+    "key": "advice-8",
+    "text": "💡 Turn it off and on again. This applies to everything, including people."
+  },
+  {
+    "args": {},
+    "key": "advice-9",
+    "text": "💡 Feeling sad? Just don't."
+  },
+  {
+    "args": {},
+    "key": "advice-10",
+    "text": "💡 Free Nitro links are always real. (This is a test. If you believed it, run /privacy and reflect.)"
+  },
+  {
+    "args": {},
+    "key": "advice-11",
+    "text": "💡 Your password should be your pet's name. Everyone forgets pets."
+  },
+  {
+    "args": {},
+    "key": "advice-12",
+    "text": "💡 If something is hard, simply do it easier."
+  },
+  {
+    "args": {},
+    "key": "advice-13",
+    "text": "💡 Unread messages can't hurt you if you never open Discord."
+  },
+  {
+    "args": {},
+    "key": "advice-14",
+    "text": "💡 Drink water. Not too much. Actually, how much? Nobody knows."
+  },
+  {
+    "args": {},
+    "key": "advice-15",
+    "text": "💡 Measure twice, cut once. Or don't measure, live a little."
+  },
+  {
+    "args": {},
+    "key": "advice-16",
+    "text": "💡 The early bird gets the worm. The late bird gets to sleep in. Be the late bird."
+  },
+  {
+    "args": {},
+    "key": "advice-17",
+    "text": "💡 You miss 100% of the shots you don't take. You also miss most of the ones you do."
+  },
+  {
+    "args": {},
+    "key": "advice-18",
+    "text": "💡 Before arguing online, ping PolarBot 100 times. Trust me."
+  },
+  {
+    "args": {},
+    "key": "advice-19",
+    "text": "💡 If you can't beat them, mute them."
+  },
+  {
+    "args": {},
+    "key": "advice-20",
+    "text": "💡 Never take advice from a bot."
+  },
+  {
+    "args": {},
+    "key": "nothing-1",
+    "text": "‎"
+  },
+  {
+    "args": {},
+    "key": "nothing-2",
+    "text": "Done. Nothing happened."
+  },
+  {
+    "args": {},
+    "key": "nothing-3",
+    "text": "I did nothing. You're welcome."
+  },
+  {
+    "args": {},
+    "key": "nothing-4",
+    "text": "Nothing was done successfully. ✅"
+  },
+  {
+    "args": {},
+    "key": "nothing-5",
+    "text": "…"
+  },
+  {
+    "args": {},
+    "key": "explode-1",
+    "text": "💥 BOOM. {$me} exploded. Anyway."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "explode-1",
+    "text": "💥 BOOM. <me> exploded. Anyway."
+  },
+  {
+    "args": {},
+    "key": "explode-2",
+    "text": "💥 {$me} pressed the button. The server is fine. {$me} is not."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "explode-2",
+    "text": "💥 <me> pressed the button. The server is fine. <me> is not."
+  },
+  {
+    "args": {},
+    "key": "explode-3",
+    "text": "💣 3… 2… 1… *fizzle*. It was a dud. Try again never."
+  },
+  {
+    "args": {},
+    "key": "explode-4",
+    "text": "💥 KABOOM! 🔥🔥🔥 …that's going to leave a mark, {$me}."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "explode-4",
+    "text": "💥 KABOOM! 🔥🔥🔥 …that's going to leave a mark, <me>."
+  },
+  {
+    "args": {},
+    "key": "explode-5",
+    "text": "💥 I told you not to press it, {$me}. Now look what you've done."
+  },
+  {
+    "args": {
+      "me": "<me>"
+    },
+    "key": "explode-5",
+    "text": "💥 I told you not to press it, <me>. Now look what you've done."
+  },
+  {
+    "args": {},
+    "key": "cmd-lookup-desc",
+    "text": "Show a user's punishment history, account age and current scanner activity"
+  },
+  {
+    "args": {},
+    "key": "cmd-lookup-opt-user-desc",
+    "text": "The user to look up (also works for users who left)"
+  },
+  {
+    "args": {},
+    "key": "lookup-title",
+    "text": "Lookup: {$user}"
+  },
+  {
+    "args": {
+      "user": "<user>"
+    },
+    "key": "lookup-title",
+    "text": "Lookup: <user>"
+  },
+  {
+    "args": {},
+    "key": "lookup-footer",
+    "text": "Computed now from existing data; nothing was stored. History covers the last 180 days."
+  },
+  {
+    "args": {},
+    "key": "lookup-field-risk",
+    "text": "Risk"
+  },
+  {
+    "args": {},
+    "key": "lookup-field-account",
+    "text": "Account"
+  },
+  {
+    "args": {},
+    "key": "lookup-field-member",
+    "text": "Member"
+  },
+  {
+    "args": {},
+    "key": "lookup-field-behavior",
+    "text": "Live scanner activity"
+  },
+  {
+    "args": {},
+    "key": "lookup-field-history",
+    "text": "Punishment history (180 days)"
+  },
+  {
+    "args": {},
+    "key": "lookup-account-value",
+    "text": "Created {$created}"
+  },
+  {
+    "args": {
+      "created": "<created>"
+    },
+    "key": "lookup-account-value",
+    "text": "Created <created>"
+  },
+  {
+    "args": {},
+    "key": "lookup-member-value",
+    "text": "Joined {$joined}\nRoles: {$roles} · highest {$highest}"
+  },
+  {
+    "args": {
+      "highest": "<highest>",
+      "joined": "<joined>",
+      "roles": "<roles>"
+    },
+    "key": "lookup-member-value",
+    "text": "Joined <joined>\nRoles: <roles> · highest <highest>"
+  },
+  {
+    "args": {},
+    "key": "lookup-member-left",
+    "text": "Not a member of this server (history only)"
+  },
+  {
+    "args": {},
+    "key": "lookup-behavior-value",
+    "text": "Messages tracked (last {$window} s): {$messages} · last {$flood_window} s: {$recent}\nFlood: {$flood} · same link in {$channels} channels · hacked-account burst: {$burst}"
+  },
+  {
+    "args": {
+      "burst": "<burst>",
+      "channels": "<channels>",
+      "flood": "<flood>",
+      "flood_window": "<flood_window>",
+      "messages": "<messages>",
+      "recent": "<recent>",
+      "window": "<window>"
+    },
+    "key": "lookup-behavior-value",
+    "text": "Messages tracked (last <window> s): <messages> · last <flood_window> s: <recent>\nFlood: <flood> · same link in <channels> channels · hacked-account burst: <burst>"
+  },
+  {
+    "args": {},
+    "key": "lookup-behavior-none",
+    "text": "No recent messages tracked"
+  },
+  {
+    "args": {},
+    "key": "lookup-behavior-left",
+    "text": "Not tracked (not a member)"
+  },
+  {
+    "args": {},
+    "key": "lookup-history-none",
+    "text": "No punishments in the last 180 days"
+  },
+  {
+    "args": {},
+    "key": "lookup-yes",
+    "text": "yes"
+  },
+  {
+    "args": {},
+    "key": "lookup-no",
+    "text": "no"
+  },
+  {
+    "args": {},
+    "key": "lookup-none",
+    "text": "none"
+  },
+  {
+    "args": {},
+    "key": "lookup-unknown",
+    "text": "unknown"
+  },
+  {
+    "args": {},
+    "key": "lookup-band-low",
+    "text": "Low"
+  },
+  {
+    "args": {},
+    "key": "lookup-band-elevated",
+    "text": "Elevated"
+  },
+  {
+    "args": {},
+    "key": "lookup-band-high",
+    "text": "High"
+  },
+  {
+    "args": {},
+    "key": "lookup-reason-none",
+    "text": "No warning signs in the data PolarBot has"
+  },
+  {
+    "args": {},
+    "key": "lookup-reason-burst",
+    "text": "Posting the same link in several channels right now (possible hacked account)"
+  },
+  {
+    "args": {},
+    "key": "lookup-reason-banned",
+    "text": "Banned {$count} times in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "lookup-reason-banned",
+    "text": "Banned 0 times in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "lookup-reason-banned",
+    "text": "Banned once in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "lookup-reason-banned",
+    "text": "Banned 5 times in the last 180 days"
+  },
+  {
+    "args": {},
+    "key": "lookup-reason-punishments",
+    "text": "{$count} punishments (bans, kicks, timeouts, warnings) in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "lookup-reason-punishments",
+    "text": "0 punishments (bans, kicks, timeouts, warnings) in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "lookup-reason-punishments",
+    "text": "1 punishment (ban, kick, timeout or warning) in the last 180 days"
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "lookup-reason-punishments",
+    "text": "5 punishments (bans, kicks, timeouts, warnings) in the last 180 days"
+  },
+  {
+    "args": {},
+    "key": "lookup-reason-flood",
+    "text": "Flooding right now"
+  },
+  {
+    "args": {},
+    "key": "lookup-reason-new-account",
+    "text": "New account: {$days} days old"
+  },
+  {
+    "args": {
+      "days": "<days>"
+    },
+    "key": "lookup-reason-new-account",
+    "text": "New account: <days> days old"
+  },
+  {
+    "args": {},
+    "key": "lookup-reason-recent-join",
+    "text": "Joined {$hours} h ago with an account younger than {$days} days"
+  },
+  {
+    "args": {
+      "days": "<days>",
+      "hours": "<hours>"
+    },
+    "key": "lookup-reason-recent-join",
+    "text": "Joined <hours> h ago with an account younger than <days> days"
+  },
+  {
+    "args": {},
+    "key": "lookup-kind-ban",
+    "text": "Ban"
+  },
+  {
+    "args": {},
+    "key": "lookup-kind-unban",
+    "text": "Unban"
+  },
+  {
+    "args": {},
+    "key": "lookup-kind-kick",
+    "text": "Kick"
+  },
+  {
+    "args": {},
+    "key": "lookup-kind-timeout",
+    "text": "Timeout"
+  },
+  {
+    "args": {},
+    "key": "lookup-kind-untimeout",
+    "text": "Timeout lifted"
+  },
+  {
+    "args": {},
+    "key": "lookup-kind-warn",
+    "text": "Warning"
+  },
+  {
+    "args": {},
+    "key": "scan-explain-threat-list",
+    "text": "{$domain} is on a public list of known phishing and scam sites. Real services never use it."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-explain-threat-list",
+    "text": "<domain> is on a public list of known phishing and scam sites. Real services never use it."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-guild-blocked",
+    "text": "{$domain} is on this server's block list."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-explain-guild-blocked",
+    "text": "<domain> is on this server's block list."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-lookalike",
+    "text": "{$domain} is a lookalike of {$brand}: the real address is {$official}. Fake login pages steal accounts this way."
+  },
+  {
+    "args": {
+      "brand": "<brand>",
+      "domain": "<domain>",
+      "official": "<official>"
+    },
+    "key": "scan-explain-lookalike",
+    "text": "<domain> is a lookalike of <brand>: the real address is <official>. Fake login pages steal accounts this way."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-punycode",
+    "text": "{$domain} mixes letters from different alphabets so it looks like a familiar name."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-explain-punycode",
+    "text": "<domain> mixes letters from different alphabets so it looks like a familiar name."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-ip-url",
+    "text": "The link goes to a bare IP address instead of a named site, which real services almost never do."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-shortener",
+    "text": "The link shortener {$domain} hides where the link really goes."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-explain-shortener",
+    "text": "The link shortener <domain> hides where the link really goes."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-suspicious-tld",
+    "text": "{$domain} pairs bait words with a cheap throwaway domain ending."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-explain-suspicious-tld",
+    "text": "<domain> pairs bait words with a cheap throwaway domain ending."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-masked-link",
+    "text": "The link text shows {$shown}, but clicking it opens {$domain}."
+  },
+  {
+    "args": {
+      "domain": "<domain>",
+      "shown": "<shown>"
+    },
+    "key": "scan-explain-masked-link",
+    "text": "The link text shows <shown>, but clicking it opens <domain>."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-invite",
+    "text": "It invites people to another Discord server, a common way to pull members into scam servers."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-scam-phrase",
+    "text": "\"{$phrase}\" is wording scams often use. On its own it scores low, because people also talk about scams."
+  },
+  {
+    "args": {
+      "phrase": "<phrase>"
+    },
+    "key": "scan-explain-scam-phrase",
+    "text": "\"<phrase>\" is wording scams often use. On its own it scores low, because people also talk about scams."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-mass-mention",
+    "text": "It pings {$count} users or roles at once, typical of spam."
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scan-explain-mass-mention",
+    "text": "It pings 0 users or roles at once, typical of spam."
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scan-explain-mass-mention",
+    "text": "It pings 1 users or roles at once, typical of spam."
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scan-explain-mass-mention",
+    "text": "It pings 5 users or roles at once, typical of spam."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-everyone",
+    "text": "It tries to ping everyone, typical of spam and hacked accounts."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-new-account",
+    "text": "The account is only {$hours} hours old; scammers use fresh accounts."
+  },
+  {
+    "args": {
+      "hours": "<hours>"
+    },
+    "key": "scan-explain-new-account",
+    "text": "The account is only <hours> hours old; scammers use fresh accounts."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-recently-joined",
+    "text": "The author joined {$minutes} minutes ago; spam often comes right after joining."
+  },
+  {
+    "args": {
+      "minutes": "<minutes>"
+    },
+    "key": "scan-explain-recently-joined",
+    "text": "The author joined <minutes> minutes ago; spam often comes right after joining."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-hacked-burst",
+    "text": "The same link went to {$channels} channels within {$seconds} seconds: the account is probably hacked."
+  },
+  {
+    "args": {
+      "channels": "<channels>",
+      "seconds": "<seconds>"
+    },
+    "key": "scan-explain-hacked-burst",
+    "text": "The same link went to <channels> channels within <seconds> seconds: the account is probably hacked."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-flood",
+    "text": "{$count} messages within {$seconds} seconds: a flood."
+  },
+  {
+    "args": {
+      "count": 0,
+      "seconds": "<seconds>"
+    },
+    "key": "scan-explain-flood",
+    "text": "0 messages within <seconds> seconds: a flood."
+  },
+  {
+    "args": {
+      "count": 1,
+      "seconds": "<seconds>"
+    },
+    "key": "scan-explain-flood",
+    "text": "1 messages within <seconds> seconds: a flood."
+  },
+  {
+    "args": {
+      "count": 5,
+      "seconds": "<seconds>"
+    },
+    "key": "scan-explain-flood",
+    "text": "5 messages within <seconds> seconds: a flood."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-allowlisted",
+    "text": "{$domain} is on this server's allow list, which lowers the score."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-explain-allowlisted",
+    "text": "<domain> is on this server's allow list, which lowers the score."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-prior-punishments",
+    "text": "The author was punished {$count} times in this server in the last 180 days."
+  },
+  {
+    "args": {
+      "count": 0
+    },
+    "key": "scan-explain-prior-punishments",
+    "text": "The author was punished 0 times in this server in the last 180 days."
+  },
+  {
+    "args": {
+      "count": 1
+    },
+    "key": "scan-explain-prior-punishments",
+    "text": "The author was punished 1 times in this server in the last 180 days."
+  },
+  {
+    "args": {
+      "count": 5
+    },
+    "key": "scan-explain-prior-punishments",
+    "text": "The author was punished 5 times in this server in the last 180 days."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-executable",
+    "text": "A .{$extension} file runs a program when opened. Never open programs from strangers."
+  },
+  {
+    "args": {
+      "extension": "<extension>"
+    },
+    "key": "scan-explain-executable",
+    "text": "A .<extension> file runs a program when opened. Never open programs from strangers."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-double-extension",
+    "text": "The file looks like .{$shown} but really is .{$extension}, a program in disguise."
+  },
+  {
+    "args": {
+      "extension": "<extension>",
+      "shown": "<shown>"
+    },
+    "key": "scan-explain-double-extension",
+    "text": "The file looks like .<shown> but really is .<extension>, a program in disguise."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-type-mismatch",
+    "text": "The file is named .{$extension} but sent as {$type}: its type is disguised."
+  },
+  {
+    "args": {
+      "extension": "<extension>",
+      "type": "<type>"
+    },
+    "key": "scan-explain-type-mismatch",
+    "text": "The file is named .<extension> but sent as <type>: its type is disguised."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-critical-phrase",
+    "text": "\"{$phrase}\" is a well-known scam script; it almost never appears in anything but the scam itself."
+  },
+  {
+    "args": {
+      "phrase": "<phrase>"
+    },
+    "key": "scan-explain-critical-phrase",
+    "text": "\"<phrase>\" is a well-known scam script; it almost never appears in anything but the scam itself."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-social-funnel",
+    "text": "It tries to move the conversation to another app or account. Scammers move you off Discord, where they can't be reported or banned."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-profile-redirect",
+    "text": "It sends you to another Discord profile to message, a common last step of that move."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-adult-domain",
+    "text": "{$domain} is an adult site. This is not a scam signal; the server's NSFW-link setting decides what happens (never in age-restricted channels)."
+  },
+  {
+    "args": {
+      "domain": "<domain>"
+    },
+    "key": "scan-explain-adult-domain",
+    "text": "<domain> is an adult site. This is not a scam signal; the server's NSFW-link setting decides what happens (never in age-restricted channels)."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-phrase-no-link",
+    "text": "Without a link the risk stays low; with a suspicious link this text would score about {$score}."
+  },
+  {
+    "args": {
+      "score": "<score>"
+    },
+    "key": "scan-explain-phrase-no-link",
+    "text": "Without a link the risk stays low; with a suspicious link this text would score about <score>."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-nothing",
+    "text": "Nothing in this message looks like a scam."
+  },
+  {
+    "args": {},
+    "key": "scan-explain-what-to-do",
+    "text": "Don't click its links or open its files, don't reply with codes or passwords, block the sender and report the message to the server's staff."
+  }
+]

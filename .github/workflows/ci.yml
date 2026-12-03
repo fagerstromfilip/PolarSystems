@@ -1,0 +1,347 @@
+name: CI
+
+# Supply-chain notes:
+# - Third-party actions are pinned to full commit SHAs (version in the trailing
+#   comment); Dependabot (.github/dependabot.yml) proposes updates.
+# - The only Rust left is crates/polarscript-tests (runs PolarScript's Lua
+#   suite); it uses the runner's preinstalled stable toolchain.
+
+on:
+  push:
+    branches: [rawhide, nightly, staging, stable]
+  pull_request:
+    branches: [rawhide, nightly, staging, stable]
+  # Manual runs on any branch, e.g. a PR branch whose pushes come from an
+  # integration that does not trigger push/pull_request workflows.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  gradle-build:
+    name: gradle build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      - name: gradle build (compiles and tests every Kotlin and Java module)
+        run: ./gradlew build --console=plain
+
+  polarscript:
+    name: polarscript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: PolarScript suite (vendored Lua 5.4)
+        working-directory: crates/polarscript-tests
+        run: cargo test --locked
+
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      # sha256 of gitleaks_8.30.1_linux_x64.tar.gz. Update together with GITLEAKS_VERSION.
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks (official release binary, MIT)
+        run: |
+          set -euo pipefail
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          dir="$RUNNER_TEMP/gitleaks"
+          mkdir -p "$dir"
+          cd "$dir"
+          curl -fsSLO "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$tarball"
+          # Pinned digest (computed out-of-band); the release's own checksum file is not trusted.
+          echo "${GITLEAKS_SHA256}  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" gitleaks
+          echo "$dir" >> "$GITHUB_PATH"
+      - name: gitleaks detect
+        run: gitleaks detect --redact --source . --verbose
+
+  # Installer scripts (deploy/, install/): shellcheck, dash, the option and render tests.
+  scripts-lint:
+    name: scripts lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install shellcheck and dash (Ubuntu packages)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck dash
+      - name: shellcheck (bash scripts)
+        run: >-
+          shellcheck -s bash
+          deploy/install.sh deploy/polarmanager/install.sh deploy/linux/deps.sh
+          deploy/macos/install.sh
+          install/render.sh install/build-release.sh
+          deploy/tests/*.sh install/tests/*.sh
+      - name: Render the bootstrap scripts for a fake release
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/fake-assets"
+          mkdir -p "$assets"
+          for f in polarinstall.jar polarbot.jar polarmanager.jar polarsystems-deploy.tar.gz; do
+            printf 'fake %s\n' "$f" > "$assets/$f"
+          done
+          (cd "$assets" && sha256sum polarinstall.jar polarbot.jar polarmanager.jar polarsystems-deploy.tar.gz > SHA256SUMS)
+          bash install/render.sh v0.0.0-ci "$assets" "$RUNNER_TEMP/rendered"
+      - name: shellcheck -s sh and dash -n (rendered install.sh)
+        run: |
+          shellcheck -s sh "$RUNNER_TEMP/rendered/install.sh"
+          dash -n "$RUNNER_TEMP/rendered/install.sh"
+      - name: Linux install script options
+        run: bash deploy/tests/linux-options.sh
+      - name: macOS install script options
+        run: bash deploy/tests/macos-options.sh
+      - name: Render tests (with the pinned JRE download)
+        env:
+          RENDER_TEST_NETWORK: "1"
+        run: bash install/tests/render-test.sh
+
+  # PowerShell scripts under Windows PowerShell 5.1 (the target runtime): parse and ASCII
+  # check of deploy/ and install/ (the install.ps1 template and a rendered install.ps1
+  # included), then PSScriptAnalyzer.
+  powershell-lint:
+    name: powershell lint
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Render install.ps1 for a fake release into install/ci-render
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$(cygpath -u "$RUNNER_TEMP")/fake-assets"
+          mkdir -p "$assets"
+          for f in polarinstall.jar polarbot.jar polarmanager.jar polarsystems-deploy.tar.gz; do
+            printf 'fake %s\n' "$f" > "$assets/$f"
+          done
+          (cd "$assets" && sha256sum polarinstall.jar polarbot.jar polarmanager.jar polarsystems-deploy.tar.gz > SHA256SUMS)
+          bash install/render.sh v0.0.0-ci "$assets" install/ci-render
+          # The template as a .ps1 too, so the checks below pick it up.
+          cp install/install.ps1.in install/ci-render/install-template.ps1
+      - name: Parse and ASCII check (Windows PowerShell 5.1)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File deploy\tests\ps-parse.ps1
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $findings = @()
+          foreach ($p in 'deploy\windows', 'deploy\tests', 'install\ci-render') {
+            $findings += @(Invoke-ScriptAnalyzer -Path $p -Recurse -Severity Error, Warning -ExcludeRule PSAvoidUsingWriteHost)
+          }
+          if ($findings.Count -ne 0) {
+            $findings | Format-Table -AutoSize -Wrap ScriptName, Line, Severity, RuleName, Message | Out-String -Width 4096 | Write-Host
+            throw ('PSScriptAnalyzer: {0} finding(s)' -f $findings.Count)
+          }
+          Write-Host 'PSScriptAnalyzer: no findings'
+
+  # A real install from a locally built and served release, through the rendered bootstrap,
+  # then the update, uninstall and purge paths; deploy/tests/e2e-check.{sh,ps1} assert each
+  # state. The fake token makes the bot fail to log in; nothing waits for Discord.
+  installer-e2e:
+    name: installer e2e (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            components: polarbot,polarmanager
+          - os: macos-latest
+            components: polarbot
+          - os: windows-latest
+            components: polarbot
+    env:
+      POLARINSTALL_BASE_URL: http://127.0.0.1:8765
+      COMPONENTS: ${{ matrix.components }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+      # build-release.sh and render.sh need bash 4+ and sha256sum; macOS has bash 3.2 in
+      # /bin and shasum instead.
+      - name: bash 4+ and sha256sum (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          if ! bash -c '[ "${BASH_VERSINFO[0]}" -ge 4 ]'; then brew install bash; fi
+          bash --version | head -n 1
+          if ! command -v sha256sum >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/bin"
+            printf '#!/bin/sh\nexec shasum -a 256 "$@"\n' > "$RUNNER_TEMP/bin/sha256sum"
+            chmod 755 "$RUNNER_TEMP/bin/sha256sum"
+            echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Build the release directory
+        shell: bash
+        env:
+          ALLOW_DIRTY: "1"
+          SKIP_APPS: "1"
+        run: install/build-release.sh v0.0.0-ci "$RUNNER_TEMP/rel"
+
+      - name: Serve the release and write the token file
+        if: runner.os != 'Windows'
+        run: |
+          nohup python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/rel" > "$RUNNER_TEMP/http-server.log" 2>&1 &
+          (umask 077 && printf '%s' 'ci-fake-token' > "$RUNNER_TEMP/token")
+          for _ in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$POLARINSTALL_BASE_URL/SHA256SUMS"; then echo "serving $RUNNER_TEMP/rel"; exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/http-server.log" >&2
+          echo "http.server did not answer" >&2
+          exit 1
+      - name: Serve the release and write the token file (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $rel = Join-Path $env:RUNNER_TEMP 'rel'
+          Start-Process -FilePath python -ArgumentList @('-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', $rel) `
+            -RedirectStandardOutput (Join-Path $env:RUNNER_TEMP 'http-server.out') -RedirectStandardError (Join-Path $env:RUNNER_TEMP 'http-server.log')
+          [IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'token'), 'ci-fake-token')
+          for ($i = 0; $i -lt 30; $i++) {
+            try {
+              Invoke-WebRequest -UseBasicParsing -Uri "$env:POLARINSTALL_BASE_URL/SHA256SUMS" | Out-Null
+              Write-Host "serving $rel"
+              exit 0
+            } catch {
+              Start-Sleep -Seconds 1
+            }
+          }
+          Get-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'http-server.log') -ErrorAction SilentlyContinue
+          throw 'http.server did not answer'
+
+      - name: First install
+        if: runner.os != 'Windows'
+        run: |
+          sh "$RUNNER_TEMP/rel/install.sh" --components "$COMPONENTS" --token-file "$RUNNER_TEMP/token" --yes
+          bash deploy/tests/e2e-check.sh installed "$RUNNER_TEMP/token" "$RUNNER_TEMP/e2e-state"
+      # The second run gives no --token-file: the update keeps the stored token.
+      - name: Update (second run)
+        if: runner.os != 'Windows'
+        run: |
+          sh "$RUNNER_TEMP/rel/install.sh" --components "$COMPONENTS" --yes
+          bash deploy/tests/e2e-check.sh updated "$RUNNER_TEMP/token" "$RUNNER_TEMP/e2e-state"
+      - name: Uninstall
+        if: runner.os != 'Windows'
+        run: |
+          sh "$RUNNER_TEMP/rel/install.sh" --uninstall --yes
+          bash deploy/tests/e2e-check.sh uninstalled "$RUNNER_TEMP/token" "$RUNNER_TEMP/e2e-state"
+      - name: Uninstall with purge
+        if: runner.os != 'Windows'
+        run: |
+          sh "$RUNNER_TEMP/rel/install.sh" --uninstall --purge --yes
+          bash deploy/tests/e2e-check.sh purged "$RUNNER_TEMP/token" "$RUNNER_TEMP/e2e-state"
+
+      # Run as a file, install.ps1 exits with PolarInstall's status (1 when the bootstrap itself
+      # fails); e2e-check.ps1 then checks the resulting state as a second line of defence.
+      - name: First install (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\rel\install.ps1" --components $env:COMPONENTS --token-file "$env:RUNNER_TEMP\token" --yes
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 exited with status $LASTEXITCODE" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File deploy\tests\e2e-check.ps1 -Phase installed -TokenFile "$env:RUNNER_TEMP\token" -StateDir "$env:RUNNER_TEMP\e2e-state"
+      - name: Update (second run, Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\rel\install.ps1" --components $env:COMPONENTS --yes
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 exited with status $LASTEXITCODE" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File deploy\tests\e2e-check.ps1 -Phase updated -TokenFile "$env:RUNNER_TEMP\token" -StateDir "$env:RUNNER_TEMP\e2e-state"
+      - name: Uninstall (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\rel\install.ps1" --uninstall --yes
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 exited with status $LASTEXITCODE" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File deploy\tests\e2e-check.ps1 -Phase uninstalled -TokenFile "$env:RUNNER_TEMP\token" -StateDir "$env:RUNNER_TEMP\e2e-state"
+      - name: Uninstall with purge (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\rel\install.ps1" --uninstall --purge --yes
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 exited with status $LASTEXITCODE" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File deploy\tests\e2e-check.ps1 -Phase purged -TokenFile "$env:RUNNER_TEMP\token" -StateDir "$env:RUNNER_TEMP\e2e-state"
+
+      # Diagnostics. Lines holding the token are left out; the token file is never printed.
+      - name: Diagnostics (Linux)
+        if: failure() && runner.os == 'Linux'
+        run: |
+          hide() { if [ -s "$RUNNER_TEMP/token" ]; then grep -vFf "$RUNNER_TEMP/token" || true; else cat; fi; }
+          systemctl --no-pager status polarbot polarmanager 2>&1 | hide || true
+          echo "== journalctl -u polarbot"
+          sudo journalctl --no-pager -n 100 -u polarbot 2>&1 | hide || true
+          echo "== journalctl -u polarmanager"
+          sudo journalctl --no-pager -n 100 -u polarmanager 2>&1 | hide || true
+          echo "== http.server"
+          cat "$RUNNER_TEMP/http-server.log" || true
+      - name: Diagnostics (macOS)
+        if: failure() && runner.os == 'macOS'
+        run: |
+          hide() { if [ -s "$RUNNER_TEMP/token" ]; then grep -vFf "$RUNNER_TEMP/token" || true; else cat; fi; }
+          echo "== launchctl print system/net.polarsystems.polarbot"
+          sudo launchctl print system/net.polarsystems.polarbot 2>&1 | hide || true
+          echo "== /Library/Logs/PolarSystems/polarbot.log"
+          sudo tail -n 100 /Library/Logs/PolarSystems/polarbot.log 2>&1 | hide || true
+          echo "== http.server"
+          cat "$RUNNER_TEMP/http-server.log" || true
+      - name: Diagnostics (Windows)
+        if: failure() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $tokenFile = Join-Path $env:RUNNER_TEMP 'token'
+          $token = if (Test-Path -LiteralPath $tokenFile) { [IO.File]::ReadAllText($tokenFile) } else { '' }
+          function Hide([string[]]$Lines) { $Lines | Where-Object { $token -eq '' -or -not $_.Contains($token) } }
+          # Each section in its own try, so one failing command does not hide the rest.
+          Write-Host '== Get-ScheduledTask \PolarSystems\PolarBot'
+          try {
+            $task = Get-ScheduledTask -TaskPath '\PolarSystems\' -TaskName PolarBot -ErrorAction SilentlyContinue
+            if ($task) { Hide (($task | Format-List * | Out-String -Width 4096) -split "`r?`n") } else { Write-Host '(no task)' }
+          } catch { Write-Host "(Get-ScheduledTask failed: $($_.Exception.Message))" }
+          Write-Host '== Get-ScheduledTaskInfo \PolarSystems\PolarBot'
+          try {
+            Hide ((Get-ScheduledTaskInfo -TaskPath '\PolarSystems\' -TaskName PolarBot | Format-List * | Out-String -Width 4096) -split "`r?`n")
+          } catch { Write-Host "(Get-ScheduledTaskInfo failed: $($_.Exception.Message))" }
+          $log = Join-Path $env:ProgramData 'PolarBot\logs\polarbot.log'
+          Write-Host "== $log"
+          try {
+            $stream = New-Object IO.FileStream($log, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]'ReadWrite, Delete')
+            try { $text = (New-Object IO.StreamReader($stream)).ReadToEnd() } finally { $stream.Dispose() }
+            Hide (($text -split "`r?`n") | Select-Object -Last 100)
+          } catch { Write-Host "(could not read the log: $($_.Exception.Message))" }
+          Write-Host '== http.server'
+          try {
+            Get-Content -LiteralPath (Join-Path $env:RUNNER_TEMP 'http-server.log')
+          } catch { Write-Host "(no http.server log: $($_.Exception.Message))" }

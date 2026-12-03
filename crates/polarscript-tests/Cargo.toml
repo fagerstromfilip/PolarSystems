@@ -1,0 +1,10 @@
+[package]
+name = "polarscript-tests"
+description = "Test-only crate: runs PolarScript's own Lua suite in a vendored Lua 5.4 (no system Lua needed)"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dev-dependencies]
+mlua = { version = "0.12", features = ["lua54", "vendored"] }

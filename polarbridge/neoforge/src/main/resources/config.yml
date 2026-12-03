@@ -1,0 +1,36 @@
+# PolarBridge: connects this server to PolarManager (docs/games.md).
+manager:
+  # PolarManager listens on loopback only; anything else is refused.
+  url: "ws://127.0.0.1:8080/v1/ws"
+  # This server's client name in /etc/polarmanager/config.toml ([[clients]] name). The token
+  # is polarmanager.token next to this file (written by deploy/polarmanager/install.sh, mode
+  # 0600); never put it here.
+  client: "mc1"
+
+# This server has no operators (no /op, existing ops are removed at start, logged). The tools people used
+# /op for are /polartool <gamemode|tp|give|time|weather|whitelist>, granted per rank as polarcraft.tool.<name>
+# (polarcraft.admin holds them all). true switches all of this off.
+allow_op: false
+
+chat:
+  # Minecraft chat to Discord (PolarManager scans it first).
+  to_discord: true
+  # Discord (and Stormworks) chat shown here.
+  from_discord: true
+  # Joins and leaves to Discord.
+  join_leave: true
+
+# Game events reported to PolarManager (death, advancement, dimension change, kick, server start/stop/crash).
+events:
+  enabled: true
+  # Player commands as "/cmd args" (never login, register, password, 2fa, private-message commands, ...).
+  commands: true
+
+# Discord ranks (role names PolarBot maps) -> permission nodes granted while a player holds
+# the rank. Ranks arrive once the player has linked (/verify).
+ranks:
+  admin:
+    - "polarcraft.admin"
+    - "polarcraft.moderate"
+  moderator:
+    - "polarcraft.moderate"

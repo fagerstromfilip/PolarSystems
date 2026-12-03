@@ -1,0 +1,321 @@
+#!/usr/bin/env bash
+# Root helper behind PolarManager's backups. Installed to /usr/local/lib/polarsystems/polar-backup by
+# deploy/polarmanager/install-backup-helper.sh. Two ways in, both as root from systemd:
+#   polar-backup run         the daily timer (polar-backup.timer): back up everything that exists here
+#   polar-backup one TARGET  one backup now (for the helper that changes a game server; exit status 0 = the archive exists)
+#   polar-backup requests    the path unit (polar-backup-request.path): `polarmanager backup now|restore` drops a request
+#                            file into /var/lib/polarmanager/backup/; it is the ONLY input and is treated as hostile: a small
+#                            regular file of polarmanager, every field matched against a fixed pattern, nothing expanded.
+# Archives: <dir>/<target>/<timestamp>.tar.zst (root, 0600) + .sha256, the newest N kept (config.toml [backup] keep, default 5), plus a
+# world-readable index.txt (target, timestamp, bytes, sha256) for `polarmanager backup list`. <dir> = [backup] dir (chosen at install: the
+# filesystem with the most free space; root-owned, 0711 so only index.txt is reachable, never a symlink), else /var/backups/polarsystems.
+# A disk can never be filled by backups: a target is skipped (alert in the event log, exit 3 from `one`) unless free space >= size x 1.2 +
+# a reserve ([backup] reserve_gb, default max(10 % of the filesystem, 5 GB)); a write that still fails removes its partial archive; and
+# [backup] max_total (% of the filesystem, default 25) deletes the oldest archives, never the newest of a target.
+# Targets: manager, bot, web (databases via SQLite's online backup; /etc configs as they are, credentials stay the encrypted
+# .cred files) and game-<id> (a world: save-off/save-all over RCON while it is copied, or a plain copy when stopped).
+# Every outcome goes to the manager's event log (`polarmanager backup event`, run as polarmanager).
+set -uo pipefail
+
+ROOT="${POLAR_BACKUP_ROOT:-/}"                     # tests point this at a fake filesystem
+DEST="${POLAR_BACKUP_DEST:-}"                      # unset: [backup] dir of the config, else the old default
+LEGACY="${POLAR_BACKUP_LEGACY:-/var/backups/polarsystems}"   # archives left here are moved to DEST
+SPOOL="${POLAR_BACKUP_SPOOL:-/var/lib/polarmanager/backup}"
+STATUS="${POLAR_BACKUP_STATUS:-/run/polar-backup}"
+OWNER="${POLAR_BACKUP_OWNER:-polarmanager}"
+CONFIG="${POLAR_MANAGER_CONFIG:-/etc/polarmanager/config.toml}"
+RCON="${POLAR_BACKUP_RCON:-/usr/local/sbin/polar-game-rcon}"
+PMBIN="${POLAR_BACKUP_PM:-/usr/local/bin/polarmanager}"
+ID_RE='^[a-z0-9][a-z0-9-]{0,31}$'
+TS_RE='^[0-9]{8}T[0-9]{6}Z$'
+
+[[ $EUID -eq 0 || -n ${POLAR_BACKUP_TEST:-} ]] || { echo "polar-backup: root only" >&2; exit 1; }
+[[ -n $STATUS && -n $ROOT ]] || exit 1
+OWNER_UID="$(id -u "$OWNER" 2>/dev/null)" || { echo "polar-backup: no user $OWNER" >&2; exit 1; }
+cfg() { # [backup] KEY of the manager's config (value without quotes/blanks)
+  awk -F= -v k="$1" '/^\[/{s=$1} s=="[backup]" && $1 ~ "^[ \t]*" k "[ \t]*$" {sub(/#.*/,"",$2); gsub(/[ \t"\x27]/,"",$2); print $2; exit}' "$CONFIG" 2>/dev/null
+}
+if [[ -z $DEST ]]; then
+  DEST="$(cfg dir)"
+  [[ $DEST =~ ^/[A-Za-z0-9_./-]+$ && $DEST != *..* && $DEST != */./* && $DEST != */. && $DEST != / ]] || { echo "polar-backup: bad [backup] dir, using $LEGACY" >&2; DEST="$LEGACY"; }
+fi
+DEST="${DEST%/}"; [[ -n $DEST ]] || exit 1
+install -d -m 0755 "$STATUS"
+install -d -m 0700 "$STATUS/work"
+exec 9>"$STATUS/.lock"; flock 9   # one run at a time (timer and requests)
+umask 077
+# The backup folder: a real folder (never a symlink) owned by this user; 0711 = nobody can list it, index.txt is the one readable file.
+if [[ -e $DEST || -L $DEST ]]; then   # checked before anything is changed; a folder that holds other things (not ours) is refused
+  [[ -d $DEST && ! -L $DEST && "$(stat -c %u -- "$DEST")" == "$(id -u)" ]] && ! mountpoint -q -- "$DEST" \
+    && ! find "$DEST" -mindepth 1 -maxdepth 1 ! -name .work ! -name index.txt ! -name 'index.txt.new' ! -regex '.*/\(manager\|bot\|web\|game-[a-z0-9-]+\)' 2>/dev/null | grep -q . \
+    || { echo "polar-backup: $DEST is not a plain folder owned by this user (or holds other files): refusing" >&2; exit 1; }
+fi
+install -d -m 0711 "$DEST" "$DEST/.work" && chmod 0711 "$DEST" && chmod 0700 "$DEST/.work" || exit 1
+
+say() { printf '%s\n' "$2" >"$STATUS/$1.status.new" && chmod 0644 "$STATUS/$1.status.new" && mv -f "$STATUS/$1.status.new" "$STATUS/$1.status"; }   # the CLI (polarmanager) reads it
+# ev LEVEL TARGET MESSAGE: journal + manager event log (words never start with `-`: they are CLI arguments).
+ev() {
+  echo "polar-backup: $1 $2: $3"
+  local m; m="$(printf '%s' "$3" | tr -cd 'A-Za-z0-9_.:,@/= ()+%-' | sed -E 's/(^| )-+/\1/g' | head -c 200)"
+  # shellcheck disable=SC2086
+  runuser -u "$OWNER" -- "$PMBIN" backup event "$1" "$2" $m </dev/null >/dev/null 2>&1 || true
+}
+keep() { # [backup] keep = N in the manager's config, 1..100, default 5
+  local k; k="$(cfg keep)"
+  if [[ $k =~ ^[0-9]{1,3}$ && $k -ge 1 && $k -le 100 ]]; then echo "$k"; else echo 5; fi
+}
+rel() { local p; p="$(readlink -f -- "$ROOT/$1")"; echo "${p#"${ROOT%/}"/}"; }
+paths_of() { # target -> the paths (relative to $ROOT) that exist, one per line
+  local p
+  case "$1" in
+    manager) set -- etc/polarmanager var/lib/polarmanager ;;
+    bot) set -- etc/polarbot "$(rel var/lib/polarbot)" ;;
+    web) set -- etc/polarweb "$(rel var/lib/polarweb)" ;;
+    game-*) set -- "srv/polar-games/${1#game-}" ;;
+    *) return 1 ;;
+  esac
+  for p in "$@"; do [[ -e $ROOT/$p ]] && echo "$p"; done
+  return 0
+}
+unit_of() { case "$1" in game-*) echo "polar-game@${1#game-}" ;; *) echo "polar$1" ;; esac; }
+valid_target() { [[ $1 =~ ^(manager|bot|web)$ ]] || { [[ $1 == game-* && ${1#game-} =~ $ID_RE ]]; }; }
+all_targets() {
+  local d
+  echo manager; echo bot; echo web
+  for d in "$ROOT"/srv/polar-games/*/; do
+    d="$(basename "$d")"
+    [[ -d $ROOT/srv/polar-games/$d && ! -L $ROOT/srv/polar-games/$d && $d =~ $ID_RE ]] && echo "game-$d"
+  done
+}
+
+archives() { # every archive of a target here (and nothing else that may live in the folder), one path per line
+  local d f
+  for d in "$DEST"/*/; do
+    d="${d%/}"; valid_target "$(basename "$d")" || continue
+    for f in "$d"/*.tar.zst; do [[ -f $f && $(basename "$f" .tar.zst) =~ $TS_RE ]] && echo "$f"; done
+  done
+}
+free_bytes() { df -B1 --output=avail "$DEST" 2>/dev/null | tail -1 | tr -d ' '; }
+fs_bytes() { df -B1 --output=size "$DEST" 2>/dev/null | tail -1 | tr -d ' '; }
+reserve() { # [backup] reserve_gb, else the bigger of 10 % of the filesystem and 5 GB
+  local g r; g="$(cfg reserve_gb)"
+  if [[ $g =~ ^[0-9]{1,5}$ && $g -gt 0 ]]; then echo $((g * 1073741824)); return; fi
+  r=$(($(fs_bytes) / 10)); ((r >= 5368709120)) || r=5368709120; echo "$r"
+}
+
+prune_total() { # [backup] max_total (% of the filesystem): oldest archives first, the newest of each target always stays
+  local pct lim used=0 f t sz
+  local -A cnt=()
+  pct="$(cfg max_total)"; [[ $pct =~ ^[0-9]{1,2}$ && $pct -ge 1 && $pct -le 90 ]] || pct=25
+  lim=$(($(fs_bytes) / 100 * pct))
+  while read -r f; do
+    t="$(basename "$(dirname "$f")")"; cnt[$t]=$((${cnt[$t]:-0} + 1)); used=$((used + $(stat -c %s "$f")))
+  done < <(archives)
+  while read -r _ f; do
+    ((used > lim)) || break
+    t="$(basename "$(dirname "$f")")"
+    ((${cnt[$t]:-0} > 1)) || continue
+    sz="$(stat -c %s "$f")"; rm -f -- "$f" "$f.sha256"; used=$((used - sz)); cnt[$t]=$((cnt[$t] - 1))
+    ev ok "$t" "deleted the old backup $(basename "$f" .tar.zst): the backups use more than $pct% of the disk"
+  done < <(archives | while read -r f; do echo "$(basename "$f" .tar.zst) $f"; done | sort)
+}
+
+migrate() { # archives in the old default folder move to DEST: copy, check the checksum, only then delete the old one
+  local f t b sz moved=0 g
+  [[ $LEGACY != "$DEST" && -d $LEGACY && ! -L $LEGACY ]] || return 0
+  for f in "$LEGACY"/*/*.tar.zst; do
+    [[ -f $f && ! -L $f && -f $f.sha256 ]] || continue
+    t="$(basename "$(dirname "$f")")"; b="$(basename "$f")"
+    valid_target "$t" && [[ ${b%.tar.zst} =~ $TS_RE ]] || continue
+    sz="$(stat -c %s "$f")"
+    if [[ ! -e $DEST/$t/$b ]]; then
+      if (($(free_bytes) < sz * 12 / 10 + $(reserve))); then ev alert "$t" "old backups stay in $LEGACY: not enough free space in $DEST to move them"; break; fi
+      install -d -m 0700 "$DEST/$t"
+      g="$(cut -d' ' -f1 "$f.sha256")"
+      if cp -- "$f" "$DEST/$t/.$b.mig" && [[ "$(sha256sum -- "$DEST/$t/.$b.mig" | cut -d' ' -f1)" == "$g" ]] \
+        && cp -- "$f.sha256" "$DEST/$t/.$b.sha.mig" && mv -f -- "$DEST/$t/.$b.sha.mig" "$DEST/$t/$b.sha256" && mv -f -- "$DEST/$t/.$b.mig" "$DEST/$t/$b"; then moved=$((moved + 1))
+      else rm -f -- "$DEST/$t/.$b.mig" "$DEST/$t/.$b.sha.mig"; ev fail "$t" "could not move the old backup ${b%.tar.zst} to $DEST"; continue; fi
+    fi
+    rm -f -- "$f" "$f.sha256"
+  done
+  ((moved == 0)) || { index; ev ok manager "moved $moved old backups from $LEGACY to $DEST"; }
+  if ! compgen -G "$LEGACY/*/*.tar.zst" >/dev/null; then rm -f -- "$LEGACY/index.txt"; rmdir -- "$LEGACY"/* 2>/dev/null; fi
+}
+
+index() {
+  local t f
+  : >"$DEST/index.txt.new"
+  while read -r f; do
+    t="$(basename "$(dirname "$f")")"
+    printf '%s\t%s\t%s\t%s\n' "$t" "$(basename "$f" .tar.zst)" "$(stat -c %s "$f")" "$(cut -d' ' -f1 "$f.sha256" 2>/dev/null)" >>"$DEST/index.txt.new"
+  done < <(archives)
+  chmod 0644 "$DEST/index.txt.new"; mv -f "$DEST/index.txt.new" "$DEST/index.txt"
+}
+
+backup_one() { # target -> 0 ok (or not installed here), 1 failed
+  local t="$1" ts dir="$DEST/$1" tmp stage="" size need avail rc=0 id="" was="" p f
+  local -a paths=() old=() finds=()
+  mapfile -t paths < <(paths_of "$t")
+  [[ ${#paths[@]} -gt 0 ]] || return 0
+  size="$(cd "$ROOT" && du -sbc -- "${paths[@]}" 2>/dev/null | tail -1 | cut -f1)"; size="${size:-0}"
+  [[ $t == game-* ]] || size=$((size * 2))   # (databases and configs are copied uncompressed first)
+  prune_total   # (a disk over [backup] max_total frees itself here instead of blocking every backup)
+  need=$((size * 12 / 10 + $(reserve)))
+  avail="$(free_bytes)"
+  if ((avail < need)); then ev alert "$t" "backup skipped: low disk space on $DEST (need about $((need / 1048576)) MB free, have $((avail / 1048576)) MB); older backups are kept"; return 3; fi
+  ts="${POLAR_BACKUP_TEST_TS:-$(date -u +%Y%m%dT%H%M%SZ)}"
+  install -d -m 0700 "$dir"
+  [[ ! -e $dir/$ts.tar.zst ]] || { ev fail "$t" "backup $ts exists already"; return 1; }
+  tmp="$dir/.$ts.tmp"
+  if [[ $t == game-* ]]; then
+    id="${t#game-}"
+    if [[ "$(systemctl is-active "polar-game@$id" 2>/dev/null)" == active ]]; then
+      was=1
+      if ! "$RCON" "$id" save-off >/dev/null 2>&1; then ev fail "$t" "backup skipped: the server is running but the console (RCON) did not answer"; return 1; fi
+      "$RCON" "$id" save-all flush >/dev/null 2>&1
+      trap '"$RCON" "$id" save-on >/dev/null 2>&1' EXIT   # even if the helper is killed mid-copy
+      sleep "${POLAR_BACKUP_SAVE_WAIT:-3}"
+    fi
+    tar --zstd --numeric-owner -cf "$tmp" -C "$ROOT" -- "${paths[@]}" 2>/dev/null; rc=$?
+    if [[ -n $was ]]; then trap - EXIT; "$RCON" "$id" save-on >/dev/null 2>&1 || ev alert "$t" "save-on failed: autosave may still be off, restart the server"; fi
+    ((rc <= 1)) && rc=0   # 1 = a file changed while it was read: fine for a world
+  else
+    stage="$(mktemp -d -p "$DEST/.work")" || return 1
+    for p in "${paths[@]}"; do (cd "$ROOT" && cp -a --parents -- "$p" "${stage:?}/") || rc=2; done
+    rm -rf -- "${stage:?}/var/lib/polarmanager/create" "${stage:?}/var/lib/polarmanager/backup"
+    for p in "${paths[@]}"; do
+      while IFS= read -r -d '' f; do   # live databases: SQLite's online backup, never a plain copy of a file being written
+        f="${f#"${ROOT%/}"/}"
+        rm -f -- "${stage:?}/${f:?}-wal" "${stage:?}/${f:?}-shm"
+        python3 -I -c 'import os,sqlite3,sys; os.close(os.open(sys.argv[1], os.O_RDONLY | os.O_NOFOLLOW)); s=sqlite3.connect("file:" + sys.argv[1] + "?mode=ro", uri=True); d=sqlite3.connect(sys.argv[2]); s.backup(d); d.close(); s.close()' "$ROOT/$f" "$stage/$f" || rc=2
+      done < <(find "$ROOT/$p" -type f \( -name '*.db' -o -name '*.sqlite' \) -not -path '*/polarmanager/create/*' -not -path '*/polarmanager/backup/*' -print0 2>/dev/null)
+    done
+    tar --zstd --numeric-owner -cf "$tmp" -C "$stage" -- . 2>/dev/null || rc=2
+    rm -rf -- "${stage:?}"
+  fi
+  if ((rc != 0)) || ! zstd -tq -- "$tmp" 2>/dev/null; then   # (a full disk lands here too: the partial archive goes, older ones stay)
+    rm -f -- "$tmp"; ev fail "$t" "backup $ts failed$( (($(free_bytes) < 67108864)) && echo ': the disk is full')"; return 1
+  fi
+  links_ok "$tmp" || ev alert "$t" "backup $ts holds a link that points outside the data: it cannot be restored until that link is removed"
+  { printf '%s  %s\n' "$(sha256sum -- "$tmp" | cut -d' ' -f1)" "$ts.tar.zst" >"$dir/$ts.tar.zst.sha256" && mv -f -- "$tmp" "$dir/$ts.tar.zst"; } \
+    || { rm -f -- "$tmp" "$dir/$ts.tar.zst.sha256"; ev fail "$t" "backup $ts failed: could not write the archive"; return 1; }
+  mapfile -t old < <(ls -1 "$dir"/*.tar.zst | sort -r | tail -n +$(($(keep) + 1)) | grep -vF -- "/$ts.tar.zst")
+  if [[ ${#old[@]} -gt 0 ]]; then rm -f -- "${old[@]}" "${old[@]/%/.sha256}"; fi
+  prune_total
+  index
+  ev ok "$t" "backup $ts done ($(($(stat -c %s "$dir/$ts.tar.zst") / 1024)) KB, keeping $(ls -1 "$dir"/*.tar.zst | wc -l))"
+}
+
+links_ok() { # no symlink/hardlink in the archive points to an absolute path or uses `..`
+  tar --zstd -tvf "$1" 2>/dev/null | awk '$1 ~ /^[lh]/ { i = index($0, " -> "); if (i == 0) i = index($0, " link to "); s = substr($0, i); if (s ~ / (-> |link to )\// || s ~ /\.\./) bad = 1 } END { exit bad }'
+}
+
+restore_one() { # target timestamp -> 0 ok, 1 failed (the reason in $WHY)
+  local t="$1" ts="$2" a="$DEST/$1/$2.tar.zst" x u was p l n good
+  local -a done_=() allowed=()
+  WHY=""
+  [[ -f $a && ! -L $a ]] || { WHY="no such backup"; return 1; }
+  good="$(cut -d' ' -f1 "$a.sha256" 2>/dev/null)"
+  [[ -n $good && "$(sha256sum -- "$a" | cut -d' ' -f1)" == "$good" ]] || { WHY="checksum mismatch: the archive is damaged"; return 1; }
+  case "$t" in   # the only paths an archive of this target may touch
+    manager) allowed=(etc/polarmanager var/lib/polarmanager) ;;
+    bot) allowed=(etc/polarbot "$(rel var/lib/polarbot)") ;;
+    web) allowed=(etc/polarweb "$(rel var/lib/polarweb)") ;;
+    *) allowed=("srv/polar-games/${t#game-}") ;;
+  esac
+  # Relative, no `..`, only those paths, and no link that points outside: the archive holds data a game wrote.
+  while IFS= read -r n; do
+    n="${n#./}"; n="${n%/}"
+    [[ -n $n && $n != . ]] || continue
+    [[ $n != /* && $n != ../* && $n != */../* && $n != */.. && $n != .. ]] || { WHY="unsafe path in the archive"; return 1; }
+    good=""
+    for p in "${allowed[@]}"; do [[ $n == "$p" || $n == "$p"/* || $p == "$n"/* ]] && good=1; done   # (a parent folder is only a folder entry: just the target paths are moved into place)
+    [[ -n $good ]] || { WHY="unexpected path in the archive"; return 1; }
+  done < <(tar --zstd -tf "$a" 2>/dev/null)
+  links_ok "$a" || { WHY="a link in the archive points outside"; return 1; }
+  u="$(unit_of "$t")"
+  x="$(mktemp -d -p "$DEST/.work")" || { WHY="no work folder"; return 1; }
+  was="$(systemctl is-active "$u" 2>/dev/null)"
+  ev restore "$t" "restoring $ts: stopping $u"
+  systemctl stop "$u" >/dev/null 2>&1
+  if [[ "$(systemctl is-active "$u" 2>/dev/null)" == active ]]; then rm -rf -- "${x:?}"; WHY="$u did not stop"; return 1; fi
+  if tar --zstd --numeric-owner -xf "$a" -C "$x" 2>/dev/null; then
+    for p in "${allowed[@]}"; do
+      [[ -e $x/$p ]] || continue
+      l="$ROOT/$p"; mkdir -p -- "$(dirname "$l")"
+      rm -rf -- "${l:?}.restore-new"
+      mv -T -- "$x/$p" "$l.restore-new" || { WHY="could not stage the restored data"; break; }   # (a copy if /srv is another filesystem; the live data is still untouched)
+      if [[ -e $l ]]; then mv -T -- "$l" "$l.pre-restore" || { WHY="could not move the current data aside"; rm -rf -- "${l:?}.restore-new"; break; }; fi
+      mv -T -- "$l.restore-new" "$l" || { WHY="could not put the restored data in place"; mv -T -- "$l.pre-restore" "$l" 2>/dev/null; break; }
+      done_+=("$p")
+    done
+    if [[ -n $WHY ]]; then   # put everything back as it was
+      for p in "${done_[@]}"; do l="$ROOT/$p"; rm -rf -- "${l:?}"; mv -T -- "$l.pre-restore" "$l" 2>/dev/null; done
+    else
+      for p in "${done_[@]}"; do   # PolarManager's request spool folders stay (systemd recreates them at the next start anyway)
+        for l in create backup; do [[ $p == var/lib/polarmanager && -d $ROOT/$p.pre-restore/$l ]] && mv -T -- "$ROOT/$p.pre-restore/$l" "$ROOT/$p/$l"; done
+        rm -rf -- "${ROOT%/}/${p:?}.pre-restore"
+      done
+    fi
+  else
+    WHY="could not unpack the archive"
+  fi
+  rm -rf -- "${x:?}"
+  [[ $was != active ]] || systemctl start "$u" >/dev/null 2>&1
+  [[ -z $WHY ]]
+}
+
+run_all() { local t rc=0; while IFS= read -r t; do backup_one "$t" || rc=1; done < <(all_targets); return $rc; }
+
+handle() { # one request file; the status says how it went
+  local orig="$1" name f key val size actor why=""
+  name="$(basename "$orig" .req)"
+  [[ $name =~ ^(now|restore)-[0-9]{1,10}$ ]] || { echo "ignoring a request with a bad file name" >&2; return 1; }
+  if [[ -L $orig || ! -f $orig ]]; then say "$name" "failed: refused (not a regular file)"; return 1; fi
+  size="$(stat -c %s -- "$orig" 2>/dev/null)" || size=9999
+  if [[ $size -gt 256 ]]; then say "$name" "failed: refused (request too large)"; return 1; fi
+  f="$STATUS/work/$name.req"; rm -f -- "$f"
+  mv -T -- "$orig" "$f" 2>/dev/null || { say "$name" "failed: refused (could not take the request)"; return 1; }
+  local -A kv=()
+  size="$(stat -c %s -- "$f" 2>/dev/null)" || size=9999
+  if [[ -L $f || ! -f $f || $size -gt 256 || "$(stat -c %u -- "$f")" != "$OWNER_UID" ]]; then say "$name" "failed: refused (not a small regular file owned by $OWNER)"; return 1; fi
+  while IFS='=' read -r key val; do
+    [[ -n $key ]] || continue
+    case "$key" in op | target | ts | actor) kv[$key]="$val" ;; *) say "$name" "failed: refused (unknown field in the request)"; return 1 ;; esac
+  done < <(head -c 256 -- "$f"; echo)
+  local op="${kv[op]:-}" target="${kv[target]:-}" ts="${kv[ts]:-}"
+  actor="$(printf '%s' "${kv[actor]:-?}" | tr -cd 'A-Za-z0-9_.:@ -' | head -c 64)"
+  [[ "${name%%-*}" == "$op" ]] || why="op does not match the file name"
+  if [[ $op == now ]]; then [[ $target == all ]] || valid_target "$target" || why="bad target"
+  elif [[ $op == restore ]]; then { valid_target "$target" && [[ $ts =~ $TS_RE ]]; } || why="bad target or timestamp"
+  else why="bad op"; fi
+  if [[ -n $why ]]; then echo "refused request $name from '$actor': $why" >&2; say "$name" "failed: $why"; return 1; fi
+  say "$name" running
+  if [[ $op == now ]]; then
+    ev ok "$target" "backup requested by $actor"
+    if [[ $target == all ]]; then run_all; else backup_one "$target"; fi || { say "$name" "failed: see the event log (polarmanager log)"; return 1; }
+  else
+    ev restore "$target" "restore $ts requested by $actor"
+    if restore_one "$target" "$ts"; then ev ok "$target" "restore $ts done"; else ev fail "$target" "restore $ts failed: $WHY"; say "$name" "failed: $WHY"; return 1; fi
+  fi
+  say "$name" done
+}
+
+# What a killed run left behind, then the old folder's archives (the lock is held: nothing else is writing).
+find "$DEST/.work" -mindepth 1 -delete 2>/dev/null
+for d in "$DEST"/*/; do
+  d="${d%/}"; valid_target "$(basename "$d")" && find "$d" -mindepth 1 -maxdepth 1 \( -name '.*.tmp' -o -name '.*.mig' \) -delete 2>/dev/null
+done
+
+case "${1:-}" in
+  run) migrate; run_all ;;
+  requests)
+    [[ -d $SPOOL && ! -L $SPOOL && "$(stat -c %u -- "$SPOOL")" == "$OWNER_UID" ]] || { echo "polar-backup: $SPOOL is not a plain folder of $OWNER" >&2; exit 1; }
+    shopt -s nullglob
+    migrate
+    for f in "$SPOOL"/*.req; do handle "$f"; rm -rf -- "${f:?}" "${STATUS:?}/work/$(basename "$f")"; done ;;
+  one)   # polar-game-create (root) makes a backup before it changes a server: polar-backup one game-<id>
+    valid_target "${2:-}" || { echo "polar-backup: bad target" >&2; exit 2; }
+    backup_one "$2" ;;
+  *) echo "usage: polar-backup run | requests | one TARGET" >&2; exit 2 ;;
+esac

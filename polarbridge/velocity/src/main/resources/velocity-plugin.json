@@ -1,0 +1,10 @@
+{
+  "id": "polarbridge",
+  "name": "PolarBridge",
+  "version": "${version}",
+  "description": "Connects this proxy to PolarManager (chat, accounts, moderation, ranks).",
+  "url": "https://docs.polarsystems.net",
+  "authors": ["Filip Fagerström"],
+  "dependencies": [{"id": "luckperms", "optional": true}],
+  "main": "net.polarsystems.polarbridge.velocity.PolarBridgeVelocity"
+}

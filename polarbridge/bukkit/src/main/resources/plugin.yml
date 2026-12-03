@@ -1,0 +1,43 @@
+name: PolarBridge
+version: '${version}'
+main: net.polarsystems.polarbridge.bukkit.PolarBridgeBukkit
+api-version: '1.21'
+folia-supported: true
+description: Connects this server to PolarManager (chat, accounts, moderation, ranks).
+author: Filip Fagerström
+website: https://docs.polarsystems.net
+commands:
+  verify: {description: Link your Minecraft account to Discord, permission: polarcraft.verify}
+  unverify: {description: Unlink your Minecraft account from Discord, permission: polarcraft.unverify}
+  ban: {description: Ban a player everywhere they are linked, permission: polarcraft.moderate}
+  tempban: {description: "Ban a player for a while (30m, 2h, 7d)", permission: polarcraft.moderate}
+  kick: {description: Kick a player, permission: polarcraft.moderate}
+  warn: {description: Warn a player, permission: polarcraft.moderate}
+  mute: {description: Mute a player (optionally for a while), permission: polarcraft.moderate}
+  unmute: {description: Lift a mute, permission: polarcraft.moderate}
+  unban: {description: Lift a ban everywhere, permission: polarcraft.moderate}
+  polartool: {description: "Admin tools instead of /op: /polartool <gamemode|tp|give|time|weather|whitelist>", permission: polarcraft.link}
+  polar: {description: "Help for what you can do: /polar help [topic]", permission: polarcraft.link}
+  polarcraft: {description: PolarBridge status and reload, permission: polarcraft.admin, aliases: [polarbridge]}
+permissions:
+  polarcraft.link:
+    description: /polar and /polartool (everyone)
+    default: true
+  polarcraft.verify:
+    description: /verify (given by PolarBridge to players not linked to Discord)
+    default: false
+  polarcraft.unverify:
+    description: /unverify (given by PolarBridge to players linked to Discord)
+    default: false
+  polarcraft.moderate:
+    description: /ban, /tempban, /kick, /warn, /mute, /unmute, /unban; sees moderation notices
+    default: op
+  polarcraft.admin:
+    description: /polarcraft status|reload
+    default: op
+  polarcraft.tool.gamemode: {description: /polartool gamemode, default: false}
+  polarcraft.tool.tp: {description: /polartool tp, default: false}
+  polarcraft.tool.give: {description: /polartool give, default: false}
+  polarcraft.tool.time: {description: /polartool time, default: false}
+  polarcraft.tool.weather: {description: /polartool weather, default: false}
+  polarcraft.tool.whitelist: {description: /polartool whitelist, default: false}

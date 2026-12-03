@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "polarbridge",
+  "version": "${version}",
+  "name": "PolarBridge",
+  "description": "Connects this server to PolarManager (chat, accounts, moderation, ranks).",
+  "authors": ["Filip Fagerström"],
+  "environment": "server",
+  "entrypoints": {"server": ["net.polarsystems.polarbridge.fabric.PolarBridgeFabric"]},
+  "depends": {"fabricloader": ">=0.20.1", "fabric-api": "*", "minecraft": "~26.3", "java": ">=25"}
+}

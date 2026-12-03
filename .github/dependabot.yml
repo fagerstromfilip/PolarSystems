@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: rawhide
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: cargo
+    directory: /crates/polarscript-tests
+    target-branch: rawhide
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: gradle
+    directory: /
+    target-branch: rawhide
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps

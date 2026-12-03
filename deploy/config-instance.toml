@@ -1,0 +1,22 @@
+# PolarBot instance @N@ (installed to /etc/@N@/config.toml by `sudo ./deploy/install.sh --instance NAME`).
+# A bot of its own next to the others: own Discord application, token, unit, user and database.
+# No secrets here. See kt/polarbot/config.example.toml for every key.
+
+[database]
+# This instance's own state directory (StateDirectory=@N@).
+path = "/var/lib/@N@/polarbot.db"
+
+[log]
+level = "info"
+json = false
+
+# The OAuth callback server only runs when both OAuth credentials exist (not installed by PolarInstall);
+# give it a port of its own then: [web] bind = "127.0.0.1:87xx".
+
+[dns_health]
+enabled = false
+
+[manager]
+# Registered as client polarbot-@N@ in PolarManager (the token is checked per name).
+name = "@N@"
+# url = "wss://..."

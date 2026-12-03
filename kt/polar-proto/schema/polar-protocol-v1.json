@@ -1,0 +1,1938 @@
+{
+  "$defs": {
+    "Capability": {
+      "description": "What a client is allowed to send. Granted per client in PolarManager's config; see\n[`crate::Message::required_capability`].",
+      "oneOf": [
+        {
+          "const": "chat",
+          "description": "Send `chat`.",
+          "type": "string"
+        },
+        {
+          "const": "presence",
+          "description": "Send `player_join` / `player_leave` / `game_event`.",
+          "type": "string"
+        },
+        {
+          "const": "moderate",
+          "description": "Send `moderation`.",
+          "type": "string"
+        },
+        {
+          "const": "link_request",
+          "description": "Send `link_request` (game side) and `unlink`.",
+          "type": "string"
+        },
+        {
+          "const": "link_confirm",
+          "description": "Send `link_confirm` (Discord side) and `unlink`.",
+          "type": "string"
+        },
+        {
+          "const": "ranks",
+          "description": "Send `ranks_update`.",
+          "type": "string"
+        },
+        {
+          "const": "server_control",
+          "description": "Send `server_control` (start/stop/restart/status of game servers).",
+          "type": "string"
+        },
+        {
+          "const": "server_status",
+          "description": "Send `server_status` about its own game server.",
+          "type": "string"
+        },
+        {
+          "const": "console",
+          "description": "Send `console_command` (issue console commands).",
+          "type": "string"
+        },
+        {
+          "const": "console_host",
+          "description": "Receive `console_command` and send `console_output` (run console commands).",
+          "type": "string"
+        },
+        {
+          "const": "server_read",
+          "description": "Send `games_list`, `log_tail` and `server_control` with action `status` (web clients and the bot).",
+          "type": "string"
+        },
+        {
+          "const": "link_remove",
+          "description": "Send `link_remove` and `my_data` (web clients only).",
+          "type": "string"
+        },
+        {
+          "const": "server_create",
+          "description": "Send `server_create` (create and start a new game server; the bot, only when the owner grants it).",
+          "type": "string"
+        }
+      ]
+    },
+    "Chat": {
+      "additionalProperties": false,
+      "description": "A chat message. From a game: relayed to Discord. From the bot: relayed into `game`\n(or every game when absent). Every relayed message is scanned first.",
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/Identity"
+        },
+        "author_name": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "game": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GameId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "text": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 2000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "author",
+        "author_name",
+        "text"
+      ],
+      "type": "object"
+    },
+    "ClientKind": {
+      "description": "What kind of program a client is. Fixed per client in PolarManager's config.",
+      "oneOf": [
+        {
+          "const": "bot",
+          "description": "PolarBot (Discord).",
+          "type": "string"
+        },
+        {
+          "const": "polarcraft",
+          "description": "The PolarCraft Paper plugin (one per Minecraft server).",
+          "type": "string"
+        },
+        {
+          "const": "polarscript",
+          "description": "PolarScript (Stormworks), through the HTTP shim.",
+          "type": "string"
+        },
+        {
+          "const": "admin",
+          "description": "An administrative tool.",
+          "type": "string"
+        },
+        {
+          "const": "web",
+          "description": "PolarWeb, the website backend (no chat, no console).",
+          "type": "string"
+        }
+      ]
+    },
+    "ClientName": {
+      "pattern": "^[a-z0-9_-]{1,32}$",
+      "type": "string"
+    },
+    "ConsoleCommand": {
+      "additionalProperties": false,
+      "description": "Bot/admin → manager → the game's console host. Audit-logged with its issuer.",
+      "properties": {
+        "command": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 1024,
+          "type": "string"
+        },
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "issuer": {
+          "$ref": "#/$defs/Issuer",
+          "description": "Who asked (shown in the audit log)."
+        }
+      },
+      "required": [
+        "game",
+        "command",
+        "issuer"
+      ],
+      "type": "object"
+    },
+    "ConsoleOutput": {
+      "additionalProperties": false,
+      "description": "Console host → manager → the client that sent the command.",
+      "properties": {
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "output": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 8192,
+          "type": "string"
+        },
+        "ref_id": {
+          "$ref": "#/$defs/MsgId",
+          "description": "The `id` of the `console_command`."
+        }
+      },
+      "required": [
+        "game",
+        "ref_id",
+        "output"
+      ],
+      "type": "object"
+    },
+    "ControlAction": {
+      "enum": [
+        "start",
+        "stop",
+        "restart",
+        "status"
+      ],
+      "type": "string"
+    },
+    "DiscordId": {
+      "pattern": "^[1-9][0-9]{0,19}$",
+      "type": "string"
+    },
+    "ErrorCode": {
+      "oneOf": [
+        {
+          "enum": [
+            "unsupported_version",
+            "unknown_type",
+            "rate_limited",
+            "not_found",
+            "internal"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "bad_request",
+          "description": "Malformed JSON, missing or invalid fields, oversized message.",
+          "type": "string"
+        },
+        {
+          "const": "auth_failed",
+          "description": "Bad or missing token, or `hello` not first.",
+          "type": "string"
+        },
+        {
+          "const": "forbidden",
+          "description": "Missing capability, wrong origin or wrong game.",
+          "type": "string"
+        }
+      ]
+    },
+    "ErrorMsg": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "message": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 256,
+          "type": "string"
+        },
+        "ref_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MsgId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The id of the message this error answers, when known."
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "GameEvent": {
+      "additionalProperties": false,
+      "description": "`game_event`, game → manager → bot: something that happened on the game server (death, advancement, command, dimension, kick, ban, server_start, server_stop, server_crash, ...).",
+      "properties": {
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "kind": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 32,
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "player": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 256,
+          "type": "string"
+        }
+      },
+      "required": [
+        "game",
+        "kind",
+        "text"
+      ],
+      "type": "object"
+    },
+    "GameId": {
+      "pattern": "^[a-z0-9_-]{1,32}$",
+      "type": "string"
+    },
+    "GameInfo": {
+      "additionalProperties": false,
+      "description": "One configured game server and its state.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GameId"
+        },
+        "kind": {
+          "$ref": "#/$defs/GameKind"
+        },
+        "state": {
+          "$ref": "#/$defs/GameState"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "state"
+      ],
+      "type": "object"
+    },
+    "GameKind": {
+      "enum": [
+        "minecraft",
+        "stormworks"
+      ],
+      "type": "string"
+    },
+    "GameState": {
+      "enum": [
+        "running",
+        "starting",
+        "stopping",
+        "stopped",
+        "failed",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "Games": {
+      "additionalProperties": false,
+      "description": "Manager → web: answer to `games_list`.",
+      "properties": {
+        "games": {
+          "items": {
+            "$ref": "#/$defs/GameInfo"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "games"
+      ],
+      "type": "object"
+    },
+    "GamesList": {
+      "additionalProperties": false,
+      "description": "Web → manager: list the configured games with their states. Answered with `games`.",
+      "properties": {},
+      "type": "object"
+    },
+    "Hello": {
+      "additionalProperties": false,
+      "description": "First message of every connection, client → manager. The envelope's `from` is the\nclient's configured name.",
+      "properties": {
+        "capabilities": {
+          "description": "Requested capabilities; the manager grants the subset allowed by its config.",
+          "items": {
+            "$ref": "#/$defs/Capability"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClientKind"
+        },
+        "software": {
+          "description": "Client software and version, for logs (`polarcraft/0.1.0`).",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "token": {
+          "$ref": "#/$defs/Token"
+        }
+      },
+      "required": [
+        "kind",
+        "token",
+        "capabilities",
+        "software"
+      ],
+      "type": "object"
+    },
+    "Identity": {
+      "additionalProperties": false,
+      "description": "One person across platforms: any non-empty subset of the three accounts.",
+      "properties": {
+        "discord": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiscordId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "minecraft": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MinecraftUuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "steam": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SteamId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Issuer": {
+      "additionalProperties": false,
+      "description": "Who issued a moderation action.",
+      "properties": {
+        "identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "LinkCode": {
+      "additionalProperties": false,
+      "description": "Manager → game: the code to show the player. Valid for `expires_in_secs`, single use.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/LinkCodeStr"
+        },
+        "expires_in_secs": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "player": {
+          "$ref": "#/$defs/Identity"
+        },
+        "ref_id": {
+          "$ref": "#/$defs/MsgId"
+        }
+      },
+      "required": [
+        "ref_id",
+        "player",
+        "code",
+        "expires_in_secs"
+      ],
+      "type": "object"
+    },
+    "LinkCodeStr": {
+      "pattern": "^[0-9]{10}$",
+      "type": "string"
+    },
+    "LinkConfirm": {
+      "additionalProperties": false,
+      "description": "Bot → manager: a Discord user entered a code (`/link code:`).",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/LinkCodeStr"
+        },
+        "discord": {
+          "$ref": "#/$defs/DiscordId"
+        },
+        "name": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "discord",
+        "name"
+      ],
+      "type": "object"
+    },
+    "LinkPlatform": {
+      "enum": [
+        "minecraft",
+        "stormworks"
+      ],
+      "type": "string"
+    },
+    "LinkRemove": {
+      "additionalProperties": false,
+      "description": "Web → manager: remove one linked game account from the person of `discord_id`. Audit-logged. Answered with `link_result`, or `error` `not_found` when that account is not linked to that person.",
+      "properties": {
+        "account": {
+          "description": "A Minecraft UUID or a Steam id, matching `platform`.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "discord_id": {
+          "$ref": "#/$defs/DiscordId"
+        },
+        "platform": {
+          "$ref": "#/$defs/LinkPlatform"
+        }
+      },
+      "required": [
+        "discord_id",
+        "platform",
+        "account"
+      ],
+      "type": "object"
+    },
+    "LinkRequest": {
+      "additionalProperties": false,
+      "description": "Game → manager: a player typed `/link` (`?link`). Answered with `link_code`.",
+      "properties": {
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "name": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "player": {
+          "$ref": "#/$defs/Identity",
+          "description": "The player's game account (Minecraft UUID or Steam id, not Discord)."
+        }
+      },
+      "required": [
+        "game",
+        "player",
+        "name"
+      ],
+      "type": "object"
+    },
+    "LinkResult": {
+      "additionalProperties": false,
+      "description": "Manager → bot (answer to `link_confirm`) and → the game the code came from.",
+      "properties": {
+        "identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The full linked identity on success."
+        },
+        "message": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 256,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "ref_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MsgId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "type": "object"
+    },
+    "LogLines": {
+      "additionalProperties": false,
+      "description": "Manager → web: answer to `log_tail`. Secrets are masked; the newest lines that fit one frame are returned.",
+      "properties": {
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "lines": {
+          "items": {
+            "description": "Free text; control characters other than LF and TAB are rejected.",
+            "maxLength": 2000,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "game",
+        "lines"
+      ],
+      "type": "object"
+    },
+    "LogTail": {
+      "additionalProperties": false,
+      "description": "Web → manager: the last `lines` (1..=500) log lines of a configured game's unit. Answered with `log_lines`.",
+      "properties": {
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "lines": {
+          "format": "uint32",
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "game",
+        "lines"
+      ],
+      "type": "object"
+    },
+    "MinecraftUuid": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "ModAction": {
+      "oneOf": [
+        {
+          "const": "ban",
+          "description": "Permanent ban; no duration.",
+          "type": "string"
+        },
+        {
+          "const": "tempban",
+          "description": "Ban with a duration (required).",
+          "type": "string"
+        },
+        {
+          "const": "kick",
+          "description": "No duration.",
+          "type": "string"
+        },
+        {
+          "const": "warn",
+          "description": "No duration.",
+          "type": "string"
+        },
+        {
+          "const": "mute",
+          "description": "Duration optional (absent = until lifted).",
+          "type": "string"
+        },
+        {
+          "const": "unban",
+          "description": "Lifts every ban and tempban in force for the target's person. No duration.",
+          "type": "string"
+        },
+        {
+          "const": "unmute",
+          "description": "Lifts every mute in force for the target's person. No duration.",
+          "type": "string"
+        }
+      ]
+    },
+    "Moderation": {
+      "additionalProperties": false,
+      "description": "A ban/tempban/kick/warn/mute. Client → manager: stored once (the manager assigns\n`case_id`), answered with `moderation_result`, then sent to every client with the\ntarget's full linked identity so each side enforces it. `unban`/`unmute` lift what is in\nforce instead (no case id; `moderation_result.ok` is false when nothing was lifted).",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ModAction"
+        },
+        "case_id": {
+          "description": "Set by the manager; clients leave it out.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "duration_secs": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "game": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GameId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The game server it happened on, if any."
+        },
+        "issuer": {
+          "$ref": "#/$defs/Issuer"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "description": "Must match the sending client's platform (`discord` for the bot, ...)."
+        },
+        "reason": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 512,
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/Identity"
+        }
+      },
+      "required": [
+        "action",
+        "target",
+        "reason",
+        "issuer",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "ModerationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "message": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 256,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "ref_id": {
+          "$ref": "#/$defs/MsgId"
+        }
+      },
+      "required": [
+        "ref_id",
+        "ok"
+      ],
+      "type": "object"
+    },
+    "MsgId": {
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "type": "string"
+    },
+    "MyData": {
+      "additionalProperties": false,
+      "description": "Web → manager: the links and moderation history stored for the person of `discord_id`. Answered with `my_data_result`.",
+      "properties": {
+        "discord_id": {
+          "$ref": "#/$defs/DiscordId"
+        }
+      },
+      "required": [
+        "discord_id"
+      ],
+      "type": "object"
+    },
+    "MyDataResult": {
+      "additionalProperties": false,
+      "description": "Manager → web: answer to `my_data` (empty lists for an unknown id).",
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/$defs/MyLink"
+          },
+          "type": "array"
+        },
+        "moderation": {
+          "items": {
+            "$ref": "#/$defs/MyModeration"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "links",
+        "moderation"
+      ],
+      "type": "object"
+    },
+    "MyLink": {
+      "additionalProperties": false,
+      "description": "A linked game account.",
+      "properties": {
+        "account": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "linked_at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "platform": {
+          "$ref": "#/$defs/LinkPlatform"
+        }
+      },
+      "required": [
+        "platform",
+        "account",
+        "linked_at"
+      ],
+      "type": "object"
+    },
+    "MyModeration": {
+      "additionalProperties": false,
+      "description": "A moderation record about the person (unix seconds).",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ModAction"
+        },
+        "at": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "expires_at": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reason": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 512,
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "reason",
+        "at"
+      ],
+      "type": "object"
+    },
+    "Origin": {
+      "description": "Where an action or a chat message came from.",
+      "oneOf": [
+        {
+          "enum": [
+            "discord",
+            "minecraft",
+            "stormworks",
+            "admin",
+            "web"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "manager",
+          "description": "PolarManager itself (automatic actions).",
+          "type": "string"
+        }
+      ]
+    },
+    "Ping": {
+      "additionalProperties": false,
+      "description": "`ping` and `pong`: `ts` is the sender's unix time in milliseconds, echoed back.",
+      "properties": {
+        "ts": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ts"
+      ],
+      "type": "object"
+    },
+    "Presence": {
+      "additionalProperties": false,
+      "description": "`player_join` / `player_leave`, game → manager → bot.",
+      "properties": {
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "name": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "player": {
+          "$ref": "#/$defs/Identity"
+        }
+      },
+      "required": [
+        "game",
+        "player",
+        "name"
+      ],
+      "type": "object"
+    },
+    "RanksUpdate": {
+      "additionalProperties": false,
+      "description": "Bot → manager → games: the Discord ranks (mapped role names) of a person.",
+      "properties": {
+        "identity": {
+          "$ref": "#/$defs/Identity"
+        },
+        "ranks": {
+          "items": {
+            "description": "One line of text; no control characters.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "identity",
+        "ranks"
+      ],
+      "type": "object"
+    },
+    "ScanReport": {
+      "additionalProperties": false,
+      "description": "Game chat that the scanner blocked, manager → bot (for the mod log).",
+      "properties": {
+        "author": {
+          "$ref": "#/$defs/Identity"
+        },
+        "author_name": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        "game": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GameId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin"
+        },
+        "score": {
+          "description": "0..=100.",
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "signals": {
+          "description": "Scanner signal names (`threat-list-domain`, ...).",
+          "items": {
+            "description": "One line of text; no control characters.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 2000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "author",
+        "author_name",
+        "text",
+        "score",
+        "signals"
+      ],
+      "type": "object"
+    },
+    "ServerAddress": {
+      "additionalProperties": false,
+      "description": "Bot → manager: set a server's join address, or clear it (`null`). Needs `server_create`; audit-logged\nwith its issuer. Answered with `server_status`.",
+      "properties": {
+        "address": {
+          "description": "`HOST[:PORT]`: a hostname, IPv4 or IPv6 (`[v6]:port` with a port); port 1..=65535.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "issuer": {
+          "$ref": "#/$defs/Issuer",
+          "description": "Who asked (shown in the audit log)."
+        }
+      },
+      "required": [
+        "game",
+        "issuer"
+      ],
+      "type": "object"
+    },
+    "ServerControl": {
+      "additionalProperties": false,
+      "description": "Bot/admin → manager: control a game server's systemd unit. Answered with\n`server_status`.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ControlAction"
+        },
+        "game": {
+          "$ref": "#/$defs/GameId"
+        }
+      },
+      "required": [
+        "game",
+        "action"
+      ],
+      "type": "object"
+    },
+    "ServerCreate": {
+      "additionalProperties": false,
+      "description": "Bot → manager: create a new game server and start it. Needs `server_create`; audit-logged with its\nissuer. Answered with `server_status` (`starting`, or why it was refused).",
+      "properties": {
+        "channel": {
+          "description": "Release channel: `stable`, `staging`, `nightly` or `rawhide`.",
+          "maxLength": 32,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "icon": {
+          "description": "Base64 PNG, already re-encoded by the bot.",
+          "maxLength": 400000,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "issuer": {
+          "$ref": "#/$defs/Issuer",
+          "description": "Who asked (shown in the audit log)."
+        },
+        "memory_gb": {
+          "description": "Java heap in whole gigabytes, 1..=64.",
+          "format": "uint32",
+          "maximum": 64,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "$ref": "#/$defs/ServerType"
+        },
+        "version": {
+          "description": "`latest` or a version like `1.21.4`.",
+          "maxLength": 32,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "game",
+        "type",
+        "version",
+        "memory_gb",
+        "issuer"
+      ],
+      "type": "object"
+    },
+    "ServerIcon": {
+      "additionalProperties": false,
+      "description": "Bot → manager: set a server's icon. Needs `server_create`; audit-logged with its issuer. Answered with\n`server_status`.",
+      "properties": {
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "issuer": {
+          "$ref": "#/$defs/Issuer",
+          "description": "Who asked (shown in the audit log)."
+        },
+        "png": {
+          "description": "Base64 PNG, already re-encoded by the bot.",
+          "maxLength": 400000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "game",
+        "png",
+        "issuer"
+      ],
+      "type": "object"
+    },
+    "ServerSet": {
+      "additionalProperties": false,
+      "description": "Bot → manager: change a server's game version and/or release channel (at least one). Needs `server_create`;\naudit-logged with its issuer. Answered with `server_status` (`starting`, or why it was refused).",
+      "properties": {
+        "channel": {
+          "description": "Release channel: `stable`, `staging`, `nightly` or `rawhide`.",
+          "maxLength": 32,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "issuer": {
+          "$ref": "#/$defs/Issuer",
+          "description": "Who asked (shown in the audit log)."
+        },
+        "version": {
+          "description": "`latest` or a version like `1.21.4`.",
+          "maxLength": 32,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "game",
+        "issuer"
+      ],
+      "type": "object"
+    },
+    "ServerStatus": {
+      "additionalProperties": false,
+      "description": "A game server's state. Game → manager (heartbeat with player counts) and manager →\nbot (answers and changes).",
+      "properties": {
+        "address": {
+          "description": "Join address `HOST[:PORT]`.",
+          "maxLength": 64,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel": {
+          "description": "Release channel: `stable`, `staging`, `nightly` or `rawhide`.",
+          "maxLength": 32,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "game": {
+          "$ref": "#/$defs/GameId"
+        },
+        "icon_hash": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 128,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_players": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "message": {
+          "description": "Free text; control characters other than LF and TAB are rejected.",
+          "maxLength": 256,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "player_names": {
+          "description": "At most 50 names.",
+          "items": {
+            "description": "One line of text; no control characters.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "players": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ref_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MsgId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Answer to this `server_control`."
+        },
+        "state": {
+          "$ref": "#/$defs/GameState"
+        },
+        "tps1": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tps15": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tps5": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "uptime_secs": {
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "version": {
+          "description": "One line of text; no control characters.",
+          "maxLength": 32,
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "game",
+        "state"
+      ],
+      "type": "object"
+    },
+    "ServerType": {
+      "enum": [
+        "paper"
+      ],
+      "type": "string"
+    },
+    "SteamId": {
+      "pattern": "^7656119[0-9]{10}$",
+      "type": "string"
+    },
+    "Token": {
+      "description": "The client's secret token (printable ASCII).",
+      "pattern": "^[!-~]{32,256}$",
+      "type": "string"
+    },
+    "Unlink": {
+      "additionalProperties": false,
+      "description": "Removes the given accounts from their person (always allowed for the account's own\nplatform). Answered with `link_result`.",
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/Identity"
+        }
+      },
+      "required": [
+        "account"
+      ],
+      "type": "object"
+    },
+    "Welcome": {
+      "additionalProperties": false,
+      "description": "Reply to a valid `hello`.",
+      "properties": {
+        "capabilities": {
+          "description": "Granted capabilities.",
+          "items": {
+            "$ref": "#/$defs/Capability"
+          },
+          "type": "array"
+        },
+        "game": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GameId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The game server this client belongs to (game plugins only)."
+        },
+        "heartbeat_secs": {
+          "description": "The manager pings every `heartbeat_secs`; a client silent for three intervals is\ndisconnected.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "capabilities",
+        "heartbeat_secs"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One message of the Polar protocol. Frames are at most 65536 bytes of UTF-8; unknown fields are rejected everywhere except in `server_status`, which ignores them.",
+  "oneOf": [
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Hello"
+        },
+        "type": {
+          "const": "hello",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Welcome"
+        },
+        "type": {
+          "const": "welcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ErrorMsg"
+        },
+        "type": {
+          "const": "error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Ping"
+        },
+        "type": {
+          "const": "ping",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Ping"
+        },
+        "type": {
+          "const": "pong",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Chat"
+        },
+        "type": {
+          "const": "chat",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ScanReport"
+        },
+        "type": {
+          "const": "scan_report",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Presence"
+        },
+        "type": {
+          "const": "player_join",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Presence"
+        },
+        "type": {
+          "const": "player_leave",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Moderation"
+        },
+        "type": {
+          "const": "moderation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ModerationResult"
+        },
+        "type": {
+          "const": "moderation_result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/LinkRequest"
+        },
+        "type": {
+          "const": "link_request",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/LinkCode"
+        },
+        "type": {
+          "const": "link_code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/LinkConfirm"
+        },
+        "type": {
+          "const": "link_confirm",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/LinkResult"
+        },
+        "type": {
+          "const": "link_result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Unlink"
+        },
+        "type": {
+          "const": "unlink",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/RanksUpdate"
+        },
+        "type": {
+          "const": "ranks_update",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ServerControl"
+        },
+        "type": {
+          "const": "server_control",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ServerStatus"
+        },
+        "type": {
+          "const": "server_status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ConsoleCommand"
+        },
+        "type": {
+          "const": "console_command",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ConsoleOutput"
+        },
+        "type": {
+          "const": "console_output",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/GamesList"
+        },
+        "type": {
+          "const": "games_list",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/Games"
+        },
+        "type": {
+          "const": "games",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/LogTail"
+        },
+        "type": {
+          "const": "log_tail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/LogLines"
+        },
+        "type": {
+          "const": "log_lines",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/LinkRemove"
+        },
+        "type": {
+          "const": "link_remove",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/MyData"
+        },
+        "type": {
+          "const": "my_data",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/MyDataResult"
+        },
+        "type": {
+          "const": "my_data_result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ServerCreate"
+        },
+        "type": {
+          "const": "server_create",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ServerSet"
+        },
+        "type": {
+          "const": "server_set",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ServerIcon"
+        },
+        "type": {
+          "const": "server_icon",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/ServerAddress"
+        },
+        "type": {
+          "const": "server_address",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/GameEvent"
+        },
+        "type": {
+          "const": "game_event",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "data"
+      ],
+      "type": "object"
+    }
+  ],
+  "properties": {
+    "from": {
+      "$ref": "#/$defs/ClientName"
+    },
+    "id": {
+      "$ref": "#/$defs/MsgId"
+    },
+    "v": {
+      "description": "Protocol version; must be 1.",
+      "format": "uint32",
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "v",
+    "id",
+    "from"
+  ],
+  "title": "Polar protocol v1 envelope",
+  "type": "object",
+  "unevaluatedProperties": false
+}

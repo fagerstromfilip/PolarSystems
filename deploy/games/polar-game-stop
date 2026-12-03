@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# ExecStop of polar-game@.service: polar-game-stop <id>
+# Installed as /usr/local/lib/polar-games/polar-game-stop. Asks the game to shut down
+# gracefully and waits for it; systemd then SIGTERMs whatever is left in the unit (wineserver,
+# Xvfb) and SIGKILLs it after TimeoutStopSec. From the env file:
+#   STOP_SAVE     optional; "polarscript" = first ask PolarScript (through PolarManager's
+#                 Stormworks shim) to save the world and wait for its answer. Needs
+#                 /srv/polar-games/<id>/polarmanager.token (written by
+#                 deploy/polarmanager/install.sh); without it, or without an answer within
+#                 STOP_SAVE_WAIT seconds (default 30), the stop goes on regardless.
+#   STOP_SAVE_GRACE  seconds to wait after a successful save before stopping (default 10;
+#                 the engine writes the save in the background)
+#   POLARMANAGER_PORT  the shim's port on 127.0.0.1 (default 8080)
+#   STOP_COMMAND  optional command line run in WORKDIR instead of sending a signal
+#                 (Stormworks under Wine: "wineserver -k", see stormworks.env.example)
+#   STOP_SIGNAL   signal for the main process (default SIGTERM)
+#   STOP_WAIT     seconds to wait for the main process to exit (default 150; keep it below
+#                 the unit's TimeoutStopSec, 180 unless STOP_TIMEOUT changes it)
+# systemd also runs ExecStop after the game exited on its own; MAINPID is empty then.
+set -uo pipefail
+
+ID="${1:-}"
+PID="${MAINPID:-}"
+[[ "$ID" =~ ^[a-z0-9][a-z0-9_-]{0,31}$ ]] || exit 0
+[[ "$PID" =~ ^[0-9]+$ ]] || exit 0
+kill -0 "$PID" 2>/dev/null || exit 0
+
+WAIT="${STOP_WAIT:-150}"
+[[ "$WAIT" =~ ^[0-9]+$ ]] || WAIT=150
+
+# Percent-encodes everything but [A-Za-z0-9-._~] (the shim's encoding).
+urlencode() {
+  local LC_ALL=C
+  local s="$1" out="" c i
+  for ((i = 0; i < ${#s}; i++)); do
+    c="${s:i:1}"
+    case "$c" in
+      [A-Za-z0-9.~_-]) out+="$c" ;;
+      *) printf -v c '%%%02X' "'$c"; out+="$c" ;;
+    esac
+  done
+  printf '%s' "$out"
+}
+
+# GET $1 from 127.0.0.1:$SHIM_PORT with bash's /dev/tcp and print the body of a 200 reply.
+# Only builtins touch the path, so the token in its query never shows up in a process list.
+shim_get() {
+  local fd status line body="" in_body=0
+  exec {fd}<>"/dev/tcp/127.0.0.1/$SHIM_PORT" 2>/dev/null || return 1
+  printf 'GET %s HTTP/1.0\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n' "$1" >&"$fd"
+  if ! IFS= read -r -t 5 -u "$fd" status || [[ "$status" != "HTTP/1."?" 200"* ]]; then
+    exec {fd}>&-
+    return 1
+  fi
+  while IFS= read -r -t 5 -u "$fd" line; do
+    line="${line%$'\r'}"
+    if ((in_body)); then
+      body+="$line"$'\n'
+    elif [[ -z "$line" ]]; then
+      in_body=1
+    fi
+  done
+  exec {fd}>&-
+  printf '%s' "$body"
+}
+
+# Asks PolarScript to save and waits for the answer. Never fails the stop.
+save_through_polarscript() {
+  local token_file="/srv/polar-games/$ID/polarmanager.token" token ref reply i
+  local save_wait="${STOP_SAVE_WAIT:-30}" grace="${STOP_SAVE_GRACE:-10}"
+  SHIM_PORT="${POLARMANAGER_PORT:-8080}"
+  [[ "$SHIM_PORT" =~ ^[0-9]{1,5}$ ]] || SHIM_PORT=8080
+  [[ "$save_wait" =~ ^[0-9]+$ ]] || save_wait=30
+  [[ "$grace" =~ ^[0-9]+$ ]] || grace=10
+  if [[ ! -f "$token_file" || -L "$token_file" ]]; then
+    echo "polar-game-stop: $ID: no $token_file, stopping without a save request" >&2
+    return 0
+  fi
+  token="$(<"$token_file")"
+  token="$(urlencode "$token")"
+  reply="$(shim_get "/stormworks/v1/save?token=$token")" || {
+    echo "polar-game-stop: $ID: PolarManager did not take the save request, stopping without it" >&2
+    return 0
+  }
+  ref="${reply#ref=}"
+  ref="${ref%%$'\n'*}"
+  [[ "$ref" =~ ^[A-Za-z0-9_-]{1,64}$ ]] || { echo "polar-game-stop: $ID: unexpected reply to the save request" >&2; return 0; }
+  echo "polar-game-stop: $ID: asked PolarScript to save, waiting up to ${save_wait}s"
+  for ((i = 0; i < save_wait; i++)); do
+    sleep 1
+    kill -0 "$PID" 2>/dev/null || return 0
+    reply="$(shim_get "/stormworks/v1/save_status?token=$token&ref=$ref")" || continue
+    case "${reply%%$'\n'*}" in
+      ok)
+        echo "polar-game-stop: $ID: PolarScript saved after ${i}s; waiting ${grace}s for the write"
+        sleep "$grace"
+        return 0 ;;
+      failed)
+        echo "polar-game-stop: $ID: PolarScript could not save; stopping anyway (autosave is the fallback)" >&2
+        return 0 ;;
+      unknown) return 0 ;;
+    esac
+  done
+  echo "polar-game-stop: $ID: no save answer within ${save_wait}s (HTTP_ENABLED off?); stopping anyway" >&2
+}
+
+if [[ "${STOP_SAVE:-}" == polarscript ]]; then
+  save_through_polarscript
+fi
+
+if [[ -n "${STOP_COMMAND:-}" ]]; then
+  echo "polar-game-stop: $ID: running STOP_COMMAND"
+  # Same trust model as START in polar-game-run: the command comes from a root-owned file.
+  (cd "${WORKDIR:-/srv/polar-games/$ID}" && eval "$STOP_COMMAND") \
+    || echo "polar-game-stop: $ID: STOP_COMMAND failed, systemd will send SIGTERM" >&2
+else
+  SIG="${STOP_SIGNAL:-SIGTERM}"
+  echo "polar-game-stop: $ID: sending $SIG to $PID"
+  kill -s "${SIG#SIG}" "$PID" 2>/dev/null || exit 0
+fi
+
+for ((i = 0; i < WAIT; i++)); do
+  kill -0 "$PID" 2>/dev/null || { echo "polar-game-stop: $ID: stopped after ${i}s"; exit 0; }
+  sleep 1
+done
+echo "polar-game-stop: $ID: still running after ${WAIT}s, systemd takes over" >&2
+exit 0

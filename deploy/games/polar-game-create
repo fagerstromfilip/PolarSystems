@@ -1,0 +1,355 @@
+#!/usr/bin/env bash
+# Root helper behind `polarmanager server create|set` and Discord's /server create|set|icon. Started by
+# polar-game-create.service (a systemd path unit fires it when PolarManager drops a request into
+# /var/lib/polarmanager/create/<id>.req); installed to /usr/local/lib/polarsystems/polar-game-create by
+# deploy/games/install-create-helper.sh.
+#
+# PolarManager has no root. The request file is the ONLY input, it is written by the unprivileged
+# polarmanager user, and it is treated as hostile: every field is checked here against a fixed pattern, the
+# file must be a small regular file owned by polarmanager, nothing from it is ever expanded by a shell or
+# echoed, and what runs is two scripts with a fixed argument vector. Progress goes to
+# /run/polar-game-create/<id>.status (root-owned folder, world-readable): running | done | failed: <reason>.
+#
+# Request file, one key=value per line. Create (no op): id, type (paper), version (latest | 1.21.4), memory_gb (1..64),
+# port (auto | 1024..65525), eula (accepted: required), channel (stable | staging | nightly | rawhide; the id ends in
+# -<channel> unless stable), icon (yes: <id>.icon holds a 64x64 PNG), actor (only for the journal).
+# Set (op=set): id (an existing, configured Paper server), and any of version, channel, icon. A version change stops the
+# server, makes a backup (polar-backup one), swaps the Paper jar (world and config stay) and starts it again. A channel
+# change does that with that channel's PolarBridge jar and RENAMES the server (id, unit, folder, env, manager config entry,
+# client name and token credential) to <base>-<channel>; the rename is journalled and undone if a step fails or the
+# machine dies half-way. An icon is installed as server-icon.png.
+set -uo pipefail
+
+SPOOL="${POLAR_CREATE_SPOOL:-/var/lib/polarmanager/create}"
+STATUS="${POLAR_CREATE_STATUS:-/run/polar-game-create}"
+ROOT="${POLAR_CHECKOUT:-/usr/local/lib/polarsystems/checkout}"   # holds deploy/games, deploy/polarmanager, deploy/linux
+OWNER="${POLAR_CREATE_OWNER:-polarmanager}"
+CONFIG="${POLAR_MANAGER_CONFIG:-/etc/polarmanager/config.toml}"
+GAMES="${POLAR_GAMES_DIR:-/srv/polar-games}"
+ENVDIR="${POLAR_GAMES_ENV:-/etc/polar-games}"
+JAR="${POLAR_BRIDGE_JAR:-$ROOT/PolarBridge-bukkit.jar}"   # the PolarBridge plugin every new server gets
+STATE="${POLAR_CREATE_STATE:-/var/lib/polar-game-create}"   # the rename journal (survives a crash, unlike /run)
+BACKUP="${POLAR_BACKUP_HELPER:-/usr/local/lib/polarsystems/polar-backup}"
+APPLY="${POLAR_GAME_APPLY:-polar-game-apply}"
+PMBIN="${POLAR_PM:-/usr/local/bin/polarmanager}"
+INSTANCES="${POLAR_INSTANCES:-/var/lib/polarinstall/instances}"
+MGRETC="$(dirname -- "$CONFIG")"   # the manager's /etc/polarmanager: its token credentials live here
+DROPINS="${POLAR_DROPIN_DIR:-/etc/systemd/system}"
+RUNAS=(runuser -u polargame --)
+[[ -z ${POLAR_CREATE_TEST:-} ]] || RUNAS=()
+
+[[ $EUID -eq 0 || -n ${POLAR_CREATE_TEST:-} ]] || { echo "polar-game-create: root only" >&2; exit 1; }
+OWNER_UID="$(id -u "$OWNER" 2>/dev/null)" || { echo "polar-game-create: no user $OWNER" >&2; exit 1; }
+install -d -m 0755 "$STATUS"
+# The spool folder belongs to the unprivileged user: it must be a real folder (no symlink) of that user.
+[[ -d $SPOOL && ! -L $SPOOL && "$(stat -c %u -- "$SPOOL")" == "$OWNER_UID" ]] || { echo "polar-game-create: $SPOOL is not a plain folder of $OWNER" >&2; exit 1; }
+MAX_GAMES="${POLAR_MAX_GAMES:-20}"
+install -d -m 0700 "$STATUS/work" "$STATE"
+exec 9>"$STATUS/.lock"; flock 9   # one request at a time (ports are allocated one after the other)
+# We hold the lock, so a status still saying `running` is a run that was killed: free the id (the manager refuses changes while it runs).
+for _st in "$STATUS"/*.status; do [[ -f $_st && "$(<"$_st")" == running ]] && printf '%s\n' "failed: interrupted (check the server: polarmanager server status)" >"$_st"; done
+
+say() { printf '%s\n' "$2" >"$STATUS/$1.status.new" && mv -f "$STATUS/$1.status.new" "$STATUS/$1.status"; }
+
+ID_RE='^[a-z0-9][a-z0-9-]{0,31}$'
+VERSION_RE='^(latest|[0-9]{1,3}(\.[0-9]{1,3}){1,2})$'
+CHANNEL_RE='^(stable|staging|nightly|rawhide)$'
+chan_of() { case "$1" in *-staging) echo staging ;; *-nightly) echo nightly ;; *-rawhide) echo rawhide ;; *) echo stable ;; esac; }
+base_of() { local c; c="$(chan_of "$1")"; if [[ $c == stable ]]; then echo "$1"; else echo "${1%"-$c"}"; fi; }
+id_for() { local b; b="$(base_of "$1")"; if [[ $2 == stable ]]; then echo "$b"; else echo "$b-$2"; fi; }   # id, channel -> the id on that channel
+unit() { echo "polar-game@$1"; }
+in_config() { grep -qE "^(name|id)[[:space:]]*=[[:space:]]*\"$1\"" "$CONFIG" 2>/dev/null; }
+resume() { [[ $2 != active ]] || systemctl start "$(unit "$1")" </dev/null >/dev/null 2>&1; }   # id, state it had before
+write_fact() { local t="$ENVDIR/.$1.$2.new"; cat >"$t" && chmod 0644 "$t" && mv -f -- "$t" "$ENVDIR/$1.$2"; }   # id name <content: a world-readable fact about a server
+
+workdir_of() { # id -> its WORKDIR, which must lie inside its folder
+  local w; w="$(grep -E '^[[:space:]]*WORKDIR=' "$ENVDIR/$1.env" 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '"')"
+  w="$(realpath -m -- "${w:-$GAMES/$1}")"
+  [[ $w == "$GAMES/$1" || $w == "$GAMES/$1/"* ]] && echo "$w"
+}
+
+# The icon: a regular file of polarmanager that is a 64x64 PNG of at most 64 KB (PolarManager already re-encoded it; this is the second check).
+png_ok() {
+  [[ -f $1 && ! -L $1 && "$(stat -c %s -- "$1")" -le 65536 && "$(stat -c %u -- "$1")" == "$OWNER_UID" ]] || return 1
+  [[ "$(od -An -tx1 -N8 -- "$1" | tr -d ' \n')" == 89504e470d0a1a0a && "$(od -An -tx1 -j12 -N12 -- "$1" | tr -d ' \n')" == 494844520000004000000040 ]]
+}
+take_icon() { # id: out of polarmanager's reach, then checked
+  local f="$STATUS/work/$1.icon"
+  rm -f -- "${f:?}"
+  # Size first: a hostile file must not be copied into /run (RAM) just to be refused.
+  [[ -f $SPOOL/$1.icon && ! -L $SPOOL/$1.icon && "$(stat -c %s -- "$SPOOL/$1.icon")" -le 65536 ]] && mv -T -- "$SPOOL/$1.icon" "$f" 2>/dev/null && png_ok "$f"
+}
+install_icon() { # id: as server-icon.png of the server user, 0644
+  local wd; wd="$(workdir_of "$1")" || return 1
+  "${RUNAS[@]}" bash -c 'set -euo pipefail; umask 022; d="$1"; [[ -d $d && ! -L $d ]]; t="$(mktemp -- "$d/.icon.XXXXXX")"
+    { cat >"$t" && chmod 0644 -- "$t" && mv -fT -- "$t" "$d/server-icon.png"; } || { rm -f -- "$t"; exit 1; }' _ "$wd" <"$STATUS/work/$1.icon" || return 1
+  sha256sum -- "$STATUS/work/$1.icon" | cut -d' ' -f1 | write_fact "$1" icon.sha256
+}
+record_version() { # id: the Paper version of its jar, for the manager
+  local j; j="$(readlink -- "$GAMES/$1/server.jar" 2>/dev/null)"
+  if [[ $j =~ ^paper-([0-9]{1,3}(\.[0-9]{1,3}){1,2})-[0-9]+\.jar$ ]]; then printf '%s\n' "${BASH_REMATCH[1]}" | write_fact "$1" version; fi
+  return 0
+}
+
+# fetch_jar CHANNEL: PolarBridge's jar from that channel's newest release on the site this machine was installed from
+# (the same site and checksums PolarInstall uses). Sets JARPATH and JARTAG; on failure FETCH_WHY says why.
+fetch_jar() {
+  local ch="$1" d="$STATUS/work/jar" site tag want proto=https jars
+  FETCH_WHY=""
+  rm -rf -- "${d:?}"; install -d -m 0700 "$d"
+  site="$(awk -F'\t' '$6 ~ /^(https:\/\/[A-Za-z0-9.-]+|http:\/\/(127\.0\.0\.1|localhost))(:[0-9]+)?$/ { print $6; exit }' "$INSTANCES" 2>/dev/null)"
+  # A machine set up by hand (no PolarInstall record) uses the official site.
+  [[ -n $site ]] || site="${POLAR_DEFAULT_SITE-https://get.polarsystems.net}"
+  [[ -n $site ]] || { FETCH_WHY="no release site is recorded on this machine, so $ch's PolarBridge cannot be downloaded"; return 1; }
+  [[ $site == http://* ]] && proto=http
+  tag="$(curl -fsS --proto "=$proto" --max-time 30 --max-filesize 64 -- "$site/$ch/VERSION" 2>/dev/null | head -c 64 | tr -d '\r\n')"
+  [[ $tag =~ ^v([0-9]+\.[0-9]+\.[0-9]+(-(rc|beta)\.[0-9]+)?|[0-9]{8}-[0-9]+)$ ]] || { FETCH_WHY="the $ch channel has no release"; return 1; }
+  curl -fsS --proto "=$proto" --max-time 60 --max-filesize 1048576 -o "$d/SHA256SUMS" -- "$site/$tag/SHA256SUMS" 2>/dev/null \
+    && curl -fsS --proto "=$proto" --max-time 600 --max-filesize 314572800 -o "$d/deploy.tgz" -- "$site/$tag/polarsystems-deploy.tar.gz" 2>/dev/null \
+    || { FETCH_WHY="the $ch release $tag could not be downloaded"; return 1; }
+  want="$(awk '$2 == "polarsystems-deploy.tar.gz" { print $1; exit }' "$d/SHA256SUMS")"
+  [[ $want =~ ^[0-9a-f]{64}$ && "$(sha256sum -- "$d/deploy.tgz" | cut -d' ' -f1)" == "$want" ]] || { FETCH_WHY="the $ch release $tag does not match its checksum"; return 1; }
+  tar -xzf "$d/deploy.tgz" -C "$d" --wildcards 'polarbridge/PolarBridge-bukkit-*.jar' 2>/dev/null
+  jars=("$d"/polarbridge/PolarBridge-bukkit-*.jar)
+  [[ ${#jars[@]} -eq 1 && -f ${jars[0]} && ! -L ${jars[0]} ]] || { FETCH_WHY="the $ch release $tag has no PolarBridge jar"; return 1; }
+  JARPATH="${jars[0]}"; JARTAG="$tag"
+}
+
+# --- renaming a server to another channel (the id changes; world, config and token stay) ---
+# Every step is a plain move or a sed on a copy; rollback() undoes whatever it finds done, so it is safe to run after a
+# failure and after a crash (recover(), from the journal). The point of no return is after the manager knows the new name.
+env_ids() { # file from to: the id inside an env file
+  sed -i -E -e "s#(/polar-games/)$2([/. ]|\$)#\1$3\2#g" -e "s#(polar-game-apply |polar-game@)$2([^a-z0-9-]|\$)#\1$3\2#g" -e "s#secrets/$2\.rcon#secrets/$3.rcon#g" "$1"
+}
+move_files() { # from to: folder, env, rcon secret and facts of a server (what exists and is not at the destination yet)
+  local f="$1" t="$2" ext
+  [[ ! -d $GAMES/$f || -e $GAMES/$t ]] || mv -T -- "$GAMES/$f" "$GAMES/$t" || return 1
+  [[ ! -f $ENVDIR/$f.env || -e $ENVDIR/$t.env ]] || { mv -T -- "$ENVDIR/$f.env" "$ENVDIR/$t.env" && env_ids "$ENVDIR/$t.env" "$f" "$t"; } || return 1
+  [[ ! -f $ENVDIR/secrets/$f.rcon || -e $ENVDIR/secrets/$t.rcon ]] || mv -T -- "$ENVDIR/secrets/$f.rcon" "$ENVDIR/secrets/$t.rcon" || return 1
+  for ext in version icon.sha256; do [[ ! -f $ENVDIR/$f.$ext || -e $ENVDIR/$t.$ext ]] || mv -T -- "$ENVDIR/$f.$ext" "$ENVDIR/$t.$ext" || return 1; done
+}
+bridge_client() { # from to: the PolarBridge config.yml names the client (the folder is found by the id $2 has)
+  local wd; wd="$(workdir_of "$2")" || return 0
+  [[ ! -f $wd/plugins/PolarBridge/config.yml ]] || "${RUNAS[@]}" sed -i -E "s#^(  client: )\"$1\"\$#\1\"$2\"#" "$wd/plugins/PolarBridge/config.yml"
+}
+recred() { # from-credential to-credential: the same token under another credential name (the name is part of an encrypted credential)
+  systemd-creds decrypt --name="$1" "$MGRETC/$1.cred" - | systemd-creds encrypt --name="$2" - "$MGRETC/$2.cred.new" \
+    && chmod 0600 -- "$MGRETC/$2.cred.new" && mv -f -- "$MGRETC/$2.cred.new" "$MGRETC/$2.cred"
+}
+rename_steps() { # old new
+  local old="$1" new="$2" oc="client_${1//-/_}" nc="client_${2//-/_}"
+  RWHY="moving the server files"
+  systemctl disable "$(unit "$old")" >/dev/null 2>&1 || true
+  move_files "$old" "$new" || return 1
+  RWHY="the systemd unit"
+  rm -rf -- "${DROPINS:?}/polar-game@$old.service.d"
+  "$APPLY" "$new" </dev/null >/dev/null || return 1
+  bridge_client "$old" "$new" || return 1
+  RWHY="the manager configuration"
+  cp -p -- "$CONFIG" "$CONFIG.before-rename" || return 1
+  sed -E -e "s#^(name|id|game)([[:space:]]*=[[:space:]]*)\"$old\"#\1\2\"$new\"#" -e "s#^(token_credential[[:space:]]*=[[:space:]]*)\"$oc\"#\1\"$nc\"#" "$CONFIG" >"$CONFIG.new" || return 1
+  "$PMBIN" --list-clients --plain --config "$CONFIG.new" </dev/null >/dev/null || return 1
+  mv -f -- "$CONFIG.new" "$CONFIG" || return 1
+  RWHY="the token credential"
+  if [[ -e $MGRETC/$oc.cred ]]; then recred "$oc" "$nc" && rm -f -- "${MGRETC:?}/$oc.cred" || return 1; fi
+  RWHY="registering $new with PolarManager"
+  bash "$ROOT/deploy/games/register-game.sh" minecraft --id "$new" </dev/null || return 1
+}
+rollback() { # old new
+  local old="$1" new="$2" oc="client_${1//-/_}" nc="client_${2//-/_}" resync=""
+  [[ ! -e $CONFIG.before-rename ]] || { mv -f -- "$CONFIG.before-rename" "$CONFIG"; resync=1; }
+  rm -f -- "${CONFIG:?}.new"
+  if [[ ! -e $MGRETC/$oc.cred && -e $MGRETC/$nc.cred ]]; then recred "$nc" "$oc"; resync=1; fi
+  rm -f -- "${MGRETC:?}/$nc.cred" "${MGRETC:?}/$nc.cred.new" "${MGRETC:?}/$oc.cred.new"
+  if [[ -d $GAMES/$new && ! -e $GAMES/$old ]]; then bridge_client "$new" "$old"; fi
+  move_files "$new" "$old"
+  if [[ -d $GAMES/$old ]]; then bridge_client "$new" "$old"; fi
+  rm -rf -- "${DROPINS:?}/polar-game@$new.service.d"
+  [[ ! -f $ENVDIR/$old.env ]] || "$APPLY" "$old" </dev/null >/dev/null 2>&1
+  systemctl enable "$(unit "$old")" >/dev/null 2>&1
+  [[ -z $resync ]] || bash "$ROOT/deploy/games/register-game.sh" minecraft --id "$old" </dev/null >/dev/null 2>&1 || true
+  return 0
+}
+rename_server() { # old new was prevjar: prevjar (may be empty) is put back if the rename is undone
+  local old="$1" new="$2" was="$3" prev="${4:-}"
+  printf '%s %s %s\n' "$old" "$new" "$was" >"$STATE/rename.journal.new" && mv -f -- "$STATE/rename.journal.new" "$STATE/rename.journal" || { say "$old" "failed: no room for the journal"; return 1; }
+  if ! rename_steps "$old" "$new"; then
+    echo "rename $old -> $new failed at: $RWHY; undoing" >&2
+    rollback "$old" "$new"; rm -f -- "${STATE:?}/rename.journal"
+    [[ -z $prev ]] || ln -sfn -- "$prev" "$GAMES/$old/server.jar"
+    say "$old" "failed: renaming to $new failed at: $RWHY (undone; the server is as it was)"; resume "$old" "$was"; return 1
+  fi
+  rm -f -- "${STATE:?}/rename.journal" "${CONFIG:?}.before-rename"
+}
+recover() { # a rename the machine did not finish (power cut, helper killed): undo it
+  local old new was
+  [[ -f $STATE/rename.journal ]] || return 0
+  read -r old new was <"$STATE/rename.journal"
+  if [[ $old =~ $ID_RE && $new =~ $ID_RE ]]; then
+    echo "recovering an unfinished rename $old -> $new" >&2
+    rollback "$old" "$new"; resume "$old" "$was"; say "$old" "failed: an interrupted rename to $new was undone"
+  fi
+  rm -f -- "${STATE:?}/rename.journal"
+}
+
+# do_set ID: change an existing server (the request is validated; kv holds it). 0 = done.
+do_set() {
+  local id="$1" new="$1" ver="${kv[version]:-}" ch="${kv[channel]:-}" was prev="" u
+  [[ -z $ch ]] || new="$(id_for "$id" "$ch")"
+  u="$(unit "$id")"
+  was="$(systemctl is-active "$u" 2>/dev/null)"
+  say "$id" running; [[ $new == "$id" ]] || say "$new" running
+  if [[ -n $ver || -n $ch ]]; then
+    systemctl stop "$u" </dev/null >/dev/null 2>&1
+    [[ "$(systemctl is-active "$u" 2>/dev/null)" != active ]] || { say "$id" "failed: $u did not stop"; return 1; }
+    if [[ ${kv[nobackup]:-} == yes ]]; then echo "warning: --no-backup: $id is changed without a backup" >&2
+    else
+      timeout 20m "$BACKUP" one "game-$id" </dev/null
+      case $? in
+        0) ;;
+        3) say "$id" "failed: no room for a backup (disk space, see polarmanager log), nothing was changed; free space, set [backup] dir, or repeat with --no-backup"; resume "$id" "$was"; return 1 ;;
+        *) say "$id" "failed: the backup failed, nothing was changed (polarmanager log); to change the server anyway repeat with --no-backup"; resume "$id" "$was"; return 1 ;;
+      esac
+    fi
+    if [[ -n $ver ]]; then
+      prev="$(readlink -- "$GAMES/$id/server.jar")"
+      if ! bash "$ROOT/deploy/games/install-paper.sh" --id "$id" --paper-version "$ver" --no-start </dev/null; then
+        [[ -z $prev ]] || ln -sfn -- "$prev" "$GAMES/$id/server.jar"
+        say "$id" "failed: Paper $ver could not be installed (the old version is still in place)"; resume "$id" "$was"; return 1
+      fi
+    fi
+    if [[ -n $ch && $new != "$id" ]]; then
+      rename_server "$id" "$new" "$was" "$prev" || return 1
+      # The pre-change backup holds srv/polar-games/$id, which `backup restore game-$new` refuses: make one that restores under the new name.
+      [[ ${kv[nobackup]:-} == yes ]] || "$BACKUP" one "game-$new" </dev/null || echo "warning: no backup under the new name $new" >&2
+    fi
+    if [[ -n $ch ]]; then
+      # Past the point of no return: a failure from here does not undo the rename; running the same request again repeats the rest.
+      if ! bash "$ROOT/deploy/games/install-polarbridge.sh" "$new" "$JARPATH" </dev/null; then
+        say "$id" "failed: now $new, but its PolarBridge jar did not install; run: polarmanager server set $new --channel $ch"; resume "$new" "$was"; return 1
+      fi
+      local row inst site port args
+      row="$(awk -F'\t' -v n="$id" '$1 == n' "$INSTANCES" 2>/dev/null)"
+      if [[ -n $row ]]; then   # PolarInstall's list (polarmanager list / update) follows the channel and the new name
+        IFS=$'\t' read -r _ _ inst _ _ site port <<<"$row"
+        args=("$new" minecraft "${inst:--}" "$ch" "$JARTAG" "$site"); [[ ! $port =~ ^[0-9]+$ ]] || args+=("$port")
+        bash "$ROOT/deploy/linux/instances.sh" remove "$id" </dev/null; bash "$ROOT/deploy/linux/instances.sh" add "${args[@]}" </dev/null
+      fi
+    fi
+    record_version "$new"
+    systemctl enable "$(unit "$new")" >/dev/null 2>&1
+    systemctl reset-failed "$(unit "$new")" >/dev/null 2>&1
+    systemctl start "$(unit "$new")" </dev/null || { say "$id" "failed: $new did not start (journalctl -u $(unit "$new"))"; return 1; }
+  fi
+  if [[ ${kv[icon]:-} == yes ]]; then install_icon "$new" || { say "$id" "failed: the icon could not be installed"; return 1; }; fi
+  say "$id" done; [[ $new == "$id" ]] || say "$new" done
+}
+
+# do_create ID: the original create flow (validated; kv holds the request). 0 = created.
+do_create() {
+  local id="$1" mem="${kv[memory_gb]}" port="${kv[port]}" version="${kv[version]}" ch="${kv[channel]:-stable}" bridge="$JAR"
+  [[ $ch == stable ]] || bridge="$JARPATH"
+  echo "creating $id (paper $version, ${mem}G, port $port, $ch) for '$actor'"
+  say "$id" running
+  local args=(--id "$id" --heap "${mem}G" --port "$port" --accept-eula --no-start)
+  [[ $port == auto ]] || args+=(--rcon-port "$((port + 10))")
+  [[ $version == latest ]] || args+=(--paper-version "$version")
+  run() { "$@" </dev/null || { say "$id" "failed: ${2##*/} did not finish (journalctl -u polar-game-create)"; return 1; }; }
+  # Folder, jar, EULA, ports; then PolarBridge; then the manager learns the client and delivers its token (the manager
+  # restarts once); only then the server starts, so it comes up with the plugin and its token at once.
+  run bash "$ROOT/deploy/games/install-paper.sh" "${args[@]}" || return 1
+  record_version "$id"
+  if [[ ${kv[icon]:-} == yes ]]; then install_icon "$id" || { say "$id" "failed: the icon could not be installed"; return 1; }; fi
+  run bash "$ROOT/deploy/games/install-polarbridge.sh" "$id" "$bridge" || return 1
+  run bash "$ROOT/deploy/games/register-game.sh" minecraft --id "$id" || return 1
+  run systemctl enable "polar-game@$id" || return 1
+  run systemctl start "polar-game@$id" || return 1
+  say "$id" done
+}
+
+# handle FILE: 0 = done, 1 = refused or failed (the status says which).
+handle() {
+  local orig="$1" id key val size f
+  id="$(basename "$orig" .req)"
+  [[ "$id" =~ $ID_RE ]] || { echo "ignoring a request with a bad file name" >&2; rm -f -- "${orig:?}"; return 1; }   # else it re-fires the path unit forever
+  # Take the file out of polarmanager's reach first, then check and read only our own copy (no swap after the check).
+  if [[ -L $orig || ! -f $orig ]]; then say "$id" "failed: refused (not a regular file)"; return 1; fi
+  if [[ "$(stat -c %s -- "$orig" 2>/dev/null || echo 9999)" -gt 512 ]]; then rm -f -- "${orig:?}"; say "$id" "failed: refused (not a small regular file owned by $OWNER)"; return 1; fi
+  f="$STATUS/work/$id.req"
+  rm -f -- "${f:?}"
+  mv -T -- "$orig" "$f" 2>/dev/null || { say "$id" "failed: refused (could not take the request)"; rm -f -- "${orig:?}"; return 1; }
+  say "$id" running   # from here the manager refuses another request for this id until we say done or failed
+  local -A kv=()
+  size="$(stat -c %s -- "$f" 2>/dev/null)" || size=9999
+  if [[ -L $f || ! -f $f || $size -gt 512 || "$(stat -c %u -- "$f")" != "$OWNER_UID" ]]; then
+    say "$id" "failed: refused (not a small regular file owned by $OWNER)"; return 1
+  fi
+  while IFS='=' read -r key val; do
+    [[ -n $key ]] || continue
+    case "$key" in
+      id | op | type | version | memory_gb | port | eula | channel | icon | nobackup | actor) kv[$key]="$val" ;;
+      *) say "$id" "failed: refused (unknown field in the request)"; return 1 ;;
+    esac
+  done < <(head -c 512 -- "$f"; echo)
+  local op="${kv[op]:-create}" mem="${kv[memory_gb]:-}" port="${kv[port]:-}" version="${kv[version]:-}" ch="${kv[channel]:-}" icon="${kv[icon]:-}" actor new
+  actor="$(printf '%s' "${kv[actor]:-?}" | tr -cd 'A-Za-z0-9_.:@ -' | head -c 64)"
+  local why=""
+  bad() { [[ -n $why ]] || why="$1"; }
+  [[ "${kv[id]:-}" == "$id" ]] || bad "id does not match the file name"
+  [[ -z $icon || $icon == yes ]] || bad "bad icon field"
+  [[ -z ${kv[nobackup]:-} || ${kv[nobackup]} == yes ]] || bad "bad nobackup field"
+  if [[ -n $icon && -z $why ]]; then take_icon "$id" || bad "the icon is not a small 64x64 PNG"; fi
+  case "$op" in
+    create)
+      [[ "${kv[type]:-}" == paper ]] || bad "type must be paper"
+      [[ "${kv[eula]:-}" == accepted ]] || bad "the Minecraft EULA was not accepted"
+      [[ "$version" =~ $VERSION_RE ]] || bad "bad version"
+      [[ "$mem" =~ ^[1-9][0-9]?$ && "$mem" -le 64 ]] || bad "bad memory_gb"
+      [[ "$port" == auto || ( "$port" =~ ^[1-9][0-9]{3,4}$ && "$port" -ge 1024 && "$port" -le 65525 ) ]] || bad "bad port"
+      [[ -n $ch ]] || ch=stable
+      [[ "$ch" =~ $CHANNEL_RE ]] || bad "bad channel"
+      [[ -n $why || "$(chan_of "$id")" == "$ch" ]] || bad "the name must match the channel: -staging, -nightly and -rawhide names (and only those) are on that channel"
+      [[ $ch != stable ]] || [[ -f $JAR ]] || bad "the PolarBridge jar is not installed on this machine"
+      if [[ -z $why ]]; then
+        # Never take over something that exists: a server folder, its env file, or a name already in the manager's config.
+        if [[ -e "$GAMES/$id" || -e "$ENVDIR/$id.env" ]] || in_config "$id"; then bad "$id already exists"; fi
+      fi
+      if [[ -z $why && "$(find "$GAMES" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l)" -ge $MAX_GAMES ]]; then bad "limit of $MAX_GAMES game servers reached"; fi
+      if [[ -z $why && $port != auto ]]; then
+        [[ "$(bash "$ROOT/deploy/linux/instances.sh" port "$port")" == "$port" ]] || bad "port $port (or $((port + 10))) is in use"
+      fi
+      if [[ -z $why && $ch != stable ]]; then fetch_jar "$ch" || bad "$FETCH_WHY"; fi ;;
+    set)
+      [[ -d $GAMES/$id && ! -L $GAMES/$id && -f $ENVDIR/$id.env ]] && in_config "$id" || bad "no game server called $id"
+      [[ "$(readlink -- "$GAMES/$id/server.jar" 2>/dev/null)" == paper-*.jar ]] || bad "$id is not a Paper server"
+      [[ -n $version || -n $ch || -n $icon ]] || bad "nothing to change"
+      [[ -z $version || "$version" =~ $VERSION_RE ]] || bad "bad version"
+      [[ -z $ch || "$ch" =~ $CHANNEL_RE ]] || bad "bad channel"
+      [[ -z $version && -z $ch ]] || [[ ${kv[nobackup]:-} == yes ]] || [[ -x $BACKUP ]] || bad "backups are not installed here: a server is never changed without one"
+      if [[ -z $why && -n $ch ]]; then
+        new="$(id_for "$id" "$ch")"
+        [[ "$new" =~ $ID_RE ]] || bad "the name $new is too long"
+        if [[ -z $why && $new != "$id" ]] && { [[ -e "$GAMES/$new" || -e "$ENVDIR/$new.env" || -e "$ENVDIR/secrets/$new.rcon" || -e "$MGRETC/client_${new//-/_}.cred" || -e "$DROPINS/polar-game@$new.service.d" ]] || in_config "$new"; }; then bad "$new already exists"; fi
+        [[ -n $why ]] || fetch_jar "$ch" || bad "$FETCH_WHY"
+      fi ;;
+    *) bad "bad op" ;;
+  esac
+  if [[ -z $why && -n $version && $version != latest ]] && ! { command -v jq && command -v curl; } >/dev/null; then bad "a specific Paper version needs curl and jq on this machine (install jq)"; fi
+  if [[ -n $why ]]; then
+    echo "refused request for $id from '$actor': $why" >&2
+    say "$id" "failed: $why"; return 1
+  fi
+  echo "request $op for $id from '$actor'"
+  "do_$op" "$id"
+}
+
+recover
+shopt -s nullglob
+for f in "$SPOOL"/*.req; do
+  handle "$f"
+  b="$(basename "$f" .req)"
+  # Our own copies go. A newer request (or icon) polarmanager wrote meanwhile stays for the next run; only a non-file
+  # (a refused folder, say) is removed, because it would re-fire the path unit forever.
+  [[ ! -d $f && ! -L $f ]] || rm -rf -- "${f:?}"
+  rm -rf -- "${STATUS:?}/work/$b.req" "${STATUS:?}/work/$b.icon" "${STATUS:?}/work/jar"
+done

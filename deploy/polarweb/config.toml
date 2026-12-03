@@ -1,0 +1,43 @@
+# polarweb production configuration (installed to /etc/polarweb/config.toml by deploy/polarweb/install.sh).
+# No secrets here: they are systemd credentials. See kt/polarweb/config.example.toml for every key.
+# The first install.sh run already asks for the secrets of the tables enabled (not commented out) below
+# ([discord], [manager]; [bot] when you enable it). To enable another table later: edit this file, run install.sh again.
+
+[server]
+bind = "127.0.0.1:8790"
+data_dir = "/var/lib/polarweb"
+testing = false
+# Cookie domain of the theme choice, so the static sites read it too.
+theme_domain = ".polarsystems.net"
+# The docs build's search index, as published by the docs site.
+docs_index = "/var/www/docs.polarsystems.net/search-index.json"
+
+[hosts]
+account = "account.polarsystems.net"
+dash = "dash.polarsystems.net"
+docs = "docs.polarsystems.net"
+
+[mail]
+smtp_host = "127.0.0.1"
+# The loopback-only intake listener of docs/site/src/operations/email.md (Postfix, 127.0.0.1:2526).
+smtp_port = 2526
+from_noreply = "noreply@polarsystems.net"
+from_security = "security@polarsystems.net"
+account_base_url = "https://account.polarsystems.net"
+
+# The dashboard's link to PolarBot: enable only after PolarBot 0.7.0 is released. Also needs the bot unit's
+# drop-in (see the polarweb page of the docs).
+# [bot]
+# socket = "/run/polarbot/web.sock"
+
+# PolarManager: needs the client `web` in /etc/polarmanager/config.toml (kind "web", with server_control).
+[manager]
+url = "ws://127.0.0.1:8080/v1/ws"
+client_name = "web"
+can_control = true
+
+# Linking Discord accounts. Replace client_id with the Application ID of the Discord application
+# "PolarSystems accounts" (Developer Portal, General Information).
+[discord]
+client_id = "000000000000000000"
+redirect_uri = "https://account.polarsystems.net/link/discord/callback"

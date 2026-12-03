@@ -1,0 +1,430 @@
+# PolarSystems installer bootstrap for Windows, release @VERSION@. In PowerShell (started
+# without administrator rights it asks for them and continues in an elevated window):
+#   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm https://get.polarsystems.net/install.ps1 | iex
+#   & ([scriptblock]::Create((irm https://get.polarsystems.net/install.ps1))) --express
+#   powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 --express
+# Downloads the pinned Temurin Java runtime and polarinstall.jar, checks both against the
+# SHA-256 sums written into this script, and runs PolarInstall with this script's arguments.
+# POLARINSTALL_BASE_URL, when set, is the only place release files are taken from.
+#
+# Pure ASCII (Windows PowerShell 5.1 reads irm output and BOM-less files as ANSI). Under iex it
+# never ends the process (that would close the window); run as a file (powershell -File) it ends
+# with exit and PolarInstall's exit status, or 1 when it fails itself. Everything runs inside one
+# script block, so its settings stay out of the caller's session and a failure can simply return.
+#
+# Rendered from install/install.ps1.in by install/render.sh; edit the template, not this file.
+& {
+    $Rest = @($args)
+    # This block's own origin: a file under powershell -File, nothing under iex or
+    # [scriptblock]::Create ($PSCommandPath could be the path of a script that ran iex).
+    $runAsFile = -not [string]::IsNullOrEmpty($MyInvocation.MyCommand.ScriptBlock.File)
+    $ErrorActionPreference = 'Stop'
+    # The 5.1 progress bar makes Invoke-WebRequest many times slower.
+    $ProgressPreference = 'SilentlyContinue'
+
+    $release = '@VERSION@'
+    $site = '@SITE@'
+    $jreVersion = '@JRE_VERSION@'
+    $jreFile = '@JRE_WINDOWS_X64_FILE@'
+    $jreSha256 = '@JRE_WINDOWS_X64_SHA256@'
+    $polarinstallSha256 = '@POLARINSTALL_SHA256@'
+    $sumsText = @'
+@SUMS@
+'@
+
+    if ($env:OS -ne 'Windows_NT') {
+        Write-Host 'This installer is for Windows. On Linux and macOS use install.sh.' -ForegroundColor Red
+        if ($runAsFile) { exit 1 }
+        return
+    }
+    # A run started by the self-elevation below: marked by POLARINSTALL_SELF_ELEVATED=1 (set in
+    # the elevated command text) or, run as a file, by the first argument --self-elevated, which
+    # is not passed on to PolarInstall. Run as a file, the elevated process does not inherit the
+    # environment, so POLARINSTALL_BASE_URL comes next as the two arguments
+    # --polarinstall-base-url <v> (only after --self-elevated, and not passed on either). Two,
+    # not --polarinstall-base-url=<v>: PowerShell splits a dash argument at its first colon.
+    $selfElevated = $env:POLARINSTALL_SELF_ELEVATED -eq '1'
+    $baseUrlMarker = '--polarinstall-base-url'
+    if ($runAsFile -and $Rest.Count -gt 0 -and $Rest[0] -eq '--self-elevated') {
+        $selfElevated = $true
+        $Rest = @($Rest | Select-Object -Skip 1)
+        if ($Rest.Count -gt 1 -and $Rest[0] -eq $baseUrlMarker) {
+            $env:POLARINSTALL_BASE_URL = $Rest[1]
+            $Rest = @($Rest | Select-Object -Skip 2)
+        }
+    }
+    # Release channel (stable, staging, nightly, rawhide): --channel NAME runs the install.ps1 of the release that
+    # <site>/<channel>/VERSION names, with the other arguments. A stable release (no '-' in its tag) is the
+    # stable channel's script, which asks for the channel first on a terminal. countme: the installation's
+    # age bucket (1: under a week, 2: under 4 weeks, 3: under 6 months, 4: older), sent with the pointer request
+    # at most once a week, no identifier; --no-countme or POLARINSTALL_NO_COUNTME=1 turns it off.
+    $chanSite = if ($env:POLARINSTALL_SITE) { $env:POLARINSTALL_SITE } else { $site }
+    $channel = ''
+    $noCountme = $false
+    $kept = @()
+    for ($i = 0; $i -lt $Rest.Count; $i++) {
+        if ($Rest[$i] -eq '--channel' -and $i + 1 -lt $Rest.Count) { $channel = $Rest[$i + 1]; $i++ }
+        elseif ($Rest[$i] -like '--channel=*') { $channel = $Rest[$i].Substring(10) }
+        elseif ($Rest[$i] -eq '--no-countme') { $noCountme = $true }
+        else { $kept += $Rest[$i] }
+    }
+    if ($channel -and @('stable', 'staging', 'nightly', 'rawhide') -notcontains $channel) {
+        Write-Host "unknown channel: $channel (stable, staging, nightly or rawhide)" -ForegroundColor Red
+        if ($runAsFile) { exit 1 }
+        return
+    }
+    $ownChannel = if ($release.Contains('-')) { '' } else { 'stable' }
+    # The first question, on a terminal, from any script (not with --yes, --express, --plan, --uninstall or --help).
+    $quiet = @($kept | Where-Object { @('--yes', '--express', '--plan', '--uninstall', '-h', '--help') -contains $_ })
+    if (-not $channel -and $env:POLARINSTALL_CHANNEL_DONE -ne '1' -and -not $env:POLARINSTALL_BASE_URL -and
+        -not [Console]::IsInputRedirected -and $quiet.Count -eq 0) {
+        $ans = Read-Host 'Release channel: 1) Stable (recommended)  2) Staging (release candidates)  3) Nightly (daily snapshot)  4) Rawhide (every merge, may break) [1]'
+        if (-not $ans -or $ans -eq '1' -or $ans -eq 'stable') { $channel = 'stable' } elseif ($ans -eq '2' -or $ans -eq 'staging') { $channel = 'staging' } elseif ($ans -eq '3' -or $ans -eq 'nightly') { $channel = 'nightly' } elseif ($ans -eq '4' -or $ans -eq 'rawhide') { $channel = 'rawhide' }
+    }
+    if ($channel -and $channel -ne $ownChannel -and $env:POLARINSTALL_CHANNEL_DONE -ne '1') {
+        $query = ''
+        if (-not $noCountme -and -not $env:POLARINSTALL_NO_COUNTME) {
+            $cm = Join-Path $env:LOCALAPPDATA 'polarinstall-countme'
+            $now = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+            $first = $now; $last = 0
+            try {
+                $parts = (Get-Content -LiteralPath $cm -TotalCount 1).Split(' ')
+                $first = [int64]$parts[0]; $last = [int64]$parts[1]
+            } catch { $first = $now; $last = 0 }
+            if ($now - $last -ge 604800) {
+                $age = $now - $first
+                $bucket = if ($age -lt 604800) { 1 } elseif ($age -lt 2419200) { 2 } elseif ($age -lt 15552000) { 3 } else { 4 }
+                $query = "?countme=$bucket"
+                try { [IO.File]::WriteAllText($cm, "$first $now`n") } catch { }
+            }
+        }
+        $tag = ("$(Invoke-RestMethod -UseBasicParsing "$chanSite/$channel/VERSION$query")").Trim()
+        if ($tag -notmatch '^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?|[0-9]{8}-[0-9]+)$') { throw "the $channel channel names no valid release" }
+        if ($tag -ne $release) {
+            $prevDone = $env:POLARINSTALL_CHANNEL_DONE
+            $env:POLARINSTALL_CHANNEL_DONE = '1'
+            $prevName = $env:POLARINSTALL_CHANNEL_NAME
+            $env:POLARINSTALL_CHANNEL_NAME = $channel
+            Write-Host "Using the $channel channel ($tag)"
+            try { & ([scriptblock]::Create((Invoke-RestMethod -UseBasicParsing "$chanSite/$tag/install.ps1"))) @kept }
+            finally { $env:POLARINSTALL_CHANNEL_DONE = $prevDone; $env:POLARINSTALL_CHANNEL_NAME = $prevName }
+            if ($runAsFile) { exit $LASTEXITCODE }
+            return
+        }
+    }
+    $Rest = $kept
+    # The elevated window closes when this ends, so it waits for Enter first. $Status, when
+    # given, becomes $LASTEXITCODE, which the elevated iex command text ends with as its status.
+    function Wait-Close($Status = $null) {
+        if (-not $selfElevated) { return }
+        if ($null -ne $Status) { $global:LASTEXITCODE = $Status }
+        [void](Read-Host 'Press Enter to close')
+    }
+
+    $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+    if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+        if ($selfElevated) {
+            Write-Host 'PolarInstall needs administrator rights, and the administrator window did not get them.' -ForegroundColor Red
+            Wait-Close 1
+            if ($runAsFile) { exit 1 }
+            return
+        }
+        # Ask for administrator rights (UAC) and run the same release in an elevated window.
+        # One argument quoted for the Windows command line.
+        function ConvertTo-ProcessArgument([string]$Value) {
+            '"' + (($Value -replace '(\\*)"', '$1$1\"') -replace '(\\+)$', '$1$1') + '"'
+        }
+        # A PowerShell single-quoted string (PowerShell also takes the typographic quotes).
+        function ConvertTo-PsLiteral([string]$Value) {
+            "'" + ($Value -replace '[''\u2018\u2019\u201A\u201B]', '$0$0') + "'"
+        }
+        if ($runAsFile) {
+            # The same file again, elevated.
+            $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                (ConvertTo-ProcessArgument $MyInvocation.MyCommand.ScriptBlock.File), '--self-elevated')
+            if ($env:POLARINSTALL_BASE_URL) {
+                $argList += @($baseUrlMarker, (ConvertTo-ProcessArgument $env:POLARINSTALL_BASE_URL))
+            }
+            $argList += @($Rest | ForEach-Object { ConvertTo-ProcessArgument $_ })
+        } else {
+            # Under iex there is no file: the elevated window downloads this release's script
+            # again over HTTPS (not a copy in %TEMP%, which a user-level process could swap).
+            # It does not inherit this environment, so POLARINSTALL_BASE_URL goes in the text.
+            $cmd = "[Net.ServicePointManager]::SecurityProtocol='Tls12'; "
+            if ($env:POLARINSTALL_BASE_URL) {
+                $cmd += '$env:POLARINSTALL_BASE_URL=' + (ConvertTo-PsLiteral $env:POLARINSTALL_BASE_URL) + '; '
+            }
+            # That process is ours, not the user's session: it ends with exit and the script's
+            # status, and a failed download is shown (and waits for Enter) before it closes.
+            $cmd += "`$env:POLARINSTALL_SELF_ELEVATED='1'; try { `$ErrorActionPreference='Stop'; & ([scriptblock]::Create((irm '@SITE@/@VERSION@/install.ps1')))"
+            foreach ($a in $Rest) { $cmd += ' ' + (ConvertTo-PsLiteral $a) }
+            $cmd += ' } catch { Write-Host (''polarinstall: '' + $_.Exception.Message) -ForegroundColor Red; [void](Read-Host ''Press Enter to close''); exit 1 }; exit $LASTEXITCODE'
+            $argList = @('-NoProfile', '-EncodedCommand', [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd)))
+        }
+        Write-Host 'PolarInstall needs administrator rights: Windows asks for them now, and PolarInstall continues in the administrator window.'
+        # Process.Start, not Start-Process: Start-Process replaces the Win32Exception that tells
+        # a declined UAC prompt (error 1223) apart with a plain InvalidOperationException.
+        $startInfo = New-Object Diagnostics.ProcessStartInfo
+        $startInfo.FileName = 'powershell.exe'
+        $startInfo.Arguments = $argList -join ' '
+        $startInfo.Verb = 'runas'
+        $startInfo.UseShellExecute = $true
+        try {
+            $child = [Diagnostics.Process]::Start($startInfo)
+            $child.WaitForExit()
+        } catch {
+            $declined = $false
+            $e = $_.Exception
+            while ($null -ne $e) {
+                if ($e -is [ComponentModel.Win32Exception] -and $e.NativeErrorCode -eq 1223) { $declined = $true }
+                $e = $e.InnerException
+            }
+            if ($declined) {
+                Write-Host 'Administrator rights were declined; nothing was changed.' -ForegroundColor Red
+            } else {
+                Write-Host ('polarinstall: could not open an administrator window: ' + $_.Exception.Message) -ForegroundColor Red
+            }
+            if ($runAsFile) { exit 1 }
+            return
+        }
+        Write-Host ('The administrator window has closed (status {0}).' -f $child.ExitCode)
+        if ($runAsFile) { exit $child.ExitCode }
+        return
+    }
+    if (-not [Environment]::Is64BitOperatingSystem) {
+        Write-Host 'PolarInstall needs 64-bit Windows.' -ForegroundColor Red
+        Wait-Close 1
+        if ($runAsFile) { exit 1 }
+        return
+    }
+
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+    # Downloads $Url to $Dest; file:// URLs are copied (used by tests).
+    function Get-Url([string]$Url, [string]$Dest) {
+        $uri = [Uri]$Url
+        if ($uri.IsFile) {
+            Copy-Item -LiteralPath $uri.LocalPath -Destination $Dest -Force
+        } else {
+            Invoke-WebRequest -Uri $uri -OutFile $Dest -UseBasicParsing
+        }
+    }
+    function Get-Sha256([string]$Path) {
+        (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash.ToLowerInvariant()
+    }
+    # A new temporary path in $Dir ending in $Suffix.
+    function Get-TempPath([string]$Dir, [string]$Suffix) {
+        Join-Path $Dir ('tmp-' + [Guid]::NewGuid().ToString('N') + $Suffix)
+    }
+
+    # The cache. Everything in it runs elevated, so it is an administrators-only directory: owned
+    # by Administrators with a protected DACL granting only SYSTEM and Administrators. It is
+    # checked on every run and, if anything about it is off, deleted and rebuilt. Downloads are
+    # verified and run from inside it, so no unprivileged process can swap a file in between.
+    $sidSystem = 'S-1-5-18'
+    $sidAdmins = 'S-1-5-32-544'
+    function Get-AdminOnlySecurity {
+        $sec = New-Object Security.AccessControl.DirectorySecurity
+        $sec.SetAccessRuleProtection($true, $false)
+        foreach ($sid in @($sidSystem, $sidAdmins)) {
+            $rule = New-Object Security.AccessControl.FileSystemAccessRule(
+                (New-Object Security.Principal.SecurityIdentifier($sid)),
+                [Security.AccessControl.FileSystemRights]::FullControl,
+                [Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit',
+                [Security.AccessControl.PropagationFlags]::None,
+                [Security.AccessControl.AccessControlType]::Allow)
+            $sec.AddAccessRule($rule)
+        }
+        return $sec
+    }
+    # True when $Path is a directory (not a junction or link) owned by Administrators or SYSTEM
+    # whose protected DACL allows nobody but SYSTEM and Administrators.
+    function Test-AdminOnlyDirectory([string]$Path) {
+        $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+        if (-not ($item -is [IO.DirectoryInfo])) { return $false }
+        if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { return $false }
+        $acl = Get-Acl -LiteralPath $Path
+        $owner = $acl.GetOwner([Security.Principal.SecurityIdentifier]).Value
+        if ($owner -ne $sidAdmins -and $owner -ne $sidSystem) { return $false }
+        if (-not $acl.AreAccessRulesProtected) { return $false }
+        foreach ($r in $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])) {
+            if ($r.AccessControlType -ne [Security.AccessControl.AccessControlType]::Allow) { continue }
+            $sid = $r.IdentityReference.Value
+            if ($sid -ne $sidSystem -and $sid -ne $sidAdmins) { return $false }
+        }
+        return $true
+    }
+    # Deletes a file or directory tree without following a junction or link inside it (a link
+    # is removed as a link; Remove-Item -Recurse in 5.1 can walk into a junction's target).
+    function Invoke-DeleteItem([IO.FileSystemInfo]$Item) {
+        $Item.Refresh()
+        $isLink = ($Item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0
+        if (-not $isLink -and ($Item.Attributes -band [IO.FileAttributes]::ReadOnly) -ne 0) {
+            $Item.Attributes = [IO.FileAttributes]([int]$Item.Attributes -band (-bnot [int][IO.FileAttributes]::ReadOnly))
+        }
+        if ($Item -is [IO.DirectoryInfo]) {
+            if (-not $isLink) {
+                foreach ($child in @(Get-ChildItem -LiteralPath $Item.FullName -Force)) { Invoke-DeleteItem $child }
+            }
+            [IO.Directory]::Delete($Item.FullName, $false)
+        } else {
+            [IO.File]::Delete($Item.FullName)
+        }
+    }
+    # True when $Err (or an exception it wraps) is an access-denied error.
+    function Test-AccessDenied($Err) {
+        $e = $Err
+        while ($null -ne $e) {
+            if ($e -is [UnauthorizedAccessException] -or $e -is [Security.AccessControl.PrivilegeNotHeldException]) { return $true }
+            $e = $e.InnerException
+        }
+        return $false
+    }
+    function Initialize-AdminOnlyDirectory([string]$Path) {
+        $foreign = '{0} was created by another account; remove it and run again' -f $Path
+        $denied = '{0} cannot be read or removed by Administrators (its permissions deny it); remove it and run again' -f $Path
+        try {
+            if (Test-AdminOnlyDirectory $Path) { return }
+            $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+            if ($null -ne $item) {
+                Write-Host ('Removing {0}: it is not an administrators-only directory' -f $Path)
+                Invoke-DeleteItem $item
+            }
+        } catch {
+            if (Test-AccessDenied $_.Exception) { throw $denied }
+            throw
+        }
+        # Created with the protected DACL and owner Administrators already in place, so nothing
+        # can slip in before them. CreateDirectory silently reuses a directory that another
+        # account created after the removal above, so the result must be new: empty, not a link,
+        # and owned by Administrators or SYSTEM. Only then are owner and DACL set again.
+        $sec = Get-AdminOnlySecurity
+        $sec.SetOwner((New-Object Security.Principal.SecurityIdentifier($sidAdmins)))
+        try {
+            [void][IO.Directory]::CreateDirectory($Path, $sec)
+            $item = Get-Item -LiteralPath $Path -Force
+            if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw $foreign }
+            $owner = (Get-Acl -LiteralPath $Path).GetOwner([Security.Principal.SecurityIdentifier]).Value
+            if ($owner -ne $sidAdmins -and $owner -ne $sidSystem) { throw $foreign }
+            if (@(Get-ChildItem -LiteralPath $Path -Force).Count -ne 0) { throw $foreign }
+        } catch {
+            if (Test-AccessDenied $_.Exception) { throw $denied }
+            throw
+        }
+        $ErrorActionPreference = 'Continue'
+        $out = & icacls.exe $Path /setowner "*$sidAdmins" 2>&1
+        if ($LASTEXITCODE -ne 0) { throw ('icacls {0} failed: {1}' -f $Path, (($out | ForEach-Object { "$_" }) -join ' ')) }
+        $ErrorActionPreference = 'Stop'
+        Set-Acl -LiteralPath $Path -AclObject (Get-AdminOnlySecurity)
+        if (-not (Test-AdminOnlyDirectory $Path)) { throw ('could not make {0} an administrators-only directory' -f $Path) }
+    }
+
+    $root = Join-Path $env:ProgramData 'PolarInstall'
+    $cache = Join-Path $root $jreVersion
+    $jreDir = Join-Path $cache ($jreVersion + '-jre')
+    $marker = Join-Path $cache 'jre.sha256'
+    $java = Join-Path $jreDir 'bin\java.exe'
+    $jar = Join-Path $root 'polarinstall.jar'
+    $sums = Join-Path $root 'SHA256SUMS'
+    $temps = New-Object System.Collections.ArrayList
+    $rootReady = $false
+    $failed = $false
+
+    try {
+        Initialize-AdminOnlyDirectory $root
+        $rootReady = $true
+
+        # The Java runtime: cached per version, reused while its marker holds the pinned hash.
+        $cached = (Test-Path -LiteralPath $java -PathType Leaf) -and (Test-Path -LiteralPath $marker -PathType Leaf) -and
+            ((Get-Content -LiteralPath $marker -TotalCount 1) -eq $jreSha256)
+        if ($cached) {
+            Write-Host "Using the Java runtime in $jreDir"
+        } else {
+            $url = "$chanSite/jre/$jreFile"
+            [void](New-Item -ItemType Directory -Path $cache -Force)
+            foreach ($p in @($jreDir, $marker)) {
+                if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
+            }
+            # Expand-Archive in 5.1 only accepts a .zip file name.
+            $zip = Get-TempPath $cache '.zip'
+            [void]$temps.Add($zip)
+            Write-Host "Downloading the Java runtime (Temurin $jreVersion, about 50 MB)..."
+            Get-Url $url $zip
+            if ((Get-Sha256 $zip) -ne $jreSha256) { throw "checksum mismatch for $jreFile" }
+            $extract = Get-TempPath $cache ''
+            [void]$temps.Add($extract)
+            Expand-Archive -LiteralPath $zip -DestinationPath $extract -Force
+            $unpacked = Join-Path $extract ($jreVersion + '-jre')
+            if (-not (Test-Path -LiteralPath $unpacked -PathType Container)) {
+                throw "$jreFile has no $jreVersion-jre directory"
+            }
+            Move-Item -LiteralPath $unpacked -Destination $jreDir
+            if (-not (Test-Path -LiteralPath $java -PathType Leaf)) { throw "no java at $java" }
+            # Written last: a marker means a complete, verified runtime.
+            [IO.File]::WriteAllText($marker, $jreSha256 + "`n")
+        }
+
+        # polarinstall.jar: kept next to the runtime cache, checked on every run.
+        if (-not ((Test-Path -LiteralPath $jar -PathType Leaf) -and ((Get-Sha256 $jar) -eq $polarinstallSha256))) {
+            if ($env:POLARINSTALL_BASE_URL) {
+                $bases = @($env:POLARINSTALL_BASE_URL)
+            } else {
+                $bases = @("$chanSite/$release")
+            }
+            $tmpJar = Get-TempPath $root '.jar'
+            [void]$temps.Add($tmpJar)
+            $got = ''
+            foreach ($base in $bases) {
+                $base = $base.TrimEnd('/')
+                Write-Host "Downloading polarinstall.jar from $base"
+                try {
+                    Get-Url "$base/polarinstall.jar" $tmpJar
+                } catch {
+                    Write-Host ("  " + $_.Exception.Message)
+                    continue
+                }
+                if ((Get-Sha256 $tmpJar) -eq $polarinstallSha256) { $got = 'ok'; break }
+                $got = 'mismatch'
+                Write-Host "checksum mismatch for polarinstall.jar from $base"
+            }
+            if ($got -eq 'mismatch') { throw 'checksum mismatch for polarinstall.jar' }
+            if ($got -ne 'ok') { throw "could not download polarinstall.jar for $release" }
+            Move-Item -LiteralPath $tmpJar -Destination $jar -Force
+        }
+
+        # The release's checksums, for PolarInstall to check everything else it downloads.
+        $tmpSums = Get-TempPath $root '.txt'
+        [void]$temps.Add($tmpSums)
+        [IO.File]::WriteAllText($tmpSums, $sumsText + "`n")
+        Move-Item -LiteralPath $tmpSums -Destination $sums -Force
+    } catch {
+        Write-Host ('polarinstall: ' + $_.Exception.Message) -ForegroundColor Red
+        $failed = $true
+    } finally {
+        foreach ($p in $temps) {
+            if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue }
+        }
+        # Cache directories a failed first download left empty (never a root that was refused).
+        foreach ($d in @(if ($rootReady) { $cache, $root })) {
+            if ((Test-Path -LiteralPath $d -PathType Container) -and -not (Get-ChildItem -LiteralPath $d -Force)) {
+                Remove-Item -LiteralPath $d -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+    if ($failed) {
+        Wait-Close 1
+        if ($runAsFile) { exit 1 }
+        return
+    }
+
+    # Native stderr must not turn into terminating errors.
+    $ErrorActionPreference = 'Continue'
+    # PolarInstall downloads the rest of the release from the same place as this script does.
+    $prevBase = $env:POLARINSTALL_BASE_URL
+    if (-not $prevBase) { $env:POLARINSTALL_BASE_URL = "$chanSite/$release" }
+    $recChannel = if ($channel) { $channel } elseif ($env:POLARINSTALL_CHANNEL_NAME) { $env:POLARINSTALL_CHANNEL_NAME } elseif ($release -match '^v?[0-9]{8}-') { 'rawhide' } elseif ($release -match '-beta\.') { 'nightly' } elseif ($release.Contains('-')) { 'staging' } else { 'stable' }
+    try { & $java -jar $jar --release $release --sums $sums --channel $recChannel --site $chanSite @Rest }
+    finally { $env:POLARINSTALL_BASE_URL = $prevBase }
+    Wait-Close
+    if ($runAsFile) { exit $LASTEXITCODE }
+} @args

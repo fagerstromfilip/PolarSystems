@@ -1,0 +1,15 @@
+target/
+/legacy
+*.db
+*.db-*
+/config.toml
+.env*
+
+# Hash lists (NCMEC etc.) must never be committed.
+*.hashlist
+hashlists/
+__pycache__/
+/build
+/kt/*/build
+/.gradle
+/.kotlin

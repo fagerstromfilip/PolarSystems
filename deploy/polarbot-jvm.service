@@ -1,0 +1,74 @@
+# PolarBot systemd unit (Linux, tier 1). Installed by deploy/install.sh.
+[Unit]
+Description=PolarBot Discord bot
+# Stop restarting after 5 failed starts within 10 min (needs `systemctl reset-failed polarbot`).
+StartLimitIntervalSec=600
+StartLimitBurst=5
+Documentation=https://github.com/fagerstromfilip/PolarSystems
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/java -Djdk.lang.Process.launchMechanism=VFORK -XX:+UseSerialGC -Xss512k -XX:MaxRAMPercentage=50 -Djava.awt.headless=true -jar /opt/polarbot/polarbot.jar --config /etc/polarbot/config.toml
+# Token is encrypted at rest with the host key (systemd-creds) and only
+# decrypted into this service's private credentials directory.
+LoadCredentialEncrypted=discord_token:/etc/polarbot/discord_token.cred
+# OAuth (command visibility): the application's client secret and a random
+# 32-byte key (hex) for the OAuth state HMAC and refresh-token encryption.
+LoadCredentialEncrypted=discord_client_secret:/etc/polarbot/discord_client_secret.cred
+LoadCredentialEncrypted=oauth_key:/etc/polarbot/oauth_key.cred
+# Dashboard internal API (only with [internal_api] socket in the config): a shared HMAC key, the socket's
+# directory and the group polarweb is in. Uncomment all three together and set `socket_group = "polarweb-bot"`
+# under [internal_api] (the bot hands the socket to that group and does not start the API if it cannot).
+#LoadCredentialEncrypted=bot_api_key:/etc/polarbot/bot_api_key.cred
+#RuntimeDirectory=polarbot
+#SupplementaryGroups=polarweb-bot
+Restart=on-failure
+RestartSec=5
+# Exit status 78 (EX_CONFIG) = a configuration problem a restart cannot fix,
+# e.g. privileged intents disabled in the Developer Portal (gateway close 4014).
+RestartPreventExitStatus=78
+TimeoutStopSec=15
+
+# Identity and files
+DynamicUser=yes
+StateDirectory=polarbot
+StateDirectoryMode=0700
+UMask=0077
+
+# Hardening
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+# Resources
+MemoryMax=1G
+TasksMax=512
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

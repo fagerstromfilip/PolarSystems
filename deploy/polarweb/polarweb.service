@@ -1,0 +1,73 @@
+# polarweb systemd unit: the account site, the dashboard and the docs search (production, port 8790).
+# Installed by deploy/polarweb/install.sh, which leaves out the LoadCredentialEncrypted= lines of credentials
+# that do not exist (the optional ones: bot_api_key, manager_token, discord_client_secret).
+[Unit]
+Description=polarweb (accounts, dashboard, docs search)
+StartLimitIntervalSec=600
+StartLimitBurst=5
+Documentation=https://github.com/fagerstromfilip/PolarSystems
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/java -Djdk.lang.Process.launchMechanism=VFORK -XX:+UseSerialGC -Xss512k -XX:MaxRAMPercentage=50 -Djava.awt.headless=true -jar /opt/polarweb/polarweb.jar --config /etc/polarweb/config.toml
+# Secrets: encrypted at rest with the host key (systemd-creds), decrypted only into this service's private
+# credentials directory. The names are the ones polarweb reads.
+LoadCredentialEncrypted=session_key:/etc/polarweb/session_key.cred
+LoadCredentialEncrypted=device_key:/etc/polarweb/device_key.cred
+LoadCredentialEncrypted=audit_key:/etc/polarweb/audit_key.cred
+LoadCredentialEncrypted=pepper:/etc/polarweb/pepper.cred
+LoadCredentialEncrypted=totp_key:/etc/polarweb/totp_key.cred
+LoadCredentialEncrypted=bot_api_key:/etc/polarweb/bot_api_key.cred
+LoadCredentialEncrypted=manager_token:/etc/polarweb/manager_token.cred
+LoadCredentialEncrypted=discord_client_secret:/etc/polarweb/discord_client_secret.cred
+Restart=on-failure
+RestartSec=5
+# Exit status 78 (EX_CONFIG): a configuration or secret problem a restart cannot fix.
+RestartPreventExitStatus=78
+TimeoutStopSec=15
+
+# Identity and files: a static user (the bot's internal-API socket is handed to the group polarweb-bot).
+User=polarweb
+Group=polarweb
+SupplementaryGroups=polarweb-bot
+StateDirectory=polarweb
+StateDirectoryMode=0700
+UMask=0077
+
+# Hardening (as the bot's unit). No MemoryDenyWriteExecute: the JVM's JIT needs writable-executable memory.
+# No PrivateUsers: the supplementary group must stay visible.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+# Resources
+MemoryMax=1G
+TasksMax=512
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

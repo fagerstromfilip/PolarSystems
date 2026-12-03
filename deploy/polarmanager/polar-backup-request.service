@@ -1,0 +1,23 @@
+# Runs the backup helper when PolarManager drops a request into /var/lib/polarmanager/backup/ (started by polar-backup-request.path).
+# Root helper: deploy/polarmanager/polar-backup (installed by install-backup-helper.sh). Archives: /var/backups/polarsystems.
+[Unit]
+Description=Back up or restore on request from PolarManager (polarmanager backup now|restore)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/polarsystems/polar-backup requests
+RuntimeDirectory=polar-backup
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+TimeoutStartSec=4h
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictRealtime=yes
+LockPersonality=yes

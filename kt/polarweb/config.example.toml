@@ -1,0 +1,56 @@
+# polarweb example configuration. Unknown keys are errors. Secrets never go here:
+# they come from systemd credentials ($CREDENTIALS_DIRECTORY/<name>).
+
+[server]
+bind = "127.0.0.1:8090"          # must be a loopback address
+data_dir = "/var/lib/polarweb"
+testing = false                  # a testing site must keep manager.can_control = false
+# theme_domain = ".example.net"   # Domain of the theme cookie, so sibling sites can read it; default: this host only
+# docs_index = "/var/lib/polarweb/search-index.json"   # the docs build's search index; needs hosts.docs
+
+[hosts]
+account = "account.polarsystems.net"
+dash = "dash.polarsystems.net"
+# docs = "docs.polarsystems.net"
+
+[mail]
+smtp_host = "127.0.0.1"
+smtp_port = 25
+from_noreply = "noreply@polarsystems.net"
+from_security = "security@polarsystems.net"
+account_base_url = "https://account.polarsystems.net"
+
+# [bot]
+# socket = "/run/polarbot/web.sock"
+
+# [manager]
+# url = "ws://127.0.0.1:8080/v1/ws"
+# client_name = "polarweb"
+# can_control = false
+
+# [discord]
+# client_id = "000000000000000000"
+# redirect_uri = "https://account.polarsystems.net/link/discord/callback"
+
+# Tuning (all optional; the values shown are the recommended defaults, ranges in docs/config-polarweb.md).
+# [sessions]
+# idle_hours = 12            # no activity this long ends a sign-in
+# total_days = 30            # a sign-in ends this long after it started
+# step_up_minutes = 10       # how long a fresh second-factor check unlocks sensitive actions
+# handoff_secs = 60          # account-to-dashboard handoff lifetime
+# [signin]
+# email_code_minutes = 15    # emailed code lifetime
+# untrusted_free_fails = 5   # failures from an unknown device before backoff
+# device_free_fails = 10     # failures on a trusted device before it is locked
+# device_lock_minutes = 15   # lock length for a trusted device
+# max_devices = 20           # trusted devices per account
+# device_days = 400          # a trusted device unused this long is forgotten
+# lock_mail_minutes = 60     # at most one lockout email per account in this time
+# [password]
+# min_length = 12            # shortest accepted password (12 or more)
+# pwned_timeout_secs = 2     # breached-password lookup timeout
+# [retention]
+# unverified_days = 7        # unverified accounts deleted after
+# signin_days = 30           # ended sign-ins removed after
+# audit_days = 365           # audit log pruned after (365 or more)
+# metrics_days = 90          # hourly metrics pruned after

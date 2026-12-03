@@ -1,0 +1,29 @@
+# Root helper that creates and changes game servers for PolarManager (polarmanager server create|set, Discord /server create|set|icon).
+# Started by polar-game-create.path when PolarManager drops a request into /var/lib/polarmanager/create/.
+# PolarManager itself stays unprivileged: the helper (deploy/games/polar-game-create) validates the request from
+# scratch and runs the install scripts with fixed arguments. Installed by deploy/games/install-create-helper.sh.
+[Unit]
+Description=Create a Polar game server (request from PolarManager)
+Documentation=https://github.com/fagerstromfilip/PolarSystems/blob/main/docs/games.md
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/polarsystems/polar-game-create
+# /run/polar-game-create holds <id>.status, which PolarManager's CLI reads.
+RuntimeDirectory=polar-game-create
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+# /var/lib/polar-game-create (root only) holds the rename journal: an unfinished rename is undone at the next run.
+StateDirectory=polar-game-create
+StateDirectoryMode=0700
+TimeoutStartSec=30min
+# The install scripts need root and the usual system paths; the rest is closed.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictRealtime=yes
+LockPersonality=yes

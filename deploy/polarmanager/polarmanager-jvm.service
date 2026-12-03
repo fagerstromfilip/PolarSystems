@@ -1,0 +1,86 @@
+# PolarManager systemd unit (Linux). Installed by deploy/polarmanager/install.sh.
+# Hardened like deploy/polarbot.service; the differences are marked DIFFERENT below.
+# Game servers are separate units (polar-game@<id>.service) that this service starts, stops
+# and restarts over systemd's D-Bus API. Nothing here ties them together (no BindsTo/PartOf),
+# so restarting or stopping PolarManager never stops a game.
+# PolarManager from its jar (the Kotlin hub, phase 5). Same hardening as polarmanager.service; installed by
+# deploy/polarmanager/install.sh when ./polarmanager.jar is present.
+[Unit]
+Description=PolarManager (game servers, chat relay, cross-platform moderation)
+Documentation=https://github.com/fagerstromfilip/PolarSystems/blob/main/docs/games.md
+# Stop restarting after 5 failed starts within 10 min (needs `systemctl reset-failed polarmanager`).
+StartLimitIntervalSec=600
+StartLimitBurst=5
+Wants=network-online.target
+After=network-online.target dbus.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/java -Djdk.lang.Process.launchMechanism=VFORK -XX:+UseSerialGC -Xss512k -XX:MaxRAMPercentage=50 -jar /opt/polarmanager/polarmanager.jar --config /etc/polarmanager/config.toml
+# Client tokens (one random 32-byte hex token per client: polarbot, mc1, stormworks, ...) are
+# encrypted at rest with systemd-creds and loaded as credentials client_<name>; the RCON
+# password of each Minecraft server as rcon_<id>. install.sh writes those lines to
+#   /etc/systemd/system/polarmanager.service.d/50-credentials.conf
+# so adding a client never needs an edit here. Read them from $CREDENTIALS_DIRECTORY.
+Restart=on-failure
+RestartSec=5
+# Exit status 78 (EX_CONFIG) = a configuration problem a restart cannot fix.
+RestartPreventExitStatus=78
+TimeoutStopSec=15
+
+# Identity and files
+# DIFFERENT: a static system user instead of DynamicUser, because the polkit rule
+# (/etc/polkit-1/rules.d/50-polarmanager.rules) grants rights to the user name
+# "polarmanager", which must resolve the same way every time and for polkitd.
+User=polarmanager
+Group=polarmanager
+# Reads the game servers' logs from the journal (polar-game@*.service).
+SupplementaryGroups=systemd-journal
+StateDirectory=polarmanager polarmanager/create polarmanager/backup
+StateDirectoryMode=0700
+UMask=0077
+
+# Hardening
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+# DIFFERENT: PrivateUsers=no. In a private user namespace the systemd-journal group is
+# unmapped and journal access by group becomes unreliable; the manager also has to appear to
+# polkit and D-Bus with its real IDs. No capabilities are held either way.
+PrivateUsers=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+# AF_UNIX: the system D-Bus socket (/run/dbus/system_bus_socket).
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# DIFFERENT: PolarManager only talks to localhost (its listeners, RCON, the clients). Remote
+# clients come over WireGuard: add that subnet here (IPAddressAllow=10.x.y.0/24) if needed.
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# No MemoryDenyWriteExecute: the JVM's JIT needs writable-executable memory (as polarbot-jvm.service).
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+# Resources
+MemoryMax=512M
+TasksMax=512
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

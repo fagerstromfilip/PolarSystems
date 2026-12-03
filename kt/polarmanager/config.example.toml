@@ -1,0 +1,128 @@
+# PolarManager configuration (/etc/polarmanager/config.toml).
+# Unknown keys are errors. Secrets never go here: every client names the systemd
+# credential that holds its token (convention: `client_<name>`, 64 hex characters, e.g.
+# `openssl rand -hex 32`), or set POLARMANAGER_<CREDENTIAL> in the environment.
+
+[server]
+# Loopback only; anything remote goes over WireGuard (then set allow_non_loopback = true).
+# Port 8080 is PolarScript's HTTP_PORT (the Stormworks shim shares this listener).
+bind = "127.0.0.1:8080"
+heartbeat_secs = 30
+max_connections = 32
+
+[database]
+path = "/var/lib/polarmanager/polarmanager.db"
+
+[log]
+level = "info"
+json = false
+
+[scan]
+# Relayed chat scoring at least this (0-100) is blocked and reported to the bot.
+block_threshold = 70
+block_adult_links = true
+# PolarBot's threat-list cache (read-only); leave out to use only the built-in rules.
+# threatlist_dir = "/var/lib/polarbot/threatlists"
+refresh_hours = 6
+
+[[clients]]
+name = "polarbot"
+kind = "bot"
+capabilities = ["chat", "moderate", "link_confirm", "ranks", "server_control", "console", "server_read"]
+token_credential = "client_polarbot"
+
+[[clients]]
+name = "mc1"
+kind = "polarcraft"
+game = "mc1"
+capabilities = ["chat", "presence", "moderate", "link_request", "server_status", "console_host"]
+token_credential = "client_mc1"
+# PolarCraft reads the same token from /srv/polar-games/mc1/polarmanager.token.
+
+[[clients]]
+name = "stormworks"
+kind = "polarscript"
+game = "stormworks"
+capabilities = ["chat", "presence", "moderate", "link_request", "server_status", "console_host"]
+token_credential = "client_stormworks"
+# PolarScript polls; keep its budget small.
+rate_per_sec = 5
+rate_burst = 40
+
+## PolarWeb (the website backend). Uncomment to enable; capabilities are exactly these (anything
+## else is a config error). It can list games, read their status and logs (secrets masked),
+## confirm and remove links, and start/stop/restart servers. It has no console and no chat.
+## A staging site gets "web-testing": the same without server_control, and only for the Discord ids it lists.
+#[[clients]]
+#name = "web"
+#kind = "web"
+#capabilities = ["server_read", "server_control", "link_confirm", "link_remove"]
+#token_credential = "client_web"
+#rate_per_sec = 10
+#rate_burst = 40
+#
+#[[clients]]
+#name = "web-testing"
+#kind = "web"
+## A -testing web client is limited to these Discord ids (required):
+#allowed_discord_ids = [100000000000000000]   # your Discord user id
+#capabilities = ["server_read", "link_confirm", "link_remove"]
+#token_credential = "client_web_testing"
+#rate_per_sec = 10
+#rate_burst = 40
+
+[[games]]
+id = "mc1"
+kind = "minecraft"
+# unit = "polar-game@mc1.service"   # the default
+auto_restart = true
+[games.health]
+kind = "tcp"            # none | tcp | heartbeat
+port = 25565
+interval_secs = 30
+failures_before_restart = 3
+startup_grace_secs = 300
+[games.restart_limit]
+max = 3
+window_secs = 3600
+
+[[games]]
+id = "stormworks"
+kind = "stormworks"
+auto_restart = true
+# Discord ranks (from the bot's ranks_update) served as PolarScript admins.
+admin_ranks = ["admin"]
+[games.health]
+kind = "heartbeat"      # PolarScript polls at least every max_silence_secs
+max_silence_secs = 180
+startup_grace_secs = 600
+
+# Tuning (all optional; the values shown are the recommended defaults, ranges in docs/config-polarmanager.md).
+# [retention]
+# days = 180                 # moderation history and audit log are kept this long
+# [backup]
+# keep = 5                    # daily backups kept per target (1..100); `polarmanager backup list`
+# dir = "/srv/polar-backups"   # where archives go (root-owned); chosen at install: the disk with the most free space
+# reserve_gb = 0               # free space to leave (0 = the bigger of 10 % of the disk and 5 GB); a backup that would not leave it is skipped
+# max_total = 25               # all archives together use at most this % of their disk (oldest go first, the newest per target stays)
+# [links]
+# code_ttl_secs = 300        # a link code is valid this long
+# fails_per_user = 5         # wrong link codes per Discord user within the window
+# fail_window_secs = 600     # window for counting wrong link codes
+# [limits]
+# hello_timeout_secs = 10    # a WebSocket client must authenticate within this long
+# auth_fail_delay_ms = 250   # pause before answering a failed authentication (250 or more)
+# max_bad_frames = 20        # malformed frames tolerated before a client is dropped
+# session_buffer = 256       # outbound buffer per WebSocket client
+# queue_cap = 256            # queued commands per PolarScript client
+# queue_idle_secs = 300      # a PolarScript client not polling this long is gone
+# max_query_bytes = 8192     # longest Stormworks shim query
+# max_events = 32            # most events per Stormworks shim batch
+# max_reply_lines = 32       # most commands per Stormworks poll reply
+# journal_concurrency = 3    # most journalctl processes at once
+# [scan]   (join the existing [scan] table)
+# max_list_bytes = 67108864  # largest threat-list file read
+
+# Pairing with PolarBots (`sudo polarmanager link bot`): how many Discord servers may be linked at once (1 to 64).
+# [pairing]
+# max_guilds = 8

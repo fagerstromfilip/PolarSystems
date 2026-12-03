@@ -1,0 +1,42 @@
+[
+  {
+    "checksum_hex": "56b09fe94bbad74a5b12b50f78627a4859f1d8a11b9aa602b8815128c7417fa8ef366eb2cc076a85e7b68005878c6ea8",
+    "description": "core",
+    "version": 1
+  },
+  {
+    "checksum_hex": "15efb3323d8ca9934c2f18a4ef11b120f2883d19e955c88e13a3460fdd6958f5bc53fb95d62bb1a2e403b3b96ee586a0",
+    "description": "scanner",
+    "version": 2
+  },
+  {
+    "checksum_hex": "0920597bf80bcf331b95a11592958285b41172db737789239f7269526831b8e4cd00377918f71bfa01af5b97c644011e",
+    "description": "logging",
+    "version": 3
+  },
+  {
+    "checksum_hex": "4471cf5540d0ef40212e149009e0f54b57d6d67ca18ac6bddc3f4cff6f07776e41c28fa498685083b7f94a26555ca7de",
+    "description": "oauth",
+    "version": 4
+  },
+  {
+    "checksum_hex": "df01217f7141ad262ad296b4e7fd84b394ab79ac65280d71118f89b672e177f3e62a00ce77110def7461f140af06373d",
+    "description": "bot meta",
+    "version": 5
+  },
+  {
+    "checksum_hex": "763997a41bf7cd5cf08ba740f9ce91acd05ea668f9161e29f792bbff0f0284c880a9813ee5f11c22832ccc95bac10d60",
+    "description": "scan stats",
+    "version": 6
+  },
+  {
+    "checksum_hex": "9c6bd42bc59659143d88fc65f7cf265039d715f78a7fea602844ac281200a5387b6783a6d5bad2a80533b63937aca992",
+    "description": "nsfw links",
+    "version": 7
+  },
+  {
+    "checksum_hex": "138c9faeb0a8702a0818b6fd8b1e4d6cae77094a1bd9f389243fd20160e13a1181ce86d8c7b30e90a0e8904b73aed3a0",
+    "description": "announcements channel",
+    "version": 8
+  }
+]

@@ -1,0 +1,116 @@
+# Polar game server template unit (Linux). Installed by deploy/games/install-units.sh as
+# /etc/systemd/system/polar-game@.service. One instance per game server:
+#   polar-game@mc1.service         Paper (Java 25)
+#   polar-game@stormworks.service  Stormworks dedicated server under Wine
+# Each instance is configured by /etc/polar-games/<id>.env (see minecraft.env.example and
+# stormworks.env.example) and keeps all of its files in /srv/polar-games/<id>.
+# Settings systemd cannot read from an env file (MemoryMax, TimeoutStopSec, the Wine
+# relaxations) are written by `polar-game-apply <id>` as a drop-in:
+#   /etc/systemd/system/polar-game@<id>.service.d/10-polar-game.conf
+# PolarManager starts/stops/restarts these units over D-Bus (deploy/polarmanager/); they are
+# independent of polarmanager.service, so restarting the manager never stops a game.
+[Unit]
+Description=Polar game server %i
+Documentation=https://github.com/fagerstromfilip/PolarSystems/blob/main/docs/games.md
+Wants=network-online.target
+After=network-online.target
+# Fail loudly (instead of silently skipping) when the instance has no configuration.
+AssertPathExists=/etc/polar-games/%i.env
+# Stop restarting after 3 failed starts within 15 min. A crash loop needs a human:
+#   sudo systemctl reset-failed polar-game@<id>; sudo systemctl start polar-game@<id>
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=polargame
+Group=polargame
+# Defaults first; the env file may override them.
+Environment=HOME=/srv/polar-games/%i
+Environment=STOP_SIGNAL=SIGTERM
+Environment=STOP_WAIT=150
+EnvironmentFile=/etc/polar-games/%i.env
+# The launcher checks that WORKDIR (and WINEPREFIX, if set) lie inside /srv/polar-games/%i,
+# starts Xvfb when XVFB=1, then execs START so the game itself is the main process.
+ExecStart=/usr/local/lib/polar-games/polar-game-run %i
+# Graceful stop: STOP_COMMAND if set, else STOP_SIGNAL to the main process; waits up to
+# STOP_WAIT seconds. Whatever is left afterwards gets SIGTERM, then SIGKILL after
+# TimeoutStopSec (KillMode=control-group, so wineserver and Xvfb are stopped too).
+#   Paper: SIGTERM runs its shutdown hook, which saves all worlds and exits.
+#   Wine:  SIGINT is delivered to the Windows console program as Ctrl+C.
+ExecStop=/usr/local/lib/polar-games/polar-game-stop %i
+KillMode=control-group
+KillSignal=SIGTERM
+TimeoutStartSec=300
+TimeoutStopSec=180
+# Java exits with 128+signal after a handled SIGTERM/SIGINT; that is a clean stop.
+SuccessExitStatus=130 143
+Restart=on-failure
+RestartSec=15
+# Exit status 78 (EX_CONFIG) from the launcher = broken env file; restarting cannot fix it.
+RestartPreventExitStatus=78
+
+# Console: none. Minecraft is controlled through PolarCraft or RCON (127.0.0.1 only),
+# Stormworks through PolarScript. Output goes to the journal:
+#   journalctl -u polar-game@<id> -f
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=polar-game-%i
+
+# Files: the whole system is read-only, /home is invisible, and /srv/polar-games is an empty
+# read-only tmpfs into which only this instance's own directory is bind-mounted writable.
+# Instances therefore cannot read or write each other's data (e.g. mc1's RCON password).
+UMask=0027
+ProtectSystem=strict
+ProtectHome=yes
+TemporaryFileSystem=/srv/polar-games:ro
+BindPaths=/srv/polar-games/%i
+PrivateTmp=yes
+PrivateDevices=yes
+
+# Hardening (same as polarbot.service except where noted)
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateUsers=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+# RELAXED: ProcSubset=pid is NOT set. The JVM and Wine read /proc/cpuinfo, /proc/meminfo
+# and /proc/stat (CPU features, memory size, Paper's spark profiler); hiding them breaks both.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# RELAXED: the JVM's JIT compiler and Wine both need writable+executable memory.
+MemoryDenyWriteExecute=no
+# RELAXED: RemoveIPC=no because all instances share the polargame user; RemoveIPC=yes would
+# delete another running instance's shared memory whenever one instance stops.
+RemoveIPC=no
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+# RELAXED vs PolarBot: @resources stays allowed. The JVM raises its file-descriptor limit
+# (setrlimit) and sets thread affinity/priorities; Wine does the same for Windows threads.
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+
+# Resources: always yield to PolarBot/PolarManager (CPUWeight/IOWeight 100, Nice 0) and be
+# the first thing the OOM killer picks. MemoryMax here is only a safety cap; the real value
+# comes from MEMORY_MAX in the env file via polar-game-apply.
+Nice=5
+CPUWeight=50
+IOWeight=50
+OOMScoreAdjust=200
+MemoryMax=8G
+MemorySwapMax=0
+TasksMax=4096
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

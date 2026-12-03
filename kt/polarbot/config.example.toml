@@ -1,0 +1,137 @@
+# PolarBot example configuration.
+#
+# Copy to /etc/polarbot/config.toml (Linux) or
+# %ProgramData%\PolarBot\config.toml (Windows), or pass `--config <path>`.
+#
+# Every section and every key is optional; the values shown are the defaults.
+# Unknown keys are rejected so typos are caught at startup.
+#
+# NEVER put secrets here. Keys named `token`, `secret`, `password` or `api_key`
+# are refused at any level. The Discord bot token is read from:
+#   - Linux: the systemd credential `discord_token`
+#     (`LoadCredential=discord_token:/path/to/file`, read from
+#     `$CREDENTIALS_DIRECTORY/discord_token`), or
+#   - any OS: the environment variable `POLARBOT_DISCORD_TOKEN`.
+
+[discord]
+# Guild (server) ID to register slash commands in instantly during development.
+# Leave unset in production so commands are registered globally.
+# dev_guild_id = 123456789012345678
+
+[database]
+# Path to the SQLite database file. The directory must exist and be writable.
+# Default: /var/lib/polarbot/polarbot.db (Linux),
+#          %ProgramData%\PolarBot\data\polarbot.db (Windows).
+# path = "/var/lib/polarbot/polarbot.db"
+
+[log]
+# Log level or tracing filter directive, e.g. "info", "debug" or
+# "polarbot=debug,info".
+level = "info"
+# Emit logs as JSON lines (for log collectors) instead of human-readable text.
+json = false
+
+[scanner]
+# How often the threat lists are downloaded again, in hours (1 to 720).
+# refresh_hours = 24
+# Largest accepted threat-list download, in bytes (64 MiB; at most 1 GiB). Larger
+# downloads are aborted and the cached list is kept.
+# max_list_bytes = 67108864
+# Threat-list sources (plain domain lists or hosts files). Setting this replaces the
+# defaults below; `threatlists = []` turns threat lists off. `name` must be unique and
+# match [a-z0-9_-]+ (it names the cache file <data_dir>/threatlists/<name>.txt). `url`
+# must be https and must not contain credentials. A download that is empty, an HTML
+# page or otherwise has no valid entries keeps the previously cached list.
+# [[scanner.threatlists]]
+# name = "destroylist"
+# url = "https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt"
+# [[scanner.threatlists]]
+# name = "discord-phishing-links"
+# url = "https://raw.githubusercontent.com/nikolaischunk/discord-phishing-links/main/txt/domain-list.txt"
+# Adult-site domain lists for the separate NSFW-link category (`/scanner nsfw-links`); they
+# never raise the scam score. Same rules as `threatlists`, cached as
+# <data_dir>/adultlists/<name>.txt; `adultlists = []` turns the category off. The default
+# is the StevenBlack/hosts "porn" extension (MIT; sources MIT / CC BY 4.0).
+# [[scanner.adultlists]]
+# name = "stevenblack-porn"
+# url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts"
+
+[web]
+# Local address of the OAuth callback server (nginx proxies the public URL to it).
+# bind = "127.0.0.1:8787"
+# Public base URL; the OAuth redirect URI is <public_url>/oauth/callback.
+# public_url = "https://bot.polarsystems.net"
+
+[internal_api]
+# Unix socket the dashboard (polarweb) talks to; needs the `bot_api_key` credential (at least 32 bytes).
+# Unset: no internal API. systemd's RuntimeDirectory= creates the directory.
+# socket = "/run/polarbot/web.sock"
+# Group that may connect (the dashboard's); the bot gives the socket file to it (mode 0660) and does not start the API if
+# it cannot. The service needs that group, e.g. SupplementaryGroups=polarweb-bot.
+# socket_group = "polarweb-bot"
+
+[manager]
+# PolarManager's WebSocket; set it to turn on /server, /link and the game channels. The token is the credential
+# `polarmanager_token` (deploy/polarmanager/install.sh adds it). Plain ws:// only to this machine, else wss://.
+# url = "ws://127.0.0.1:8080/v1/ws"
+# The bot's client name in PolarManager's [[clients]] (kind "bot").
+# name = "polarbot"
+# With `url`: only these Discord servers use that manager (IDs as strings). Unset: every server without a paired manager of its own.
+# guilds = ["123456789012345678"]
+
+[links]
+# Where PolarManagers dial in to pair (`polarmanager link bot` + `/link polarmanager`) and to run linked. Loopback only: serve
+# `wss://<your bot>/v1/manager` with a TLS reverse proxy in front (deploy/nginx/sites/bot.example.org*.conf). Unset: no pairing.
+# listen = "127.0.0.1:8790"
+
+[dns_health]
+# Alert the bot owner when the server's local DNS resolver (unbound) stops working.
+# Off by default. Every interval_secs the bot asks `resolver` over UDP: at least one
+# canary name must resolve, `dnssec_good_name` must resolve with the AD flag and
+# `dnssec_bad_name` (deliberately mis-signed) must give SERVFAIL. Set the two DNSSEC names
+# to "" to skip those checks. With check_resolved it also alerts when systemd-resolved has
+# switched from `resolver` to its fallback server (Quad9); see docs/dns-health.md.
+# enabled = false
+# resolver = "127.0.0.1:5335"
+# interval_secs = 60               # 10 to 3600
+# timeout_secs = 3                 # 1 to 30, below interval_secs
+# failures_before_alert = 3        # failed checks in a row before the alert (once)
+# successes_before_recovery = 2    # good checks in a row before the "working again" message
+# check_resolved = true           # run `resolvectl status` (no root needed)
+# canary_names = ["example.com", "debian.org"]
+# dnssec_good_name = "sigok.verteiltesysteme.net"
+# dnssec_bad_name = "sigfail.verteiltesysteme.net"
+# Where the alert goes: a DM to notify_user_id (default: the owner of the bot application),
+# or a message in notify_channel_id when set. Discord IDs are not secrets.
+# notify_user_id = 123456789012345678
+# notify_channel_id = 123456789012345678
+
+# Tuning (all optional; the values shown are the recommended defaults, ranges in docs/config-polarbot.md).
+# [runtime]
+# max_concurrent_interactions = 64   # interaction handlers at once
+# max_concurrent_scans = 64          # scans at once
+# autocomplete_timeout_ms = 2500     # autocomplete answers later than this are dropped
+# raw_event_wait_ms = 2000           # wait for a message's raw gateway payload before scanning without it
+# shutdown_timeout_secs = 10         # budget for the shutdown cleanup (systemd gives 15 s)
+# [gif]
+# max_input_bytes = 8388608          # largest image downloaded
+# workers = 2                        # conversions at once
+# queue_wait_secs = 20               # wait for a free worker
+# work_timeout_secs = 45             # longest single conversion
+# download_timeout_secs = 15         # longest image download
+# cooldown_secs = 5                  # minimum time (5 or more) between two GIFs of one user
+# steal_scan = 50                    # recent messages /steal looks through
+# [check]
+# per_window = 5                     # /check uses per user per window (at most 5)
+# window_secs = 60                   # window length (60 or more)
+# [lookup]
+# high_punishments = 3               # punishments in 180 days from which a user rates High
+# new_account_days = 7               # accounts younger than this rate Elevated
+# recent_join_hours = 24             # a join within this long counts as recent...
+# young_account_days = 30            # ...when the account is also younger than this
+# [ocr]
+# concurrency = 1                    # images read at once
+# max_waiting = 4                    # images allowed to wait for a slot
+# queue_wait_secs = 20               # wait for a free slot
+# timeout_secs = 10                  # longest tesseract run
+# max_images = 3                     # images of one message that are read

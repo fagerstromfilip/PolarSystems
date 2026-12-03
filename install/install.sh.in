@@ -1,0 +1,295 @@
+#!/bin/sh
+# PolarSystems installer bootstrap for Linux and macOS, release @VERSION@.
+#   curl -fsSL https://get.polarsystems.net/install.sh | sh
+#   curl -fsSL https://get.polarsystems.net/install.sh | sh -s -- --express
+#   curl -fsSL https://get.polarsystems.net/install.sh | sh -s -- --channel staging
+# Release channels: stable (this script when it is a stable release; recommended for most),
+# staging (release candidates), nightly (a daily snapshot of rawhide) and rawhide (every merge, may break). --channel NAME, or the question
+# asked on a terminal, runs the install.sh of the release that channel points to (<site>/<channel>/VERSION).
+# Downloads the pinned Temurin Java runtime and polarinstall.jar, checks both against the
+# SHA-256 sums written into this script, and runs PolarInstall with this script's arguments.
+# Run it as your normal user; PolarInstall asks for sudo before it changes anything.
+# POLARINSTALL_BASE_URL, when set, is the only place release files are taken from.
+#
+# Rendered from install/install.sh.in by install/render.sh; edit the template, not this file.
+set -eu
+
+RELEASE='@VERSION@'
+SITE='@SITE@'
+JRE_VERSION='@JRE_VERSION@'
+POLARINSTALL_SHA256='@POLARINSTALL_SHA256@'
+
+say() { printf '%s\n' "$*" >&2; }
+die() { say "polarinstall: $*"; exit 1; }
+
+# Temporary files, removed on exit (a successful run replaces this shell with java, after
+# every temporary file is gone).
+pi_tmp_archive=''
+pi_tmp_extract=''
+pi_tmp_file=''
+cleanup() {
+  [ -z "$pi_tmp_archive" ] || rm -f "$pi_tmp_archive"
+  [ -z "$pi_tmp_extract" ] || rm -rf "$pi_tmp_extract"
+  [ -z "$pi_tmp_file" ] || rm -f "$pi_tmp_file"
+  # Cache directories a failed first download left empty.
+  [ -z "${pi_cache:-}" ] || rmdir "$pi_cache" 2>/dev/null || true
+  [ -z "${pi_root:-}" ] || rmdir "$pi_root" 2>/dev/null || true
+}
+
+# untrusted_root: true when the root cache (run as root) holds anything root did not make:
+# an entry not owned by root, an entry other than a symbolic link (whose mode means nothing)
+# writable by group or others, or a root that is not a plain directory.
+untrusted_root() {
+  [ -L "$pi_root" ] || [ ! -d "$pi_root" ] ||
+    [ -n "$(find "$pi_root" \( ! -user 0 -o \( ! -type l \( -perm -020 -o -perm -002 \) \) \) -print | head -n 1)" ]
+}
+
+# fetch URL DEST: download URL to DEST (file:// URLs too, for tests).
+fetch() {
+  if [ "$pi_dl" = curl ]; then
+    case "$1" in
+      https://*) curl -fsSL --proto '=https' --proto-redir '=https' -o "$2" "$1" ;;
+      *) curl -fsSL -o "$2" "$1" ;;
+    esac
+  else
+    case "$1" in
+      file://*) cp "${1#file://}" "$2" ;;
+      https://*) wget -q --https-only -O "$2" "$1" ;;
+      *) wget -q -O "$2" "$1" ;;
+    esac
+  fi
+}
+
+# sha256 FILE: print FILE's SHA-256 in lowercase hex.
+sha256() {
+  if [ "$pi_hash" = sha256sum ]; then
+    sha256sum "$1" | cut -d' ' -f1
+  else
+    shasum -a 256 "$1" | cut -d' ' -f1
+  fi
+}
+
+# os_release_value KEY FILE: KEY's value in the os-release FILE (empty if FILE or KEY is
+# missing), without its surrounding quotes and control characters.
+os_release_value() {
+  [ -r "$2" ] || return 0
+  sed -n "s/^$1=//p" "$2" | head -n 1 | sed -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'\$/\1/" | tr -d '[:cntrl:]'
+}
+
+# The whole script runs from this function, so `curl | sh` has read all of it before anything
+# runs (and a truncated download runs nothing).
+main() {
+  trap cleanup EXIT
+  trap 'exit 1' HUP INT TERM
+
+  # Release channel and countme options: taken out of the arguments (PolarInstall does not know them).
+  pi_site="${POLARINSTALL_SITE:-$SITE}"
+  pi_channel=''
+  pi_nocountme=''
+  pi_n=$#
+  while [ "$pi_n" -gt 0 ]; do
+    pi_a="$1"; shift; pi_n=$((pi_n - 1))
+    case "$pi_a" in
+      --channel) [ "$pi_n" -gt 0 ] || die "--channel needs a value"; pi_channel="$1"; shift; pi_n=$((pi_n - 1)) ;;
+      --channel=*) pi_channel="${pi_a#--channel=}" ;;
+      --no-countme) pi_nocountme=1 ;;
+      *) set -- "$@" "$pi_a" ;;
+    esac
+  done
+  case "$pi_channel" in '' | stable | staging | nightly | rawhide) ;; *) die "unknown channel: $pi_channel (stable, staging, nightly or rawhide)" ;; esac
+  # A stable release (no '-' in its tag) is the stable channel's script; staging, nightly and rawhide
+  # releases are pre-releases. The question is the first thing asked, by any script, whenever there is a terminal
+  # (read from /dev/tty under curl | sh); answering Stable on a pre-release script switches to the stable release.
+  case "$RELEASE" in *-*) pi_own='' ;; *) pi_own=stable ;; esac
+  if [ -z "$pi_channel" ] && [ -z "${POLARINSTALL_CHANNEL_DONE:-}" ] && [ -z "${POLARINSTALL_BASE_URL:-}" ] &&
+    (: </dev/tty) 2>/dev/null; then
+    case " $* " in
+      *" --yes "* | *" --express "* | *" --plan "* | *" --uninstall "* | *" -h "* | *" --help "*) ;;
+      *)
+        printf 'Release channel: 1) Stable (recommended)  2) Staging (release candidates)  3) Nightly (daily snapshot)  4) Rawhide (every merge, may break) [1]: ' >&2
+        read -r pi_ans </dev/tty || pi_ans=''
+        case "$pi_ans" in '' | 1 | stable) pi_channel=stable ;; 2 | staging) pi_channel=staging ;; 3 | nightly) pi_channel=nightly ;; 4 | rawhide) pi_channel=rawhide ;; esac ;;
+    esac
+  fi
+  if [ -n "$pi_channel" ] && [ "$pi_channel" != "$pi_own" ] && [ -z "${POLARINSTALL_CHANNEL_DONE:-}" ]; then
+    # The channel's pointer <site>/<channel>/VERSION names a release tag; that release's own install.sh
+    # (with its checksums baked in) is what runs. The tag is checked strictly before it is used.
+    if command -v curl >/dev/null 2>&1; then pi_dl=curl; elif command -v wget >/dev/null 2>&1; then pi_dl=wget
+    else die "needs curl or wget; install one and run this again"; fi
+    # countme: how old this installation is (1: under a week, 2: under 4 weeks, 3: under 6 months, 4: older),
+    # sent at most once a week with the pointer request. No identifier; --no-countme or POLARINSTALL_NO_COUNTME=1 turns it off.
+    pi_q=''
+    if [ -z "$pi_nocountme" ] && [ -z "${POLARINSTALL_NO_COUNTME:-}" ]; then
+      pi_cm="${XDG_CACHE_HOME:-${HOME:-/nonexistent}/.cache}/polarinstall-countme"
+      pi_now="$(date +%s)"; pi_first="$pi_now"; pi_last=0
+      if [ -r "$pi_cm" ]; then read -r pi_first pi_last <"$pi_cm" || true; fi
+      case "$pi_first$pi_last" in *[!0-9]* | '') pi_first="$pi_now"; pi_last=0 ;; esac
+      if [ $((pi_now - pi_last)) -ge 604800 ]; then
+        pi_age=$((pi_now - pi_first))
+        if [ "$pi_age" -lt 604800 ]; then pi_b=1; elif [ "$pi_age" -lt 2419200 ]; then pi_b=2; elif [ "$pi_age" -lt 15552000 ]; then pi_b=3; else pi_b=4; fi
+        pi_q="?countme=$pi_b"
+        { mkdir -p "$(dirname "$pi_cm")" && printf '%s %s\n' "$pi_first" "$pi_now" >"$pi_cm"; } 2>/dev/null || true
+      fi
+    fi
+    pi_tmp_file="$(mktemp)"
+    fetch "$pi_site/$pi_channel/VERSION$pi_q" "$pi_tmp_file" || die "could not read the $pi_channel channel from $pi_site/$pi_channel/VERSION"
+    pi_tag="$(head -n 1 "$pi_tmp_file" | tr -d '\r')"
+    printf '%s\n' "$pi_tag" | grep -Eq '^v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?|[0-9]{8}-[0-9]+)$' || die "the $pi_channel channel names no valid release"
+    if [ "$pi_tag" = "$RELEASE" ]; then
+      rm -f "$pi_tmp_file"; pi_tmp_file=''
+    else
+      fetch "$pi_site/$pi_tag/install.sh" "$pi_tmp_file" || die "could not download $pi_site/$pi_tag/install.sh"
+      say "Using the $pi_channel channel ($pi_tag)"
+      POLARINSTALL_CHANNEL_DONE=1 POLARINSTALL_CHANNEL_NAME="$pi_channel" sh "$pi_tmp_file" "$@" && pi_rc=0 || pi_rc=$?
+      exit "$pi_rc"
+    fi
+  fi
+
+  # PolarInstall downloads the rest of the release from the same place as this script does.
+  POLARINSTALL_BASE_URL="${POLARINSTALL_BASE_URL:-$pi_site/$RELEASE}"
+  export POLARINSTALL_BASE_URL
+
+  case "$(uname -s)" in
+    Linux) pi_os=linux ;;
+    Darwin) pi_os=mac ;;
+    *) die "unsupported operating system: $(uname -s) (Linux and macOS use install.sh, Windows uses install.ps1)" ;;
+  esac
+  case "$(uname -m)" in
+    x86_64 | amd64) pi_arch=x64 ;;
+    aarch64 | arm64) pi_arch=aarch64 ;;
+    *) die "unsupported CPU: $(uname -m) (supported: x86_64, aarch64/arm64)" ;;
+  esac
+  # An Apple silicon Mac running this shell under Rosetta still gets the native runtime.
+  if [ "$pi_os-$pi_arch" = mac-x64 ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || true)" = 1 ]; then
+    pi_arch=aarch64
+  fi
+  if [ "$pi_os" = linux ]; then
+    # The distribution, read (never sourced) from os-release. Others than Ubuntu, Debian and
+    # Fedora get a warning, not a refusal. POLARINSTALL_OS_RELEASE is a test hook.
+    pi_osr="${POLARINSTALL_OS_RELEASE:-/etc/os-release}"
+    if [ -z "${POLARINSTALL_OS_RELEASE:-}" ] && [ ! -r "$pi_osr" ]; then pi_osr=/usr/lib/os-release; fi
+    pi_distro="$(os_release_value PRETTY_NAME "$pi_osr")"
+    pi_id="$(os_release_value ID "$pi_osr")"
+    pi_id_like="$(os_release_value ID_LIKE "$pi_osr")"
+    [ -n "$pi_distro" ] || pi_distro="${pi_id:-unknown Linux distribution}"
+    printf 'PolarInstall bootstrap: %s (%s)\n' "$pi_distro" "$pi_arch"
+    case " $pi_id $pi_id_like " in
+      *" ubuntu "* | *" debian "* | *" fedora "*) ;;
+      *) say "warning: $pi_distro is not tested (Ubuntu, Debian and Fedora are)" ;;
+    esac
+  fi
+  case "$pi_os-$pi_arch" in
+    linux-x64) pi_jre_file='@JRE_LINUX_X64_FILE@' pi_jre_sha256='@JRE_LINUX_X64_SHA256@' ;;
+    linux-aarch64) pi_jre_file='@JRE_LINUX_AARCH64_FILE@' pi_jre_sha256='@JRE_LINUX_AARCH64_SHA256@' ;;
+    mac-x64) pi_jre_file='@JRE_MAC_X64_FILE@' pi_jre_sha256='@JRE_MAC_X64_SHA256@' ;;
+    mac-aarch64) pi_jre_file='@JRE_MAC_AARCH64_FILE@' pi_jre_sha256='@JRE_MAC_AARCH64_SHA256@' ;;
+  esac
+
+  if command -v curl >/dev/null 2>&1; then pi_dl=curl
+  elif command -v wget >/dev/null 2>&1; then pi_dl=wget
+  else die "needs curl or wget; install one and run this again"
+  fi
+  if command -v sha256sum >/dev/null 2>&1; then pi_hash=sha256sum
+  elif command -v shasum >/dev/null 2>&1; then pi_hash=shasum
+  else die "needs sha256sum or shasum; install one and run this again"
+  fi
+  command -v tar >/dev/null 2>&1 || die "needs tar; install it and run this again"
+
+  # The cache. As root, everything in it is run as root, so it lives in a root-only directory
+  # that is dropped and rebuilt if anything in it is not root's; as a normal user it is the
+  # user's own cache, trusted like the rest of the user's files.
+  pi_tar_opts=''
+  if [ "$(id -u)" = 0 ]; then
+    pi_root=/var/cache/polarinstall
+    if { [ -e "$pi_root" ] || [ -L "$pi_root" ]; } && untrusted_root; then
+      say "Removing $pi_root: it holds files not owned by root or writable by others"
+      rm -rf "$pi_root"
+    fi
+    (umask 077 && mkdir -p "$pi_root")
+    if untrusted_root; then die "could not make $pi_root a root-only directory"; fi
+    # Archive owners and group/other write bits must not carry over into the root cache.
+    pi_tar_opts='--no-same-owner'
+  else
+    pi_root="${XDG_CACHE_HOME:-$HOME/.cache}/polarinstall"
+  fi
+
+  # The Java runtime: cached per version, reused while its marker holds the pinned hash.
+  pi_cache="$pi_root/$JRE_VERSION"
+  pi_jre_dir="$pi_cache/$JRE_VERSION-jre"
+  pi_marker="$pi_cache/jre.sha256"
+  if [ "$pi_os" = mac ]; then pi_java="$pi_jre_dir/Contents/Home/bin/java"; else pi_java="$pi_jre_dir/bin/java"; fi
+  if [ -x "$pi_java" ] && [ -f "$pi_marker" ] && [ "$(cat "$pi_marker")" = "$pi_jre_sha256" ]; then
+    say "Using the Java runtime in $pi_jre_dir"
+  else
+    pi_url="$pi_site/jre/$pi_jre_file"
+    mkdir -p "$pi_cache"
+    rm -rf "$pi_jre_dir" "$pi_marker"
+    pi_tmp_archive="$(mktemp "$pi_cache/jre.tmp.XXXXXX")"
+    say "Downloading the Java runtime (Temurin $JRE_VERSION, about 50 MB)..."
+    fetch "$pi_url" "$pi_tmp_archive" || die "could not download $pi_url"
+    [ "$(sha256 "$pi_tmp_archive")" = "$pi_jre_sha256" ] || die "checksum mismatch for $pi_jre_file"
+    pi_tmp_extract="$(mktemp -d "$pi_cache/extract.tmp.XXXXXX")"
+    # shellcheck disable=SC2086 # pi_tar_opts is empty or one option
+    tar $pi_tar_opts -xzf "$pi_tmp_archive" -C "$pi_tmp_extract" || die "could not unpack $pi_jre_file"
+    [ -z "$pi_tar_opts" ] || chmod -R go-w "$pi_tmp_extract"
+    [ -d "$pi_tmp_extract/$JRE_VERSION-jre" ] || die "$pi_jre_file has no $JRE_VERSION-jre directory"
+    mv "$pi_tmp_extract/$JRE_VERSION-jre" "$pi_jre_dir"
+    [ -x "$pi_java" ] || die "no java at $pi_java"
+    # Written last: a marker means a complete, verified runtime.
+    printf '%s\n' "$pi_jre_sha256" > "$pi_marker"
+    rm -rf "$pi_tmp_archive" "$pi_tmp_extract"
+    pi_tmp_archive='' pi_tmp_extract=''
+  fi
+
+  # polarinstall.jar: kept next to the runtime cache, checked on every run.
+  pi_jar="$pi_root/polarinstall.jar"
+  if [ -f "$pi_jar" ] && [ "$(sha256 "$pi_jar")" = "$POLARINSTALL_SHA256" ]; then
+    :
+  else
+    pi_tmp_file="$(mktemp "$pi_root/polarinstall.jar.tmp.XXXXXX")"
+    pi_got=''
+    for pi_base in "${POLARINSTALL_BASE_URL:-$pi_site/$RELEASE}"; do
+      say "Downloading polarinstall.jar from ${pi_base%/}"
+      if fetch "${pi_base%/}/polarinstall.jar" "$pi_tmp_file"; then
+        if [ "$(sha256 "$pi_tmp_file")" = "$POLARINSTALL_SHA256" ]; then pi_got=ok; break; fi
+        pi_got=mismatch
+        say "checksum mismatch for polarinstall.jar from ${pi_base%/}"
+      fi
+      # POLARINSTALL_BASE_URL turns the fallback off.
+      [ -z "${POLARINSTALL_BASE_URL:-}" ] || break
+    done
+    case "$pi_got" in
+      ok) ;;
+      mismatch) die "checksum mismatch for polarinstall.jar" ;;
+      *) die "could not download polarinstall.jar for $RELEASE" ;;
+    esac
+    mv "$pi_tmp_file" "$pi_jar"
+    pi_tmp_file=''
+  fi
+
+  # The release's checksums, for PolarInstall to check everything else it downloads. A fixed
+  # path (rewritten on every run) because this shell is replaced by java and cannot clean up.
+  pi_sums="$pi_root/SHA256SUMS"
+  pi_tmp_file="$(mktemp "$pi_root/SHA256SUMS.tmp.XXXXXX")"
+  (
+    umask 077
+    cat > "$pi_tmp_file" <<'POLARINSTALL_SUMS'
+@SUMS@
+POLARINSTALL_SUMS
+  )
+  mv "$pi_tmp_file" "$pi_sums"
+  pi_tmp_file=''
+
+  # `curl | sh` leaves stdin on the pipe; PolarInstall asks questions, so give it the terminal
+  # when there is one (in CI and cron there is none and it stays non-interactive).
+  if [ ! -t 0 ] && (: </dev/tty) 2>/dev/null; then
+    exec </dev/tty
+  fi
+  trap - EXIT HUP INT TERM
+  # PolarInstall records the channel and site of what it installs (polarmanager list / update).
+  [ -n "$pi_channel" ] || pi_channel="${POLARINSTALL_CHANNEL_NAME:-}"
+  if [ -z "$pi_channel" ]; then case "${RELEASE#v}" in [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-*) pi_channel=rawhide ;; *-beta.*) pi_channel=nightly ;; *-*) pi_channel=staging ;; *) pi_channel=stable ;; esac; fi
+  exec "$pi_java" -jar "$pi_jar" --release "$RELEASE" --sums "$pi_sums" --channel "$pi_channel" --site "$pi_site" "$@"
+}
+
+main "$@"

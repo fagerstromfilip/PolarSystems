@@ -1,0 +1,12 @@
+# Fires polar-game-create.service when PolarManager (user polarmanager) writes a create request.
+[Unit]
+Description=Watch for game-server create requests
+
+[Path]
+PathExistsGlob=/var/lib/polarmanager/create/*.req
+# An unfinished rename (power cut) leaves its journal: the helper runs at boot and undoes it.
+PathExists=/var/lib/polar-game-create/rename.journal
+Unit=polar-game-create.service
+
+[Install]
+WantedBy=multi-user.target

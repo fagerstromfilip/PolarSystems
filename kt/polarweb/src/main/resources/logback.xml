@@ -1,0 +1,17 @@
+<configuration>
+  <!-- journald adds the timestamp; no MDC. Events come from WebLog and carry only whitelisted fields.
+       %nopex: no logger ever prints an exception (its message or stack could hold request data).
+       Root is WARN; only polarweb logs at INFO; Ktor, its application logger and sqlite are off. -->
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%-5level %logger{0} %msg%nopex%n</pattern>
+    </encoder>
+  </appender>
+  <logger name="polarweb" level="INFO"/>
+  <logger name="io.ktor" level="OFF"/>
+  <logger name="Application" level="OFF"/>
+  <logger name="org.sqlite" level="OFF"/>
+  <root level="WARN">
+    <appender-ref ref="STDOUT"/>
+  </root>
+</configuration>

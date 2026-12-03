@@ -1,0 +1,83 @@
+name: Release
+
+# Publishes a GitHub Release for a version tag: the three jars, the deploy tarball,
+# install.sh / install.ps1 and SHA256SUMS (7 files in total; built by install/build-release.sh; the window app is not shipped). Releases are
+# immutable: the job refuses to touch an existing release; a broken release is fixed by a new
+# tag. A tag with a '-' (v0.6.0-rc1) is published as a pre-release.
+#
+# Supply-chain notes: third-party actions are pinned to full commit SHAs (as in ci.yml); the
+# tag is passed through the environment, never expanded inside a script.
+
+on:
+  push:
+    tags: ["v*"]
+  # Re-run a failed release for an existing tag.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (must already exist), e.g. v0.6.0-rc1"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Refuse to touch an existing release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; releases are immutable. Fix it with a new tag." >&2
+            exit 1
+          fi
+      - name: Build and test
+        run: ./gradlew build --console=plain
+      - name: Build the release directory
+        run: |
+          install/build-release.sh "$TAG" out
+      - name: Write release notes
+        run: |
+          version="${TAG#v}"
+          # The CHANGELOG section of this version ("## [x.y.z] - date" or "## x.y.z ..."),
+          # without its heading.
+          awk -v v="$version" '
+            /^## / {
+              if (on) exit
+              h = $0
+              sub(/^## \[?/, "", h)
+              sub(/[] ].*$/, "", h)
+              if (h == v) { on = 1; next }
+            }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if [ -z "$(tr -d '[:space:]' < notes.md)" ]; then
+            echo "PolarSystems $TAG. Verify the downloads against SHA256SUMS." > notes.md
+          fi
+      - name: Publish the release
+        run: |
+          flags=""
+          case "$TAG" in *-*) flags="--prerelease" ;; esac
+          # shellcheck disable=SC2086
+          gh release create "$TAG" out/* --verify-tag --title "PolarSystems $TAG" \
+            --notes-file notes.md $flags

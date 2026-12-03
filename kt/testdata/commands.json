@@ -1,0 +1,1692 @@
+[
+  {
+    "contexts": [
+      0,
+      1
+    ],
+    "default_member_permissions": null,
+    "description": "Show the bot's version, license and source code",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "about",
+    "options": [],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Turn an image into a GIF, optionally with a caption on top",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "gif",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The image (PNG, JPEG, WebP or GIF, animated too)",
+        "description_localizations": {},
+        "name": "image",
+        "required": true,
+        "type": 11
+      },
+      {
+        "autocomplete": false,
+        "description": "Text in a white bar above the image",
+        "description_localizations": {},
+        "max_length": 200,
+        "name": "caption",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "",
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "Make GIF",
+    "options": [],
+    "type": 3,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": null,
+    "description": "Make a GIF of the newest image someone else posted here",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "steal",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Only steal from this person",
+        "description_localizations": {},
+        "name": "from",
+        "required": false,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "Text in a white bar above the image",
+        "description_localizations": {},
+        "max_length": 200,
+        "name": "caption",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Pong. Don't overdo it.",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "ping",
+    "options": [],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Ask the magic 8-ball a yes/no question",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "8ball",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Your question",
+        "description_localizations": {},
+        "max_length": 400,
+        "name": "question",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Flip a coin",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "coinflip",
+    "options": [],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Roll dice",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "roll",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Like 2d20, d6 or 100 (default 1d6)",
+        "description_localizations": {},
+        "max_length": 20,
+        "name": "dice",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Let PolarBot decide for you",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "choose",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Options, separated by commas",
+        "description_localizations": {},
+        "max_length": 400,
+        "name": "options",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Rate anything out of 10, scientifically",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "rate",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "What to rate",
+        "description_localizations": {},
+        "max_length": 200,
+        "name": "thing",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "How compatible are two people?",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "ship",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The first person",
+        "description_localizations": {},
+        "name": "first",
+        "required": true,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "The second person (default: you)",
+        "description_localizations": {},
+        "name": "second",
+        "required": false,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "mAkE tExT lOoK lIkE tHiS",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "mock",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The text",
+        "description_localizations": {},
+        "max_length": 400,
+        "name": "text",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Add 👏 claps 👏 between 👏 words",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "clap",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The text",
+        "description_localizations": {},
+        "max_length": 400,
+        "name": "text",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Uwuify text (you were warned)",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "uwu",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The text",
+        "description_localizations": {},
+        "max_length": 400,
+        "name": "text",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "SAY IT LOUDER",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "yell",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The text",
+        "description_localizations": {},
+        "max_length": 400,
+        "name": "text",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Write text backwards",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "reverse",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The text",
+        "description_localizations": {},
+        "max_length": 400,
+        "name": "text",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "How sus is someone?",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "sus",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Who (default: you)",
+        "description_localizations": {},
+        "name": "user",
+        "required": false,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Measure someone's IQ (very accurate)",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "iq",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Who (default: you)",
+        "description_localizations": {},
+        "name": "user",
+        "required": false,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Slap someone",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "slap",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Who",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Bonk someone (go to horny jail)",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "bonk",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Who",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Hug someone",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "hug",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Who",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Challenge someone to a fight",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "fight",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Who",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Get terrible life advice",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "advice",
+    "options": [],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Does nothing. Absolutely nothing.",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "nothing",
+    "options": [],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1,
+      2
+    ],
+    "default_member_permissions": null,
+    "description": "Do not press this",
+    "description_localizations": {},
+    "integration_types": [
+      0,
+      1
+    ],
+    "name": "explode",
+    "options": [],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Set up PolarBot: choose the modlog channel",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "setup",
+    "options": [
+      {
+        "autocomplete": false,
+        "channel_types": [
+          0,
+          5
+        ],
+        "description": "Channel where moderation actions are logged",
+        "description_localizations": {},
+        "name": "log_channel",
+        "required": true,
+        "type": 7
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "View or change PolarBot's settings",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "config",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Change or turn off the modlog channel",
+        "description_localizations": {},
+        "name": "log-channel",
+        "options": [
+          {
+            "autocomplete": false,
+            "channel_types": [
+              0,
+              5
+            ],
+            "description": "New modlog channel (leave empty to turn off logging)",
+            "description_localizations": {},
+            "name": "channel",
+            "required": false,
+            "type": 7
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Choose how much is posted in the log channel (0 to 10)",
+        "description_localizations": {},
+        "name": "log-level",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "0 posts nothing, 10 posts everything; each level adds to the one below",
+            "description_localizations": {},
+            "max_value": 10,
+            "min_value": 0,
+            "name": "level",
+            "required": true,
+            "type": 4
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Choose the staff channel for PolarBot's update notices",
+        "description_localizations": {},
+        "name": "announcements-channel",
+        "options": [
+          {
+            "autocomplete": false,
+            "channel_types": [
+              0,
+              5
+            ],
+            "description": "Staff announcements channel (leave empty to detect it by name)",
+            "description_localizations": {},
+            "name": "channel",
+            "required": false,
+            "type": 7
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Show the current settings",
+        "description_localizations": {},
+        "name": "view",
+        "options": [],
+        "type": 1
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Manage which roles have which permission level",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "perms",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Give a role a permission level",
+        "description_localizations": {},
+        "name": "set",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "The role",
+            "description_localizations": {},
+            "name": "role",
+            "required": true,
+            "type": 8
+          },
+          {
+            "autocomplete": false,
+            "choices": [
+              {
+                "name": "User",
+                "value": "user"
+              },
+              {
+                "name": "Moderator",
+                "value": "mod"
+              },
+              {
+                "name": "Admin",
+                "value": "admin"
+              },
+              {
+                "name": "Owner",
+                "value": "owner"
+              }
+            ],
+            "description": "The permission level",
+            "description_localizations": {},
+            "name": "level",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Remove a role's permission level",
+        "description_localizations": {},
+        "name": "remove",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "The role",
+            "description_localizations": {},
+            "name": "role",
+            "required": true,
+            "type": 8
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "List the roles that have a permission level",
+        "description_localizations": {},
+        "name": "list",
+        "options": [],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Let PolarBot show each role only the commands it can use",
+        "description_localizations": {},
+        "name": "authorize",
+        "options": [],
+        "type": 1
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Ban a user from the server",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "ban",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "User to ban",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "Reason, shown in the audit log and the modlog",
+        "description_localizations": {},
+        "max_length": 500,
+        "name": "reason",
+        "required": false,
+        "type": 3
+      },
+      {
+        "autocomplete": false,
+        "choices": [
+          {
+            "name": "Don't delete any",
+            "value": "none"
+          },
+          {
+            "name": "Previous hour",
+            "value": "1h"
+          },
+          {
+            "name": "Previous 24 hours",
+            "value": "1d"
+          },
+          {
+            "name": "Previous 7 days",
+            "value": "7d"
+          }
+        ],
+        "description": "Also delete the user's recent messages",
+        "description_localizations": {},
+        "name": "delete_messages",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Lift a user's ban",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "unban",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "User to unban (enter their user ID if they are not in the server)",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "Reason, shown in the audit log and the modlog",
+        "description_localizations": {},
+        "max_length": 500,
+        "name": "reason",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Kick a member from the server",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "kick",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Member to kick",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "Reason, shown in the audit log and the modlog",
+        "description_localizations": {},
+        "max_length": 500,
+        "name": "reason",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Time out a member so they cannot chat or talk",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "timeout",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Member to time out",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "Length, e.g. 10m, 1h30m or 7d (at most 28 days)",
+        "description_localizations": {},
+        "max_length": 32,
+        "name": "duration",
+        "required": true,
+        "type": 3
+      },
+      {
+        "autocomplete": false,
+        "description": "Reason, shown in the audit log and the modlog",
+        "description_localizations": {},
+        "max_length": 500,
+        "name": "reason",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Remove a member's timeout",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "untimeout",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Member whose timeout to remove",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "Reason, shown in the audit log and the modlog",
+        "description_localizations": {},
+        "max_length": 500,
+        "name": "reason",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Warn a member",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "warn",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Member to warn",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      },
+      {
+        "autocomplete": false,
+        "description": "Reason for the warning (at most 500 characters)",
+        "description_localizations": {},
+        "max_length": 500,
+        "name": "reason",
+        "required": true,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "List a user's warnings",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "warnings",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "User whose warnings to show",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Show the latest moderation actions",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "modlog",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Only show actions against this user",
+        "description_localizations": {},
+        "name": "user",
+        "required": false,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Show a user's punishment history, account age and current scanner activity",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "lookup",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "The user to look up (also works for users who left)",
+        "description_localizations": {},
+        "name": "user",
+        "required": true,
+        "type": 6
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "Configure the scam and spam scanner",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "scanner",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Show the scanner settings for this server",
+        "description_localizations": {},
+        "name": "status",
+        "options": [],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Turn the scanner on",
+        "description_localizations": {},
+        "name": "enable",
+        "options": [],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Turn the scanner off",
+        "description_localizations": {},
+        "name": "disable",
+        "options": [],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Let the scanner delete and punish, or only log (log-only mode)",
+        "description_localizations": {},
+        "name": "actions",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "True to let the scanner act, false for log-only mode",
+            "description_localizations": {},
+            "name": "enabled",
+            "required": true,
+            "type": 5
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Set the scores (1 to 100) at which the scanner logs, deletes and punishes",
+        "description_localizations": {},
+        "name": "thresholds",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "Log flagged messages at or above this score",
+            "description_localizations": {},
+            "max_value": 100,
+            "min_value": 1,
+            "name": "log",
+            "required": false,
+            "type": 4
+          },
+          {
+            "autocomplete": false,
+            "description": "Delete flagged messages at or above this score",
+            "description_localizations": {},
+            "max_value": 100,
+            "min_value": 1,
+            "name": "delete",
+            "required": false,
+            "type": 4
+          },
+          {
+            "autocomplete": false,
+            "description": "Punish the author at or above this score",
+            "description_localizations": {},
+            "max_value": 100,
+            "min_value": 1,
+            "name": "punish",
+            "required": false,
+            "type": 4
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Choose what happens to the author at the punish threshold",
+        "description_localizations": {},
+        "name": "punishment",
+        "options": [
+          {
+            "autocomplete": false,
+            "choices": [
+              {
+                "name": "No punishment",
+                "value": "none"
+              },
+              {
+                "name": "Timeout",
+                "value": "timeout"
+              },
+              {
+                "name": "Kick",
+                "value": "kick"
+              },
+              {
+                "name": "Ban",
+                "value": "ban"
+              }
+            ],
+            "description": "The punishment",
+            "description_localizations": {},
+            "name": "action",
+            "required": true,
+            "type": 3
+          },
+          {
+            "autocomplete": false,
+            "description": "Timeout length, e.g. 1h or 2d (1 minute to 28 days)",
+            "description_localizations": {},
+            "max_length": 32,
+            "name": "duration",
+            "required": false,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Choose what happens when an account posts the same link in many channels",
+        "description_localizations": {},
+        "name": "hacked",
+        "options": [
+          {
+            "autocomplete": false,
+            "choices": [
+              {
+                "name": "Do nothing",
+                "value": "none"
+              },
+              {
+                "name": "Delete the messages",
+                "value": "delete"
+              },
+              {
+                "name": "Delete the messages and time out",
+                "value": "delete_timeout"
+              }
+            ],
+            "description": "The action",
+            "description_localizations": {},
+            "name": "action",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Set the role pinged on punishments and hacked accounts",
+        "description_localizations": {},
+        "name": "mod-role",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "The mod role (leave empty to clear it)",
+            "description_localizations": {},
+            "name": "role",
+            "required": false,
+            "type": 8
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Choose whether Discord invite links are allowed",
+        "description_localizations": {},
+        "name": "invites",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "True to allow invites, false to flag them",
+            "description_localizations": {},
+            "name": "allow",
+            "required": true,
+            "type": 5
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Monitor or exempt a channel, or clear its rule",
+        "description_localizations": {},
+        "name": "channel",
+        "options": [
+          {
+            "autocomplete": false,
+            "channel_types": [
+              0,
+              5,
+              2,
+              13,
+              15
+            ],
+            "description": "The channel",
+            "description_localizations": {},
+            "name": "channel",
+            "required": true,
+            "type": 7
+          },
+          {
+            "autocomplete": false,
+            "choices": [
+              {
+                "name": "Monitor",
+                "value": "monitor"
+              },
+              {
+                "name": "Exempt",
+                "value": "exempt"
+              },
+              {
+                "name": "Clear the rule",
+                "value": "clear"
+              }
+            ],
+            "description": "The rule for this channel",
+            "description_localizations": {},
+            "name": "rule",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Scan all channels or only the monitored ones",
+        "description_localizations": {},
+        "name": "channel-mode",
+        "options": [
+          {
+            "autocomplete": false,
+            "choices": [
+              {
+                "name": "All channels except exempt ones",
+                "value": "all"
+              },
+              {
+                "name": "Only monitored channels",
+                "value": "selected"
+              }
+            ],
+            "description": "Which channels to scan",
+            "description_localizations": {},
+            "name": "mode",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Exempt a role from the scanner, or stop exempting it",
+        "description_localizations": {},
+        "name": "exempt-role",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "The role",
+            "description_localizations": {},
+            "name": "role",
+            "required": true,
+            "type": 8
+          },
+          {
+            "autocomplete": false,
+            "description": "True to exempt the role, false to scan it again",
+            "description_localizations": {},
+            "name": "exempt",
+            "required": true,
+            "type": 5
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Add a domain to the allow list",
+        "description_localizations": {},
+        "name": "allow",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "The domain, e.g. example.com",
+            "description_localizations": {},
+            "max_length": 300,
+            "name": "domain",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Add a domain to the block list",
+        "description_localizations": {},
+        "name": "block",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "The domain, e.g. example.com",
+            "description_localizations": {},
+            "max_length": 300,
+            "name": "domain",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Remove a domain from the allow or block list",
+        "description_localizations": {},
+        "name": "unlist",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "The domain, e.g. example.com",
+            "description_localizations": {},
+            "max_length": 300,
+            "name": "domain",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Choose what happens to links to adult sites (never in age-restricted channels)",
+        "description_localizations": {},
+        "name": "nsfw-links",
+        "options": [
+          {
+            "autocomplete": false,
+            "choices": [
+              {
+                "name": "Ignore",
+                "value": "ignore"
+              },
+              {
+                "name": "Log",
+                "value": "log"
+              },
+              {
+                "name": "Delete",
+                "value": "delete"
+              },
+              {
+                "name": "Delete and time out",
+                "value": "delete_timeout"
+              }
+            ],
+            "description": "Ignore, Log, Delete, or Delete and time out",
+            "description_localizations": {},
+            "name": "action",
+            "required": true,
+            "type": 3
+          }
+        ],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Dry run: rate a text, message link or attachment without acting or storing",
+        "description_localizations": {},
+        "name": "analyze",
+        "options": [
+          {
+            "autocomplete": false,
+            "description": "Text to analyze",
+            "description_localizations": {},
+            "max_length": 2000,
+            "name": "text",
+            "required": false,
+            "type": 3
+          },
+          {
+            "autocomplete": false,
+            "description": "Link to a message in this server",
+            "description_localizations": {},
+            "max_length": 200,
+            "name": "message",
+            "required": false,
+            "type": 3
+          },
+          {
+            "autocomplete": false,
+            "description": "A file to rate by its name and type; an image is also read for text",
+            "description_localizations": {},
+            "name": "attachment",
+            "required": false,
+            "type": 11
+          },
+          {
+            "autocomplete": false,
+            "description": "A file to rate by its name and type; an image is also read for text",
+            "description_localizations": {},
+            "name": "attachment2",
+            "required": false,
+            "type": 11
+          },
+          {
+            "autocomplete": false,
+            "description": "A file to rate by its name and type; an image is also read for text",
+            "description_localizations": {},
+            "name": "attachment3",
+            "required": false,
+            "type": 11
+          }
+        ],
+        "type": 1
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0
+    ],
+    "default_member_permissions": "0",
+    "description": "",
+    "integration_types": [
+      0
+    ],
+    "name": "Analyze with PolarBot",
+    "options": [],
+    "type": 3,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1
+    ],
+    "default_member_permissions": null,
+    "description": "What PolarBot processes and stores about you",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "privacy",
+    "options": [
+      {
+        "autocomplete": false,
+        "description": "Show what data PolarBot processes and stores",
+        "description_localizations": {},
+        "name": "info",
+        "options": [],
+        "type": 1
+      },
+      {
+        "autocomplete": false,
+        "description": "Show the punishment history stored about you",
+        "description_localizations": {},
+        "name": "my-data",
+        "options": [],
+        "type": 1
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  },
+  {
+    "contexts": [
+      0,
+      1
+    ],
+    "default_member_permissions": null,
+    "description": "Show the commands you can use, or explain one command or topic",
+    "description_localizations": {},
+    "integration_types": [
+      0
+    ],
+    "name": "help",
+    "options": [
+      {
+        "autocomplete": true,
+        "description": "A command to explain in detail",
+        "description_localizations": {},
+        "max_length": 32,
+        "name": "command",
+        "required": false,
+        "type": 3
+      },
+      {
+        "autocomplete": false,
+        "choices": [
+          {
+            "name": "How the scanner works",
+            "value": "scanner"
+          },
+          {
+            "name": "Permission levels",
+            "value": "levels"
+          },
+          {
+            "name": "Privacy",
+            "value": "privacy"
+          }
+        ],
+        "description": "A topic to explain: how the scanner works, permission levels or privacy",
+        "description_localizations": {},
+        "name": "topic",
+        "required": false,
+        "type": 3
+      }
+    ],
+    "type": 1,
+    "version": "1"
+  }
+]

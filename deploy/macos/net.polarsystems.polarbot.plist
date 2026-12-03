@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  PolarBot LaunchDaemon (macOS). A template: deploy/macos/install.sh replaces
+  @JAVA@ (the java binary) and @HOME@ (the Application Support directory holding
+  config.toml and credentials/) and installs it, root:wheel 0644, as
+  /Library/LaunchDaemons/net.polarsystems.polarbot.plist.
+
+  KeepAlive/SuccessfulExit false restarts the bot after any non-zero exit. launchd
+  has no RestartPreventExitStatus, so exit status 78 (a configuration problem a
+  restart cannot fix) is restarted too; ThrottleInterval keeps that to one start
+  every 30 seconds.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>net.polarsystems.polarbot</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@JAVA@</string>
+		<string>-XX:+UseSerialGC</string>
+		<string>-Xss512k</string>
+		<string>-XX:MaxRAMPercentage=50</string>
+		<string>-Djava.awt.headless=true</string>
+		<string>-jar</string>
+		<string>/Library/PolarSystems/polarbot/polarbot.jar</string>
+		<string>--config</string>
+		<string>@HOME@/config.toml</string>
+	</array>
+	<key>UserName</key>
+	<string>_polarbot</string>
+	<key>GroupName</key>
+	<string>_polarbot</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>CREDENTIALS_DIRECTORY</key>
+		<string>@HOME@/credentials</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>StandardOutPath</key>
+	<string>/Library/Logs/PolarSystems/polarbot.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Library/Logs/PolarSystems/polarbot.log</string>
+</dict>
+</plist>

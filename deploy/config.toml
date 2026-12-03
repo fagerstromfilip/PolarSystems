@@ -1,0 +1,16 @@
+# PolarBot production configuration (installed to /etc/polarbot/config.toml).
+# No secrets here: the token comes from the systemd credential `discord_token`.
+# See kt/polarbot/config.example.toml for every key.
+
+[log]
+level = "info"
+json = false
+
+# DNS health alert for the local unbound (127.0.0.1:5335). Enable it by setting
+# enabled = true and restarting polarbot; see docs/dns-health.md.
+[dns_health]
+enabled = false
+
+[links]
+# PolarManagers dial in to pair (`polarmanager link bot` + `/link polarmanager`); nginx serves wss://<this bot>/v1/manager.
+listen = "127.0.0.1:8790"

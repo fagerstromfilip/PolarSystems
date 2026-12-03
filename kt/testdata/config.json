@@ -1,0 +1,225 @@
+{
+  "defaults": {
+    "database": {
+      "path": "/var/lib/polarbot/polarbot.db"
+    },
+    "discord": {
+      "dev_guild_id": null
+    },
+    "dns_health": {
+      "canary_names": [
+        "example.com",
+        "debian.org"
+      ],
+      "check_resolved": true,
+      "dnssec_bad_name": "sigfail.verteiltesysteme.net",
+      "dnssec_good_name": "sigok.verteiltesysteme.net",
+      "enabled": false,
+      "failures_before_alert": 3,
+      "interval_secs": 60,
+      "notify_channel_id": null,
+      "notify_user_id": null,
+      "resolver": "127.0.0.1:5335",
+      "successes_before_recovery": 2,
+      "timeout_secs": 3
+    },
+    "log": {
+      "json": false,
+      "level": "info"
+    },
+    "scanner": {
+      "adultlists": [
+        {
+          "name": "stevenblack-porn",
+          "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts"
+        }
+      ],
+      "max_list_bytes": 67108864,
+      "refresh_hours": 24,
+      "threatlists": [
+        {
+          "name": "destroylist",
+          "url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.txt"
+        },
+        {
+          "name": "discord-phishing-links",
+          "url": "https://raw.githubusercontent.com/nikolaischunk/discord-phishing-links/main/txt/domain-list.txt"
+        }
+      ]
+    },
+    "web": {
+      "bind": "127.0.0.1:8787",
+      "public_url": "https://bot.polarsystems.net"
+    }
+  },
+  "errors": [
+    {
+      "error": "invalid config: line 2: unknown field `foo`, expected `bind` or `public_url`",
+      "toml": "[web]\nfoo = 1"
+    },
+    {
+      "error": "invalid config: line 2: unknown field `foo`, expected one of `threatlists`, `adultlists`, `refresh_hours`, `max_list_bytes`",
+      "toml": "[scanner]\nfoo = 1"
+    },
+    {
+      "error": "invalid config: line 4: unknown field `x`, expected `name` or `url`",
+      "toml": "[[scanner.threatlists]]\nname = \"a\"\nurl = \"u\"\nx = 1"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"Bad\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"a/b\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"..\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"../etc\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"a b\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"a.txt\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"ä\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.threatlists]]\nname = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.adultlists[0].name must match [a-z0-9_-]+ (at most 64 characters)",
+      "toml": "[[scanner.adultlists]]\nname = \"../x\"\nurl = \"https://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.adultlists[0].url must be an https URL without credentials",
+      "toml": "[[scanner.adultlists]]\nname = \"a\"\nurl = \"http://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.adultlists[1].name is a duplicate",
+      "toml": "[[scanner.adultlists]]\nname = \"a\"\nurl = \"https://e.com/1\"\n[[scanner.adultlists]]\nname = \"a\"\nurl = \"https://e.com/2\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[1].name is a duplicate",
+      "toml": "[[scanner.threatlists]]\nname = \"a\"\nurl = \"https://e.com/1\"\n[[scanner.threatlists]]\nname = \"a\"\nurl = \"https://e.com/2\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].url must be an https URL without credentials",
+      "toml": "[[scanner.threatlists]]\nname = \"a\"\nurl = \"http://e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].url must be an https URL without credentials",
+      "toml": "[[scanner.threatlists]]\nname = \"a\"\nurl = \"file:///etc/passwd\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].url must be an https URL without credentials",
+      "toml": "[[scanner.threatlists]]\nname = \"a\"\nurl = \"not a url\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].url must be an https URL without credentials",
+      "toml": "[[scanner.threatlists]]\nname = \"a\"\nurl = \"https://user:pw@e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.threatlists[0].url must be an https URL without credentials",
+      "toml": "[[scanner.threatlists]]\nname = \"a\"\nurl = \"https://user:hunter2@e.com/l\"\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.refresh_hours must be between 1 and 720",
+      "toml": "[scanner]\nrefresh_hours = 0\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.refresh_hours must be between 1 and 720",
+      "toml": "[scanner]\nrefresh_hours = 100000\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.max_list_bytes must be between 1 and 1073741824",
+      "toml": "[scanner]\nmax_list_bytes = 0\n"
+    },
+    {
+      "error": "invalid config: line 1: scanner.max_list_bytes must be between 1 and 1073741824",
+      "toml": "[scanner]\nmax_list_bytes = 99999999999\n"
+    },
+    {
+      "error": "invalid config: line 2: unknown field `foo`, expected `dev_guild_id`",
+      "toml": "[discord]\nfoo = 1"
+    },
+    {
+      "error": "invalid config: line 1: unknown field `nope`, expected one of `discord`, `database`, `log`, `scanner`, `web`, `dns_health`",
+      "toml": "[nope]\n"
+    },
+    {
+      "error": "secret-looking key `token` found in config; secrets must come from credentials (see README)",
+      "toml": "[discord]\ntoken = \"x\""
+    },
+    {
+      "error": "secret-looking key `Password` found in config; secrets must come from credentials (see README)",
+      "toml": "Password = \"x\""
+    },
+    {
+      "error": "secret-looking key `API_KEY` found in config; secrets must come from credentials (see README)",
+      "toml": "[a.b.c]\nAPI_KEY = \"x\""
+    },
+    {
+      "error": "secret-looking key `secret` found in config; secrets must come from credentials (see README)",
+      "toml": "[[a]]\nsecret = 1"
+    },
+    {
+      "error": "secret-looking key `token` found in config; secrets must come from credentials (see README)",
+      "toml": "x = { y = [{ token = \"z\" }] }"
+    },
+    {
+      "error": "invalid config: line 2: unknown field `bot_tok`, expected `dev_guild_id`",
+      "toml": "[discord]\nbot_tok = \"supersecretvalue\""
+    },
+    {
+      "error": "invalid config: line 2: invalid type: string \"…\", expected u64",
+      "toml": "[discord]\ndev_guild_id = \"supersecretvalue\""
+    },
+    {
+      "error": "invalid config: line 1: key with no value, expected `=`",
+      "toml": "supersecretvalue"
+    },
+    {
+      "error": "invalid config: dns_health.interval_secs must be between 10 and 3600",
+      "toml": "[dns_health]\ninterval_secs = 5\n"
+    },
+    {
+      "error": "invalid config: dns_health.timeout_secs must be between 1 and 30 and below interval_secs",
+      "toml": "[dns_health]\ntimeout_secs = 60\n"
+    },
+    {
+      "error": "invalid config: dns_health.failures_before_alert and successes_before_recovery must be between 1 and 100",
+      "toml": "[dns_health]\nfailures_before_alert = 0\n"
+    },
+    {
+      "error": "invalid config: dns_health.canary_names must hold 1 to 8 names",
+      "toml": "[dns_health]\ncanary_names = []\n"
+    },
+    {
+      "error": "invalid config: dns_health: a configured DNS name is not valid",
+      "toml": "[dns_health]\ndnssec_bad_name = \"not a name\"\n"
+    },
+    {
+      "error": "invalid config: dns_health.notify_user_id/notify_channel_id must not be 0",
+      "toml": "[dns_health]\nnotify_user_id = 0\n"
+    },
+    {
+      "error": "invalid config: line 2: unknown field `unknown_key`, expected one of `enabled`, `resolver`, `interval_secs`, `timeout_secs`, `failures_before_alert`, `successes_before_recovery`, `canary_names`, `check_resolved`, `dnssec_good_name`, `dnssec_bad_name`, `notify_user_id`, `notify_channel_id`",
+      "toml": "[dns_health]\nunknown_key = 1\n"
+    }
+  ]
+}

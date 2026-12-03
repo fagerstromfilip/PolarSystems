@@ -1,0 +1,15 @@
+# PolarBot configuration on Windows (installed to %ProgramData%\PolarBot\config.toml by
+# deploy\windows\install.ps1). No secrets here: the token is read from
+# %CREDENTIALS_DIRECTORY%\discord_token, which run-polarbot.cmd sets to
+# %ProgramData%\PolarBot\credentials. The database is the bot's Windows default,
+# %ProgramData%\PolarBot\data\polarbot.db.
+# See kt/polarbot/config.example.toml for every key.
+
+[log]
+level = "info"
+json = false
+
+# DNS health alert for the local unbound (127.0.0.1:5335). Enable it by setting
+# enabled = true and restarting polarbot; see docs/dns-health.md.
+[dns_health]
+enabled = false

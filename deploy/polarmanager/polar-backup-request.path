@@ -1,0 +1,10 @@
+# Fires polar-backup-request.service when PolarManager (user polarmanager) writes a backup or restore request.
+[Unit]
+Description=Watch for backup requests
+
+[Path]
+PathExistsGlob=/var/lib/polarmanager/backup/*.req
+Unit=polar-backup-request.service
+
+[Install]
+WantedBy=multi-user.target
