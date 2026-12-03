@@ -1,0 +1,14 @@
+title = "PolarSystems gitleaks"
+
+[extend]
+useDefault = true
+
+# Test fixtures hold fake values (deterministic hex, canary strings, i18n "key" names).
+[[allowlists]]
+description = "fake values in test fixtures"
+regexTarget = "match"
+paths = [
+  '''^kt/testdata/(i18n|oauth)\.json$''',
+  '''^kt/polarweb/src/test/kotlin/net/polarsystems/web/(support/SecretCanary|manager/FakeManager)\.kt$''',
+  '''^polarbridge/core/src/test/resources/protocol-fixtures\.json$''',
+]
