@@ -43,7 +43,7 @@ class FlowWorkerTest {
             bases = listOf(dir.resolve("serve").toUri()),
             newRunner = { o, sums ->
                 beforeStart(worker)
-                ElevatedRunner(o, sums, exec = { cmd, _, _ -> exec(cmd) })
+                ElevatedRunner(o, sums, exec = { cmd, _, _ -> exec(cmd) }, pkexecFound = { true })
             },
             // Hermetic: whatever is installed on the machine running the tests must not matter.
             state = net.polarsystems.install.SystemState(emptyMap(), setOf(net.polarsystems.install.Component.POLARBOT)),

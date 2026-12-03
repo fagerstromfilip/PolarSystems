@@ -95,7 +95,7 @@
                 $age = $now - $first
                 $bucket = if ($age -lt 604800) { 1 } elseif ($age -lt 2419200) { 2 } elseif ($age -lt 15552000) { 3 } else { 4 }
                 $query = "?countme=$bucket"
-                try { [IO.File]::WriteAllText($cm, "$first $now`n") } catch { }
+                try { [IO.File]::WriteAllText($cm, "$first $now`n") } catch { Write-Verbose "countme file not written: $($_.Exception.Message)" }
             }
         }
         $tag = ("$(Invoke-RestMethod -UseBasicParsing "$chanSite/$channel/VERSION$query")").Trim()

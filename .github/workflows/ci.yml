@@ -227,8 +227,10 @@ jobs:
         shell: pwsh
         run: |
           $rel = Join-Path $env:RUNNER_TEMP 'rel'
-          Start-Process -FilePath python -ArgumentList @('-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', $rel) `
-            -RedirectStandardOutput (Join-Path $env:RUNNER_TEMP 'http-server.out') -RedirectStandardError (Join-Path $env:RUNNER_TEMP 'http-server.log')
+          # Created through WMI so the server is not a child of this step: the runner ends a step's children with it.
+          $py = (Get-Command python).Source
+          $cmdline = 'cmd /c ""{0}" -m http.server 8765 --bind 127.0.0.1 --directory "{1}" > "{2}" 2> "{3}""' -f $py, $rel, (Join-Path $env:RUNNER_TEMP 'http-server.out'), (Join-Path $env:RUNNER_TEMP 'http-server.log')
+          [void](Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmdline })
           [IO.File]::WriteAllText((Join-Path $env:RUNNER_TEMP 'token'), 'ci-fake-token')
           for ($i = 0; $i -lt 30; $i++) {
             try {
