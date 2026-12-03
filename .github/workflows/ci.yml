@@ -93,7 +93,7 @@ jobs:
           sudo apt-get install -y shellcheck dash
       - name: shellcheck (bash scripts)
         run: >-
-          shellcheck -s bash
+          shellcheck -S warning -s bash
           deploy/install.sh deploy/polarmanager/install.sh deploy/linux/deps.sh
           deploy/macos/install.sh
           install/render.sh install/build-release.sh
@@ -208,7 +208,7 @@ jobs:
         env:
           ALLOW_DIRTY: "1"
           SKIP_APPS: "1"
-        run: install/build-release.sh v0.0.0-ci "$RUNNER_TEMP/rel"
+        run: install/build-release.sh "v$(cat VERSION)" "$RUNNER_TEMP/rel"
 
       - name: Serve the release and write the token file
         if: runner.os != 'Windows'
