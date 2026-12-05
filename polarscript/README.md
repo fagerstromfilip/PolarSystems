@@ -1,9 +1,11 @@
-# PolarScript
+# PolarScript: Stormworks dedicated server addon
 
-Server addon for the Stormworks dedicated server, written in Lua: vehicle ownership and limits,
-anti-lag, anti-steal and PvP settings, a wallet/economy, cargo jobs, moderation (`?warn`,
-escalating to kick and ban), a profanity filter, teleport/repair/refuel tools, map markers and an
-on-screen UI. Players use `?help` in chat for the command list.
+Stormworks: Build and Rescue server script in Lua: vehicle ownership and limits, anti-lag,
+anti-steal and PvP settings, a wallet/economy, cargo jobs, moderation (`?warn`, escalating to kick
+and ban), a profanity filter, teleport/repair/refuel tools, map markers and an on-screen UI. Players
+use `?help` in chat for the command list. Optional Discord link through PolarManager.
+AGPL-3.0-or-later, part of [PolarSystems](../README.md) ([website](https://www.polarsystems.net),
+[docs](https://docs.polarsystems.net)). **Status: testing.**
 
 | Path | What |
 |---|---|
@@ -21,7 +23,7 @@ are missing.
 
 With `HTTP_ENABLED = true` and `HTTP_TOKEN` set, PolarScript talks to PolarManager through its
 Stormworks shim on `127.0.0.1:HTTP_PORT` (Stormworks only allows `server.httpGet` to
-localhost). Protocol: `kt/polarmanager/README.md` and `kt/polarmanager/README.md`.
+localhost). Protocol: [PolarManager README](../kt/polarmanager/README.md).
 
 - **Poll** (`HTTP_POLL_SEC`, default 2 s): one request carries up to 32 queued events up and
   brings commands down. Events: chat, join/leave, `?warn`/`?ban`/`?unban` and the automatic

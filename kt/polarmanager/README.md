@@ -1,10 +1,16 @@
-# PolarManager
+# PolarManager: self-hosted Minecraft & Stormworks server manager
 
-The PolarSystems hub. It connects PolarBot (Discord), PolarCraft (Minecraft) and PolarScript
-(Stormworks), stores identities, links and moderation history, relays chat through
-`polar-scan`, and starts/stops/restarts the game servers through systemd.
-Protocol: the
-`polar-proto` crate, JSON schema in `kt/polar-proto/schema/polar-protocol-v1.json`.
+The PolarSystems hub. It starts, stops and restarts game servers through systemd (Linux), relays
+chat between them and Discord (scanned by `polar-scan`), and stores identities, account links and
+moderation history. It connects PolarBot (Discord), [PolarBridge](../../polarbridge) (Minecraft) and
+[PolarScript](../../polarscript) (Stormworks). AGPL-3.0-or-later
+([website](https://www.polarsystems.net), [docs](https://docs.polarsystems.net)). **Status:** in use
+on Linux; the user documentation on the docs site is not written yet.
+
+Build with `./gradlew :polarmanager:shadowJar` in the repository root; install with the installer
+from the [download page](https://www.polarsystems.net/download). Protocol: the
+[`polar-proto`](../polar-proto) module, JSON schema in
+[`polar-protocol-v1.json`](../polar-proto/schema/polar-protocol-v1.json).
 
 ```
 polarmanager [--config /etc/polarmanager/config.toml] [--list-clients [--json|--plain]]
@@ -137,7 +143,7 @@ start, stop or restart anything.
 
 PolarScript can only `server.httpGet(port, path)`, so it uses
 `GET /stormworks/v1/<endpoint>?token=<token>&…` with `text/plain` replies. Format details
-are in [`src/shim.rs`](src/shim.rs).
+are in [`Shim.kt`](src/main/kotlin/net/polarsystems/manager/shim/Shim.kt).
 
 **Risk:** the token is in the query string. It never leaves the machine (the shim answers
 loopback peers only, the unit is localhost-only) and PolarManager never logs URLs, but

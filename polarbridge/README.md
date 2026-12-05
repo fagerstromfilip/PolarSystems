@@ -1,8 +1,13 @@
-# PolarBridge (formerly PolarCraft)
+# PolarBridge (formerly PolarCraft): Minecraft to Discord bridge
 
-Connects a Minecraft server or proxy to PolarManager: one platform-neutral `core/` and a thin adapter
-per platform (Bukkit family incl. Folia, Velocity, Fabric, NeoForge). See [PLATFORMS.md](PLATFORMS.md)
-for the platform table, artifacts, install steps and detection rules. No shaded dependencies: the
+Minecraft server plugin/mod (Bukkit family incl. Folia, Velocity, Fabric, NeoForge) that connects to
+PolarManager for Discord chat relay, account linking, shared bans and mutes, and server console from
+Discord. Self-hosted, AGPL-3.0-or-later, part of [PolarSystems](../README.md)
+([website](https://www.polarsystems.net), [docs](https://docs.polarsystems.net)).
+**Status: testing**; needs Java 25, tested on Minecraft 26.3.
+
+One platform-neutral `core/` and a thin adapter per platform. See [PLATFORMS.md](PLATFORMS.md) for
+the platform table, artifacts, install steps and detection rules. No shaded dependencies: the
 WebSocket is the JDK's `java.net.http`, JSON is the Gson every platform ships.
 
 | Feature | How |
@@ -25,7 +30,7 @@ Not in this release (design phase M4): saved locations, the anti-grief log with 
 ## Build and test
 
 ```sh
-cd polarbridge; and ./gradlew build   # core, bukkit, velocity; fabric/ and neoforge/ are separate builds
+cd polarbridge && ./gradlew build     # core, bukkit, velocity; fabric/ and neoforge/ are separate builds
 ```
 
 The jars are `<module>/build/libs/PolarBridge-<platform>-<version>.jar`. The tests cover the protocol against the

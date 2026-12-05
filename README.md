@@ -1,18 +1,55 @@
-# PolarSystems
+# PolarSystems: self-hosted Minecraft & Stormworks server manager with a Discord bot
 
-Open-source tools for running game communities: a Discord bot that catches scams, a manager that
-runs and connects your game servers, and the in-game parts for Minecraft and Stormworks.
-Everything here is **AGPL-3.0-or-later** and self-hosted: no message, player or server data
-leaves your own machine.
+Run your game community from your own machine: a Discord moderation bot with an anti-scam scanner,
+a server manager that starts, stops and connects Minecraft and Stormworks servers (chat relay,
+account linking, shared bans), and the plugin and addon that run in the games.
+**AGPL-3.0-or-later**, self-hosted.
+
+**Website:** [www.polarsystems.net](https://www.polarsystems.net) ·
+**Docs:** [docs.polarsystems.net](https://docs.polarsystems.net) ·
+**Community:** [Discord](https://discord.gg/JUjhp4tD4j)
+
+## Status
+
+This is a pre-1.0 project by one developer. The current version is in [VERSION](VERSION) (a beta),
+and there is no tagged GitHub release yet.
 
 | Component | What it does | Language | Status |
 |---|---|---|---|
-| [**PolarBot**](kt/polarbot) | Discord moderation bot with a live scam/spam scanner | Kotlin | ✅ In production (see [CHANGELOG](CHANGELOG.md)) |
-| [**polar-scan**](kt/polar-scan) | The scanner engine, no Discord dependency (reused for game chat and email) | Kotlin | ✅ |
-| [**PolarScript**](polarscript) | Stormworks server addon: vehicle limits, anti-lag, economy, moderation | Lua | ✅ Imported, being connected |
-| [**PolarManager**](kt/polarmanager) | Runs the game servers and connects everything: bot ↔ Minecraft ↔ Stormworks | Kotlin | ✅ In production |
-| [**polarweb**](kt/polarweb) | Accounts (`account.polarsystems.net`), the dashboard (`dash.polarsystems.net`) and the docs search | Kotlin | 🚧 Testing; see [Run polarweb](docs/site/src/operations/polarweb.md) |
-| **PolarCraft** | Minecraft Java (Paper) plugin: account linking, chat relay, moderation, ranks | Java | 🚧 Designing |
+| [**PolarBot**](kt/polarbot) | Discord moderation bot with a local scam/spam scanner | Kotlin | In use ([CHANGELOG](CHANGELOG.md)) |
+| [**polar-scan**](kt/polar-scan) | The scanner engine, no Discord dependency (also scans relayed game chat) | Kotlin | In use |
+| [**PolarManager**](kt/polarmanager) | Runs the game servers (Linux, systemd) and connects bot, Minecraft and Stormworks | Kotlin | In use; user docs not written yet |
+| [**PolarBridge**](polarbridge) | Minecraft plugin/mod: Bukkit family, Velocity, Fabric, NeoForge ([platforms](polarbridge/PLATFORMS.md)) | Java | Testing (headless smoke tests) |
+| [**PolarScript**](polarscript) | Stormworks dedicated server addon: vehicle limits, anti-lag, economy, moderation | Lua | Testing; PolarManager link off by default |
+| [**polarweb**](kt/polarweb) | Web dashboard for server admins ([run it](docs/site/src/operations/polarweb.md)) | Kotlin | Testing; no public instance of the dashboard |
+| **Accounts** | Sign-in service at [accounts.polarsystems.net](https://accounts.polarsystems.net), source in [PolarSystems-Backend](https://github.com/fagerstromfilip/PolarSystems-Backend) | Kotlin | Live |
+
+## Quickstart: PolarBot from source
+
+You need a JDK 21 or newer and a Discord application with a bot token. Under **Bot** in the Discord
+Developer Portal, enable the Presence, Server Members and Message Content intents, then invite the
+bot (replace `<APPLICATION_ID>`):
+
+```text
+https://discord.com/oauth2/authorize?client_id=<APPLICATION_ID>&scope=bot%20applications.commands&permissions=1099511721094
+```
+
+```sh
+git clone https://github.com/fagerstromfilip/PolarSystems.git
+cd PolarSystems
+./gradlew :polarbot:shadowJar
+printf '[database]\npath = "polarbot.db"\n' > polarbot.toml
+read -rs POLARBOT_DISCORD_TOKEN && export POLARBOT_DISCORD_TOKEN   # paste the token, press Enter
+java -jar kt/polarbot/build/libs/polarbot.jar --config polarbot.toml
+```
+
+Then run `/setup log_channel:#mod-log` in your server. All settings are in
+[config.example.toml](kt/polarbot/config.example.toml).
+
+For a permanent installation, use the installer (PolarBot on Windows, macOS and Linux;
+PolarManager on Linux) from the [download page](https://www.polarsystems.net/download), or follow
+the [docs](https://docs.polarsystems.net/quick-start.html). The bot uses about 200 to 400 MB of RAM.
+There is no public invite link for a hosted PolarBot yet.
 
 ## PolarBot
 
@@ -20,7 +57,7 @@ leaves your own machine.
 
 - **Scam and spam scanner.** Every message in monitored channels gets a score from 0 to 100,
   computed locally in about a millisecond. It looks at:
-  - links: about 250 000 known phishing domains, lookalike domains (`dіscord.com` with a Cyrillic
+  - links: public lists of known phishing domains, lookalike domains (`dіscord.com` with a Cyrillic
     `і`, `steamcommunlty.com`), punycode, shorteners and deceptive masked links;
   - text: scam phrases (also in leetspeak), critical phrases such as "I accidentally reported
     you", and "move to Snapchat"-style romance funnels;
@@ -41,27 +78,15 @@ scanner posts cards but deletes or punishes nothing until an admin runs
 
 ### Privacy
 
-- Flagged messages are **not** stored. The mod card in Discord is the only record.
-- Personal data kept: punishment history (bans, kicks, timeouts, warnings), deleted automatically
-  after **180 days** and shown to each user by `/privacy my-data`; and, for admins who run
-  `/perms authorize`, their user ID as the authorizing admin until the authorization is revoked.
-  The full list per table is on docs.polarsystems.net (PolarBot → Reference → Database).
-- Training examples for the future classifier are anonymized (no user or server IDs, no names).
-- No user URL is ever fetched. The bot only talks to Discord and the public threat/adult-domain lists.
+- Messages are scanned on your own machine. Flagged messages are **not** stored; the mod card in
+  Discord is the record.
+- Punishment history (bans, kicks, timeouts, warnings) is deleted automatically after **180 days**;
+  users can see theirs with `/privacy my-data`. What each table holds is in the
+  [database reference](https://docs.polarsystems.net/polarbot/reference/database.html).
+- Training examples for a future classifier are anonymized (no user or server IDs, no names).
+- Links that users post are never fetched.
 
 Contact for support and data protection: **contact@polarsystems.net**.
-
-### Run it yourself
-
-Needs Java 21 or newer. The bot uses about 200 to 400 MB of RAM (the production unit caps it at 1 GB).
-
-```sh
-./gradlew :polarbot:shadowJar
-POLARBOT_DISCORD_TOKEN=... java -jar kt/polarbot/build/libs/polarbot.jar --config kt/polarbot/config.example.toml
-```
-
-Secrets never go in the config file: in production they are systemd credentials. The full server
-setup (systemd, nginx, OAuth, updates, rollback) is in the [PolarBot docs](docs/site/src/polarbot/overview.md).
 
 ## Development
 
@@ -73,15 +98,11 @@ setup (systemd, nginx, OAuth, updates, rollback) is in the [PolarBot docs](docs/
 Every release gets a [CHANGELOG](CHANGELOG.md) entry before it is deployed and announces itself in
 each server's staff channel. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-| Branch | Meaning |
-|---|---|
-| `rawhide` | Every merged change (default branch) |
-| `nightly` | Fast-forwarded nightly from `rawhide` when CI is green |
-| `staging` | Release candidate |
-| `stable` | Tagged releases |
+Development happens on `rawhide` (the default branch). The workflows promote it to `nightly`,
+`staging` and `stable` (tagged releases); those are not published in this repository yet.
 
 ## License
 
 Everything in this repository is **AGPL-3.0-or-later** ([LICENSE](LICENSE)). If you run a modified
 version as a service, you must offer its source code to its users (`/about` links to it).
-Old pre-Rust code is not part of this repository and is not covered by this license.
+Older code that is not in this repository is not covered by this license.
