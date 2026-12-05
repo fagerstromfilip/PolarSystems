@@ -2,6 +2,8 @@ target/
 /legacy
 *.db
 *.db-*
+# The golden database the tests copy.
+!/kt/testdata/rust-migrated.db
 /config.toml
 .env*
 
