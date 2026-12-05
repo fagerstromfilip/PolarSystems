@@ -44,7 +44,7 @@ jobs:
         id: head
         run: |
           set -euo pipefail
-          git fetch --no-tags origin rawhide nightly
+          git fetch --no-tags origin rawhide
           sha="$(git rev-parse origin/rawhide)"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "rawhide HEAD: $sha"
@@ -90,14 +90,15 @@ jobs:
           SHA: ${{ steps.head.outputs.sha }}
         run: |
           set -euo pipefail
-          current="$(git rev-parse origin/nightly)"
+          # Empty until the first green run creates the branch.
+          current="$(git rev-parse -q --verify origin/nightly || true)"
           if [ "$current" = "$SHA" ]; then
             echo "::notice title=Nightly up to date::nightly is already at $SHA."
             exit 0
           fi
-          if ! git merge-base --is-ancestor "$current" "$SHA"; then
+          if [ -n "$current" ] && ! git merge-base --is-ancestor "$current" "$SHA"; then
             echo "::error title=Not a fast-forward::nightly ($current) is not an ancestor of rawhide ($SHA). Refusing to rewrite history; fix the branches manually."
             exit 1
           fi
           git push origin "$SHA:refs/heads/nightly"
-          echo "::notice title=Nightly updated::nightly fast-forwarded $current -> $SHA."
+          echo "::notice title=Nightly updated::nightly moved ${current:-(new)} -> $SHA."
