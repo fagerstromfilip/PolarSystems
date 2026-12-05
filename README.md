@@ -101,6 +101,18 @@ each server's staff channel. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURIT
 Development happens on `rawhide` (the default branch). The workflows promote it to `nightly`,
 `staging` and `stable` (tagged releases); those are not published in this repository yet.
 
+## How this is built
+
+PolarSystems is built by one person with heavy AI assistance (Claude). Most of the code and documentation is written by
+AI agents. The owner decides what gets built, runs the servers and publishes the releases.
+
+- **Checks:** automated tests in the repository, plus review passes done by another AI model. That is not an independent
+  human security audit, and nobody should read it as one.
+- **Not everything has been tried for real:** the status column above says what is in testing.
+- **CI:** results are public under the Actions tab, including when they fail.
+- **Verify it yourself:** it is all AGPL-3.0-or-later. Read the code before you trust it with your server.
+- **Security reports:** see [SECURITY.md](SECURITY.md).
+
 ## License
 
 Everything in this repository is **AGPL-3.0-or-later** ([LICENSE](LICENSE)). If you run a modified
